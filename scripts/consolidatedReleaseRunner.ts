@@ -1,4 +1,5 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { createInterface } from "node:readline";
 import { constants, promises as fs, type Stats } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -20,7 +21,6 @@ import {
   APP_ROOT,
   APPROVED_MIGRATION_HASHES,
   CONSOLIDATED_SECURITY_BASELINE,
-  CONSOLIDATED_RELEASE_PARENT,
   checkConsolidatedCheckout,
 } from "./consolidatedReleasePolicy";
 import { inspectConsolidatedMigrations } from "./consolidatedMigrations";
@@ -28,7 +28,7 @@ import {
   preparePortableMariaDbTools,
   portableMariaDbServiceEnvironment,
 } from "./portableMariaDbTools";
-import { applyBodyCinemaPhaseAMigration } from "./bodyCinemaPhaseAMigration";
+import { verifyBodyCinemaPhaseAMigrationReadOnly } from "./bodyCinemaPhaseAMigration";
 import {
   OWNER_READ,
   cleanupLoginVerifier,
@@ -54,6 +54,7 @@ type ReleasePhase =
   | "activation-intent"
   | "ready"
   | "verified"
+  | "rolled-back"
   | "failed";
 
 export type ReleaseState = {
@@ -63,6 +64,7 @@ export type ReleaseState = {
   migrations?: number;
   alreadyApplied?: number;
   proof?: string;
+  rollbackSha?: string;
 };
 
 type FileSnapshot = {
@@ -100,6 +102,8 @@ type Inputs = {
   ref: string;
   event: string;
   before: string;
+  forced: string;
+  protectedRef: string;
 };
 
 type VerificationEvidence = {
@@ -138,8 +142,9 @@ function controlPath(sha: string): string {
   return `${APP_ROOT}/.consolidated-release-control-${sha}`;
 }
 
-function priorArtifactPath(): string {
-  return `${APP_ROOT}/dist.secure-${CONSOLIDATED_RELEASE_PARENT}`;
+function priorArtifactPath(before: string): string {
+  requireRelease(/^[a-f0-9]{40}$/.test(before), "INVALID_RELEASE_BEFORE");
+  return `${APP_ROOT}/dist.secure-${before}`;
 }
 
 function backupDirectory(): string {
@@ -367,6 +372,7 @@ function validateState(value: unknown, sha: string): ReleaseState {
         "activation-intent",
         "ready",
         "verified",
+        "rolled-back",
         "failed",
       ].includes(state.phase) &&
       typeof state.code === "string" &&
@@ -382,6 +388,7 @@ function validateState(value: unknown, sha: string): ReleaseState {
         "migrations",
         "alreadyApplied",
         "proof",
+        "rollbackSha",
       ].includes(key),
       "CONSOLIDATED_STATE_INVALID"
     );
@@ -400,6 +407,8 @@ function validateState(value: unknown, sha: string): ReleaseState {
         /^[A-Z][A-Z0-9_]{1,120}$/.test(state.proof),
       "CONSOLIDATED_STATE_INVALID"
     );
+  requireRelease((state.phase === "rolled-back" || !("rollbackSha" in state)), "CONSOLIDATED_STATE_INVALID");
+  requireRelease(state.phase !== "rolled-back" || (state.code === "CONSOLIDATED_ROLLBACK_VERIFIED" && typeof state.rollbackSha === "string" && /^[a-f0-9]{40}$/.test(state.rollbackSha) && state.rollbackSha !== sha), "CONSOLIDATED_STATE_INVALID");
   return state as ReleaseState;
 }
 
@@ -538,6 +547,8 @@ function inputsFromEnvironment(): Inputs {
   const ref = process.env.CREATORVAULT_RELEASE_REF ?? "";
   const event = process.env.CREATORVAULT_RELEASE_EVENT ?? "";
   const before = process.env.CREATORVAULT_RELEASE_BEFORE ?? "";
+  const forced = process.env.CREATORVAULT_RELEASE_FORCED ?? "";
+  const protectedRef = process.env.CREATORVAULT_RELEASE_REF_PROTECTED ?? "";
   requireRelease(
     workspace.startsWith("/") &&
       !/[\x00-\x1f\x7f]/.test(workspace) &&
@@ -547,7 +558,7 @@ function inputsFromEnvironment(): Inputs {
       /^[a-f0-9]{40}$/.test(before),
     "CONSOLIDATED_RELEASE_ENVIRONMENT_INVALID"
   );
-  return { workspace, sha, ref, event, before };
+  return { workspace, sha, ref, event, before, forced, protectedRef };
 }
 
 export function checkConsolidatedReleaseCheckout(
@@ -555,21 +566,27 @@ export function checkConsolidatedReleaseCheckout(
   sha: string,
   ref: string,
   event: string,
-  before: string
+  before: string, forced: string, protectedRef: string, scopeBase: string = before
 ): void {
-  checkConsolidatedCheckout(workspace, sha, ref, event, before);
+  checkConsolidatedCheckout(workspace, sha, ref, event, before, forced, protectedRef, scopeBase);
 }
 
-async function assertLiveConsolidatedRelease(): Promise<void> {
+export function assertVerifiedBaseline(state: ReleaseState | undefined, stamp: Record<string, unknown>, live: Record<string, unknown>, status: number): string {
+  const sha = stamp.commit;
+  requireRelease(typeof sha === "string" && /^[a-f0-9]{40}$/.test(sha) &&
+    stamp.branch === "main" && stamp.environment === "production" &&
+    status === 200 && live.commit === sha && live.branch === "main" && live.environment === "production",
+    "CONSOLIDATED_LIVE_RELEASE_MISMATCH");
+  requireRelease(state?.sha === sha && state.phase === "verified" && state.code === "CONSOLIDATED_RELEASE_VERIFIED", "CONSOLIDATED_BASELINE_NOT_VERIFIED");
+  return sha;
+}
+async function assertLiveConsolidatedRelease(): Promise<string> {
+  const stamp = record(JSON.parse(await fs.readFile(RELEASE_STAMP_PATH, "utf8")) as unknown);
+  const sha = stamp.commit;
+  requireRelease(typeof sha === "string" && /^[a-f0-9]{40}$/.test(sha), "CONSOLIDATED_LIVE_RELEASE_MISMATCH");
+  const state = await readState(sha);
   const response = await requestPublic("/__release");
-  const release = record(response.body);
-  requireRelease(
-    response.status === 200 &&
-      release.commit === CONSOLIDATED_RELEASE_PARENT &&
-      release.branch === "main" &&
-      release.environment === "production",
-    "CONSOLIDATED_LIVE_RELEASE_MISMATCH"
-  );
+  return assertVerifiedBaseline(state, stamp, record(response.body), response.status);
 }
 
 function numberField(
@@ -821,17 +838,12 @@ export const BASELINE_STATIC_HOMEPAGE_ASSETS: Readonly<Record<string, string>> =
       "e3f32ef6f2e1c5a1992073113469aaf5a5b14397036c4c8d9c1ddf5069f36c8e",
   };
 
-export function isBaselineStaticHomepagePath(
-  relative: string,
-  directory: boolean
-): boolean {
-  return directory
-    ? [
-        "public/uploads",
-        "public/uploads/vaultx",
-        "public/uploads/vaultx/homepage-trailer",
-      ].includes(relative)
-    : Object.hasOwn(BASELINE_STATIC_HOMEPAGE_ASSETS, relative);
+export function isBaselineStaticHomepagePath(relative: string, _directory: boolean): boolean {
+  // Packaged public uploads are ordinary application assets, not proof of
+  // historical provenance. Collision checks never replace an existing file.
+  return /^public\/uploads(?:\/[^/]+)*$/.test(relative) &&
+    !relative.split("/").some(part => part === "." || part === ".." || /^(?:\.env(?:\.|$)|node_modules$|logs$)/i.test(part)) &&
+    !/\.(?:pem|key|crt|p12)$/i.test(relative);
 }
 
 async function treeDigest(directory: string): Promise<string> {
@@ -847,7 +859,7 @@ async function treeDigest(directory: string): Promise<string> {
         "CONSOLIDATED_UNSAFE_ARTIFACT_TREE"
       );
       requireRelease(
-        (!/(^|\/)(?:\.env(?:\.|$)|node_modules|uploads|logs)(?:\/|$)/.test(
+        (!/(^|\/)(?:\.env(?:\.|$)|node_modules|uploads|storage|logs)(?:\/|$)/.test(
           relative
         ) ||
           isBaselineStaticHomepagePath(relative, entry.isDirectory())) &&
@@ -1246,44 +1258,38 @@ async function cleanupOwnedFixture(
   }
 }
 
-async function activateCandidate(sha: string, digest: string): Promise<void> {
-  const stage = stagePath(sha);
-  const stagedDist = path.join(stage, "dist");
-  requireRelease(
-    (await treeDigest(stagedDist)) === digest,
-    "CONSOLIDATED_STAGED_ARTIFACT_CHANGED"
-  );
-  const active = await fs.lstat(`${APP_ROOT}/dist`).catch(() => {
-    throw new ReleaseFailure("CONSOLIDATED_ACTIVE_ARTIFACT_INVALID");
-  });
-  requireRelease(
-    active.isDirectory() &&
-      !active.isSymbolicLink() &&
-      active.uid === 0 &&
-      active.gid === 0,
-    "CONSOLIDATED_ACTIVE_ARTIFACT_INVALID"
-  );
-  const retained = priorArtifactPath();
-  requireRelease(
-    !(await optionalLstat(retained)),
-    "CONSOLIDATED_SECURE_BASELINE_ARTIFACT_EXISTS"
-  );
-  await fs.rename(`${APP_ROOT}/dist`, retained);
+/** Conservative file-map check: untracked or changed videos may be mutable data.
+ * Matching Git blobs identifies files only; it does not attest the whole runtime. */
+export async function assertVideoTreeMatchesBaseline(workspace: string, before: string, dist: string): Promise<void> {
+  const dir = path.join(dist, "public/videos");
+  if (!(await optionalLstat(dir))) return;
+  let list: Buffer;
   try {
-    await fs.rename(stagedDist, `${APP_ROOT}/dist`);
-  } catch {
-    // No restoration of an older insecure artifact is ever attempted.
-    throw new ReleaseFailure(
-      "CONSOLIDATED_ARTIFACT_ACTIVATION_FAILED_FORWARD_ONLY"
-    );
+    list = execFileSync("git", ["-c", `safe.directory=${workspace}`, "ls-tree", "-r", "-z", before, "--", "client/public/videos"], { cwd: workspace, timeout: 30000, maxBuffer: 8 * 1024 * 1024 });
+  } catch { throw new ReleaseFailure("CONSOLIDATED_VIDEO_BASELINE_UNAVAILABLE"); }
+  const known = new Map<string, string>();
+  for (const entry of list.toString("utf8").split("\0").filter(Boolean)) {
+    const match = /^(100644|100755) blob ([a-f0-9]{40})\tclient\/public\/videos\/(.+)$/.exec(entry);
+    requireRelease(match, "CONSOLIDATED_VIDEO_BASELINE_INVALID");
+    known.set(match[3]!, match[2]!);
   }
-  for (const file of ["package.json", "pnpm-lock.yaml"])
-    await fs.rename(path.join(stage, file), path.join(APP_ROOT, file));
-  await assertProtectedActiveArtifact(sha);
-  requireRelease(
-    (await treeDigest(`${APP_ROOT}/dist`)) === digest,
-    "CONSOLIDATED_ACTIVE_ARTIFACT_DIGEST_MISMATCH"
-  );
+  async function walk(current: string): Promise<void> {
+    const meta = await fs.lstat(current);
+    requireRelease(!meta.isSymbolicLink(), "CONSOLIDATED_MUTABLE_VIDEO_UNMAPPED");
+    if (meta.isDirectory()) {
+      for (const name of await fs.readdir(current)) await walk(path.join(current, name));
+      return;
+    }
+    requireRelease(meta.isFile() && meta.nlink === 1, "CONSOLIDATED_MUTABLE_VIDEO_UNMAPPED");
+    const relative = path.relative(dir, current).split(path.sep).join("/");
+    const expected = known.get(relative);
+    requireRelease(expected, "CONSOLIDATED_MUTABLE_VIDEO_UNMAPPED");
+    let actual = "";
+    try { actual = execFileSync("git", ["-c", `safe.directory=${workspace}`, "hash-object", "--no-filters", "--", current], { cwd: workspace, encoding: "utf8", timeout: 60000 }).trim(); }
+    catch { throw new ReleaseFailure("CONSOLIDATED_VIDEO_HASH_FAILED"); }
+    requireRelease(actual === expected, "CONSOLIDATED_MUTABLE_VIDEO_UNMAPPED");
+  }
+  await walk(dir);
 }
 
 async function logCursors(): Promise<LogCursor[]> {
@@ -1435,7 +1441,8 @@ async function verifyLive(
   key: string,
   before: Pm2Proof,
   cursors: readonly LogCursor[],
-  migrationCounts: { migrations: number; alreadyApplied: number }
+  migrationCounts: { migrations: number; alreadyApplied: number },
+  beforeSha: string
 ): Promise<VerificationEvidence> {
   let ready = false;
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -1536,7 +1543,7 @@ async function verifyLive(
     restarts: stable.restarts,
     migrations: migrationCounts.migrations,
     alreadyApplied: migrationCounts.alreadyApplied,
-    rollbackArtifact: priorArtifactPath(),
+    rollbackArtifact: priorArtifactPath(beforeSha),
   };
 }
 
@@ -1603,29 +1610,73 @@ export function requiresFailureStop(state: ReleaseState | undefined): boolean {
 async function failureGuard(sha: string): Promise<void> {
   await assertRootContext();
   const env = await captureAuthoritativeEnv();
-  let databaseUrl = "";
   try {
-    databaseUrl = parseDotenv(env.source).DATABASE_URL ?? "";
-    requireRelease(
-      databaseUrl.length > 0,
-      "CONSOLIDATED_DATABASE_CONFIGURATION_MISSING"
-    );
-    const state = await readState(sha).catch(() => undefined);
-    if (state?.phase === "verified") {
-      await guardedMutation(env.snapshot, () =>
-        cleanupOwnedFixture(databaseUrl, sha)
-      );
-      return;
-    }
-    if (requiresFailureStop(state))
+    let state: ReleaseState | undefined;
+    try { state = await readState(sha); }
+    catch {
       await guardedMutation(env.snapshot, stopFailedConsolidatedRelease);
-    await guardedMutation(env.snapshot, () =>
-      cleanupOwnedFixture(databaseUrl, sha)
-    );
+      throw new ReleaseFailure("CONSOLIDATED_FAILURE_STATE_INVALID");
+    }
+    if (state?.phase === "rolled-back") {
+      // Do not trust a marker by itself: recheck the actual restored release before
+      // letting ExecStopPost leave it running. Ambiguity still fails closed.
+      try {
+        await guardedMutation(env.snapshot, async () => {
+          requireRelease(await assertLiveConsolidatedRelease() === state.rollbackSha, "CONSOLIDATED_ROLLBACK_BASELINE_MISMATCH");
+          await assertProtectedActiveArtifact(state.rollbackSha!);
+          await pm2Proof();
+        });
+      } catch {
+        await guardedMutation(env.snapshot, stopFailedConsolidatedRelease);
+        throw new ReleaseFailure("CONSOLIDATED_ROLLBACK_RECHECK_FAILED");
+      }
+    } else if (requiresFailureStop(state))
+      await guardedMutation(env.snapshot, stopFailedConsolidatedRelease);
+    // This release creates no production login verifier. Preserve any old
+    // fixture journal and database rows rather than silently deleting them.
   } finally {
     env.source = "";
-    databaseUrl = "";
   }
+}
+
+/** One child controls filesystem/PM2; each safety transition is authorized by
+ * this root supervised worker. No secrets/configuration are written to argv. */
+async function runTransaction(inputs: Inputs, hook: (event: string, tx: string) => Promise<void>): Promise<{status: string}> {
+  const command = silentCommand(APP_ROOT, "/usr/bin/which", ["pm2"]).trim();
+  requireRelease(command.startsWith("/") && !command.includes("\n"), "CONSOLIDATED_PM2_METADATA_UNAVAILABLE");
+  const child = spawn("/usr/bin/python3", ["-I", path.join(controlPath(inputs.sha), "cv_transaction.py"), "supervised"], {
+    cwd: APP_ROOT, env: {...scrubEnvironment(), HOME: "/root", PM2_HOME: "/root/.pm2", PYTHONDONTWRITEBYTECODE: "1"}, stdio: ["pipe", "pipe", "ignore"],
+  });
+  const exited = new Promise<number | null>((resolve, reject) => {
+    child.once("error", reject); child.once("close", resolve);
+  });
+  child.stdin.on("error", () => undefined);
+  child.stdin.write(JSON.stringify({app_root: APP_ROOT, candidate_root: inputs.workspace,
+    pm2_bin: command, pm2_home: "/root/.pm2", pm2_name: "creatorvault", home: "/root",
+    path: process.env.PATH ?? "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    health_url: `${PUBLIC_ORIGIN}/__release`, health_field: "commit", candidate_health_value: inputs.sha,
+    mutable_dist_paths: ["public/uploads", "public/videos", "public/storage"], health_timeout_seconds: 30}) + "\n");
+  let result = ""; let failure = "CONSOLIDATED_TRANSACTION_FAILED";
+  for await (const line of createInterface({input: child.stdout, crlfDelay: Infinity})) {
+    let message: Record<string, unknown>;
+    try { message = record(JSON.parse(line) as unknown); }
+    catch { throw new ReleaseFailure("CONSOLIDATED_TRANSACTION_PROTOCOL_INVALID"); }
+    const event = message.event;
+    requireRelease(typeof event === "string", "CONSOLIDATED_TRANSACTION_PROTOCOL_INVALID");
+    if (event === "result") { result = String(message.status); continue; }
+    if (event === "failure") {
+      const reason = typeof message.error === "string" ? /^([A-Z][A-Z0-9_]{1,70})/.exec(message.error)?.[1] : undefined;
+      if (reason) failure = `CONSOLIDATED_TRANSACTION_${reason}`;
+      continue;
+    }
+    const tx = message.transaction;
+    requireRelease(typeof tx === "string" && /^\/root\/creatorvault\/\.cv-transactions\/\d+-[a-f0-9]{8}$/.test(tx), "CONSOLIDATED_TRANSACTION_PROTOCOL_INVALID");
+    try { await hook(event, tx); child.stdin.write('{"ok":true}\n'); }
+    catch (error: unknown) { failure = errorCode(error); child.stdin.write(JSON.stringify({ok:false,code:failure}) + "\n"); }
+  }
+  const status = await exited;
+  if ((status === 0 && result === "DEPLOYED") || (status === 2 && result === "ROLLED_BACK")) return {status: result};
+  throw new ReleaseFailure(failure);
 }
 
 async function runProductionRelease(
@@ -1644,7 +1695,7 @@ async function runProductionRelease(
       inputs.sha,
       inputs.ref,
       inputs.event,
-      inputs.before
+      inputs.before, inputs.forced, inputs.protectedRef
     );
     await assertRootContext();
     await assertWorkerLock();
@@ -1652,9 +1703,10 @@ async function runProductionRelease(
       path.join(inputs.workspace, "dist"),
       inputs.sha
     );
-    await assertLiveConsolidatedRelease();
+    const deployedBase = await assertLiveConsolidatedRelease();
+    checkConsolidatedReleaseCheckout(inputs.workspace, inputs.sha, inputs.ref, inputs.event, inputs.before, inputs.forced, inputs.protectedRef, deployedBase);
     await assertPackageParity(inputs.workspace);
-    await assertProtectedActiveArtifact(CONSOLIDATED_RELEASE_PARENT);
+    await assertProtectedActiveArtifact(deployedBase);
     capture = await captureAuthoritativeEnv();
     settings = parseDotenv(capture.source);
     signingKey = locateJwtKey(capture.source).value;
@@ -1678,102 +1730,60 @@ async function runProductionRelease(
     // login verifiers, or updating lastSignedIn via authenticated production requests.
     // The unchanged authoritative key and boot guard remain checked independently.
     cursors = await logCursors();
-    const digest = await guardedMutation(capture.snapshot, () =>
-      stageCandidate(inputs.workspace, inputs.sha)
-    );
     phase = "migrating";
-    await guardedMutation(capture.snapshot, () =>
-      writeState({
-        sha: inputs.sha,
-        phase,
-        code: "CONSOLIDATED_SCHEMA_VERIFICATION_PENDING",
-      })
-    );
+    await guardedMutation(capture.snapshot, () => writeState({
+      sha: inputs.sha, phase, code: "CONSOLIDATED_SCHEMA_VERIFICATION_PENDING",
+    }));
+    // Both inspectors execute here in the existing root worker under flock. No
+    // separate schema verifier is deployed and no migration function is called.
     const existingMigrations = await guardedMutation(capture.snapshot, () =>
-      verifyExistingApprovedAdditiveSchema(
-        settings.DATABASE_URL ?? "",
-        inputs.workspace
-      )
-    );
-    let protectedBackupCompleted = false;
+      verifyExistingApprovedAdditiveSchema(settings.DATABASE_URL ?? "", inputs.workspace));
     const phaseAMigration = await guardedMutation(capture.snapshot, () =>
-      applyBodyCinemaPhaseAMigration(
-        settings.DATABASE_URL ?? "",
-        inputs.workspace,
-        {
-          beforeFirstDdl: async () => {
-            await protectedDatabaseBackup(
-              settings.DATABASE_URL ?? "",
-              inputs.sha
-            );
-            protectedBackupCompleted = true;
-          },
-        }
-      )
-    );
-    requireRelease(
-      phaseAMigration.applied === 0 || protectedBackupCompleted,
-      "CONSOLIDATED_BODY_CINEMA_BACKUP_PROOF_MISSING"
-    );
-    const migrations = {
-      migrations: existingMigrations.migrations + phaseAMigration.applied,
-      alreadyApplied:
-        existingMigrations.alreadyApplied + phaseAMigration.alreadyApplied,
-    };
-    phase = "activation-intent";
-    activationStarted = true;
-    await guardedMutation(capture.snapshot, () =>
-      writeState({
-        sha: inputs.sha,
-        phase,
-        code: "CONSOLIDATED_ACTIVATION_INTENT",
-        migrations: migrations.migrations,
-        alreadyApplied: migrations.alreadyApplied,
-      })
-    );
-    await guardedMutation(capture.snapshot, () =>
-      activateCandidate(inputs.sha, digest)
-    );
-    phase = "ready";
-    await guardedMutation(capture.snapshot, () =>
-      writeState({
-        sha: inputs.sha,
-        phase,
-        code: "CONSOLIDATED_READY_FOR_VERIFICATION",
-        migrations: migrations.migrations,
-        alreadyApplied: migrations.alreadyApplied,
-      })
-    );
-    await guardedMutation(capture.snapshot, async () => {
-      silentCommand(APP_ROOT, "pm2", [
-        "reload",
-        "creatorvault",
-        "--update-env",
-      ]);
-    });
-    if (!processBefore)
-      throw new ReleaseFailure("CONSOLIDATED_PREFLIGHT_INCOMPLETE");
+      verifyBodyCinemaPhaseAMigrationReadOnly(settings.DATABASE_URL ?? "", inputs.workspace));
+    const migrations = { migrations: 0,
+      alreadyApplied: existingMigrations.alreadyApplied + phaseAMigration.alreadyApplied };
+    requireRelease(await assertLiveConsolidatedRelease() === deployedBase, "CONSOLIDATED_BASELINE_CHANGED_DURING_RELEASE");
+    if (!processBefore) throw new ReleaseFailure("CONSOLIDATED_PREFLIGHT_INCOMPLETE");
+    const envSnapshot = capture.snapshot;
     const preReloadProcess = processBefore;
-    const evidence = await guardedMutation(capture.snapshot, () =>
-      verifyLive(inputs.sha, undefined, signingKey, preReloadProcess, cursors, {
-        migrations: migrations.migrations,
-        alreadyApplied: migrations.alreadyApplied,
-      })
-    );
-    await guardedMutation(capture.snapshot, async () => {
-      silentCommand(APP_ROOT, "pm2", ["save"]);
+    let evidence: VerificationEvidence | undefined;
+    const finalPhase = (): ReleasePhase => phase;
+    const transaction = await runTransaction(inputs, async (event, tx) => {
+      if (event === "activation_intent") {
+        await guardedMutation(envSnapshot, () => writeState({sha: inputs.sha, phase: "activation-intent", code: "CONSOLIDATED_ACTIVATION_INTENT", ...migrations}));
+        phase = "activation-intent";
+        activationStarted = true;
+      } else if (event === "ready") {
+        await guardedMutation(envSnapshot, async () => {
+          await assertProtectedActiveArtifact(inputs.sha);
+          requireRelease(await systemdActive(inputs.sha), "CONSOLIDATED_BOOT_REQUIRES_ACTIVE_SUPERVISOR");
+          phase = "ready";
+          await writeState({sha: inputs.sha, phase, code: "CONSOLIDATED_READY_FOR_VERIFICATION", ...migrations});
+        });
+      } else if (event === "verify_candidate") {
+        evidence = await guardedMutation(envSnapshot, () => verifyLive(inputs.sha, undefined, signingKey, preReloadProcess, cursors, migrations, deployedBase));
+        evidence.rollbackArtifact = path.join(tx, "stage-dist");
+      } else if (event === "commit") {
+        requireRelease(evidence, "CONSOLIDATED_VERIFICATION_INCOMPLETE");
+        await guardedMutation(envSnapshot, async () => {
+          silentCommand(APP_ROOT, "pm2", ["save"]);
+          await writeState({sha: inputs.sha, phase: "verified", code: "CONSOLIDATED_RELEASE_VERIFIED", ...migrations, proof: "NO_PRODUCTION_TEST_ACCOUNTS_OR_AUTHENTICATED_WRITES"});
+        });
+        phase = "verified";
+      } else if (event === "rollback_verified") {
+        await guardedMutation(envSnapshot, async () => {
+          requireRelease(await assertLiveConsolidatedRelease() === deployedBase, "CONSOLIDATED_ROLLBACK_BASELINE_MISMATCH");
+          await assertProtectedActiveArtifact(deployedBase);
+          await pm2Proof();
+          silentCommand(APP_ROOT, "pm2", ["save"]);
+          await writeState({sha: inputs.sha, phase: "rolled-back", code: "CONSOLIDATED_ROLLBACK_VERIFIED", rollbackSha: deployedBase});
+        });
+        phase = "rolled-back";
+      } else throw new ReleaseFailure("CONSOLIDATED_TRANSACTION_PROTOCOL_INVALID");
     });
-    phase = "verified";
-    await guardedMutation(capture.snapshot, () =>
-      writeState({
-        sha: inputs.sha,
-        phase,
-        code: "CONSOLIDATED_RELEASE_VERIFIED",
-        migrations: migrations.migrations,
-        alreadyApplied: migrations.alreadyApplied,
-        proof: "NO_PRODUCTION_TEST_ACCOUNTS_OR_AUTHENTICATED_WRITES",
-      })
-    );
+    if (transaction.status === "ROLLED_BACK" || finalPhase() === "rolled-back")
+      return {ok: false, sha: inputs.sha, code: "CONSOLIDATED_ROLLBACK_VERIFIED", phase: "rolled-back"};
+    requireRelease(transaction.status === "DEPLOYED" && finalPhase() === "verified" && evidence, "CONSOLIDATED_TRANSACTION_UNCONFIRMED");
     return {
       ok: true,
       sha: inputs.sha,
@@ -1785,7 +1795,9 @@ async function runProductionRelease(
     const code = errorCode(error);
     if (capture) {
       try {
-        if (activationStarted) {
+        if ((phase as ReleasePhase) === "rolled-back" || (phase as ReleasePhase) === "verified") {
+          // Never overwrite an already verified recovery or candidate.
+        } else if (activationStarted) {
           await guardedMutation(capture.snapshot, () =>
             writeState({ sha: inputs.sha, phase: "failed", code })
           );
@@ -1897,7 +1909,7 @@ function supervisorArgs(inputs: Inputs, parentPid: number): string[] {
     "--property=Group=root",
     "--property=Restart=no",
     "--property=KillMode=control-group",
-    "--property=RuntimeMaxSec=900",
+    "--property=RuntimeMaxSec=3300",
     "--property=TimeoutStopSec=240",
     "--property=UMask=0077",
     "--property=NoNewPrivileges=true",
@@ -1911,6 +1923,8 @@ function supervisorArgs(inputs: Inputs, parentPid: number): string[] {
     "--setenv=CREATORVAULT_RELEASE_REF=refs/heads/main",
     "--setenv=CREATORVAULT_RELEASE_EVENT=push",
     `--setenv=CREATORVAULT_RELEASE_BEFORE=${inputs.before}`,
+    `--setenv=CREATORVAULT_RELEASE_FORCED=${inputs.forced}`,
+    `--setenv=CREATORVAULT_RELEASE_REF_PROTECTED=${inputs.protectedRef}`,
     `--setenv=CREATORVAULT_RELEASE_WORKSPACE=${inputs.workspace}`,
     `--setenv=CREATORVAULT_RELEASE_PARENT_PID=${parentPid}`,
     "/usr/bin/flock",
@@ -1930,6 +1944,7 @@ async function assertSupervisorTools(): Promise<void> {
     "/usr/bin/flock",
     "/usr/bin/systemd-run",
     "/usr/bin/systemctl",
+    "/usr/bin/python3",
   ]) {
     const meta = await fs.stat(executable).catch(() => {
       throw new ReleaseFailure("CONSOLIDATED_SUPERVISOR_TOOL_UNAVAILABLE");
@@ -1956,14 +1971,15 @@ async function launchSupervisor(
     inputs.sha,
     inputs.ref,
     inputs.event,
-    inputs.before
+    inputs.before, inputs.forced, inputs.protectedRef
   );
   await assertRootContext();
   await assertCandidateArtifact(
     path.join(inputs.workspace, "dist"),
     inputs.sha
   );
-  await assertLiveConsolidatedRelease();
+  const deployedBase = await assertLiveConsolidatedRelease();
+  checkConsolidatedReleaseCheckout(inputs.workspace, inputs.sha, inputs.ref, inputs.event, inputs.before, inputs.forced, inputs.protectedRef, deployedBase);
   await assertPackageParity(inputs.workspace);
   await assertSupervisorTools();
   const control = controlPath(inputs.sha);
@@ -1983,13 +1999,22 @@ async function launchSupervisor(
   await fs.chmod(target, 0o600);
   const controller = await fs.lstat(target);
   assertRootPrivateFile(controller, "CONSOLIDATED_CONTROL_ARTIFACT_INVALID");
+  const transactionSource = path.join(inputs.workspace, "scripts/cv_transaction.py");
+  const transactionTarget = path.join(control, "cv_transaction.py");
+  const sourceMeta = await fs.lstat(transactionSource);
+  requireRelease(sourceMeta.isFile() && !sourceMeta.isSymbolicLink() && sourceMeta.nlink === 1, "CONSOLIDATED_TRANSACTION_SOURCE_INVALID");
+  const sourceHash = createHash("sha256").update(await fs.readFile(transactionSource)).digest("hex");
+  await fs.copyFile(transactionSource, transactionTarget, constants.COPYFILE_EXCL);
+  await fs.chmod(transactionTarget, 0o600);
+  assertRootPrivateFile(await fs.lstat(transactionTarget), "CONSOLIDATED_CONTROL_ARTIFACT_INVALID");
+  requireRelease(sourceHash === createHash("sha256").update(await fs.readFile(transactionTarget)).digest("hex"), "CONSOLIDATED_TRANSACTION_COPY_CHANGED");
   let completed = true;
   try {
     silentCommand(
       APP_ROOT,
       "/usr/bin/systemd-run",
       supervisorArgs(inputs, process.pid),
-      960000
+      3360000
     );
   } catch {
     completed = false;
@@ -2005,7 +2030,7 @@ async function launchSupervisor(
         restarts: active?.restarts ?? 0,
         migrations: state.migrations ?? 0,
         alreadyApplied: state.alreadyApplied ?? 0,
-        rollbackArtifact: priorArtifactPath(),
+        rollbackArtifact: `${APP_ROOT}/.cv-transactions`,
       }
     : undefined;
   return {
@@ -2037,10 +2062,9 @@ function outputResult(result: ConsolidatedReleaseResult): void {
         result: "PASS",
         sha: result.sha,
         jwtRotation: false,
-        sessionPreserved: true,
+        signingKeyUnchanged: true,
         devLogin404: true,
-        ordinary403: true,
-        owner200: true,
+        authenticatedChecks: "NOT_RUN",
         pm2Online: {
           pid: result.evidence.pid,
           restarts: result.evidence.restarts,
@@ -2049,10 +2073,10 @@ function outputResult(result: ConsolidatedReleaseResult): void {
           applied: result.evidence.migrations,
           alreadyApplied: result.evidence.alreadyApplied,
         },
-        rollbackArtifact: result.evidence.rollbackArtifact,
+        retainedVerifiedRollbackRoot: result.evidence.rollbackArtifact,
         health: "HTTP_200",
         logPass: true,
-        cleanup: "PASS",
+
       })
     );
     return;
@@ -2077,7 +2101,7 @@ async function main(): Promise<void> {
         inputs.sha,
         inputs.ref,
         inputs.event,
-        inputs.before
+        inputs.before, inputs.forced, inputs.protectedRef
       );
       console.log("CONSOLIDATED_CHECKOUT_GATE=PASS");
       return;

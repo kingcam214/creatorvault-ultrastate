@@ -16,15 +16,6 @@ import {
 
 export const CONSOLIDATED_SECURITY_BASELINE =
   "3762e69c7bf5e59b3e6070085f2fbd4b3fb2c8da";
-/**
- * Phase A is now verified live. This corrective release is pinned to that exact
- * deployed artifact for live preflight, scope diff, protected-artifact proof,
- * rollback reference, and its single direct checkout parent.
- */
-export const CONSOLIDATED_RELEASE_PARENT =
-  "43197ff412d92324db03559b63eafc578d62dcbf";
-export const CONSOLIDATED_RELEASE_CHECKOUT_PARENT =
-  "43197ff412d92324db03559b63eafc578d62dcbf";
 export const APP_ROOT = "/root/creatorvault";
 export const APPROVED_FEATURE_HEADS = {
   stripe: "ccba8cd56f887d041311d4f37d3ec912fd57322d",
@@ -42,152 +33,34 @@ export const BODY_CINEMA_PHASE_A_MIGRATION_HASHES = {
   [BODY_CINEMA_PLAN_SOURCE_SCOPE_MIGRATION.file]: BODY_CINEMA_PLAN_SOURCE_SCOPE_MIGRATION.sha256,
 } as const;
 
-const featurePaths = [
-  "OWNER_HANDOFF.md",
-  "PERSONA_VAULT_CHAINED_CONTINUITY_PROOF.md",
-  "STRIPE_CONNECT_NET_PAYOUTS_PROOF.md",
-  "VIDEO_STUDIO_TIMELINE_PROOF.md",
-  "client/src/App.tsx",
-  "client/src/components/video-studio/BrandOverlayTrack.tsx",
-  "client/src/components/video-studio/VideoStudioTimeline.tsx",
-  "client/src/components/video-studio/__tests__/VideoStudioTimeline.test.tsx",
-  "client/src/components/video-studio/audioBeatDetector.ts",
-  "client/src/components/video-studio/types.ts",
-  "client/src/pages/VideoStudioTimelinePage.tsx",
-  "drizzle/0024_stripe_creator_net_payouts.sql",
-  "drizzle/0025_persona_vault_chained_continuity.sql",
-  "drizzle/meta/_journal.json",
-  "drizzle/schema-persona-vaults.ts",
-  "drizzle/schema-stripe-payouts.ts",
-  "drizzle/schema.ts",
-  "package.json",
-  "scripts/check-persona-continuity-types.ts",
-  "scripts/check-stripe-payout-types.ts",
-  "scripts/check-video-studio-types.ts",
-  "scripts/scope-guard.js",
-  "server/_core/index.ts",
-  "server/_core/stripeWebhook.ts",
-  "server/db.ts",
-  "server/routers.ts",
-  "server/routers/marketplace.ts",
-  "server/routers/personaVaultRouter.ts",
-  "server/routers/stripeCheckout.ts",
-  "server/routers/stripeIntegration.ts",
-  "server/routers/vaultLive.ts",
-  "server/routers/vaultxRouter.ts",
-  "server/services/commerceFulfillmentRules.ts",
-  "server/services/governedPolloService.ts",
-  "server/services/personaContinuityProviderContract.ts",
-  "server/services/personaContinuitySubmissionGuard.ts",
-  "server/services/personaContinuityWorker.ts",
-  "server/services/personaVaultContracts.ts",
-  "server/services/personaVaultService.ts",
-  "server/services/personaVideoProvider.ts",
-  "server/services/stripeCommerceFulfillment.test.ts",
-  "server/services/stripeCommerceFulfillment.ts",
-  "server/services/stripeConnectAccounts.ts",
-  "server/services/stripeCreatorPayoutEvents.ts",
-  "server/services/stripeCreatorPayouts.integration.test.ts",
-  "server/services/stripeCreatorPayouts.test.ts",
-  "server/services/stripeCreatorPayouts.ts",
-  "server/services/stripeVaultLive.ts",
-  "server/services/stripeVaultLiveRevenue.ts",
-  "server/services/stripeVaultxPpvSettlement.ts",
-  "server/services/videoChainMedia.ts",
-  "server/services/videoChainedContinuity.test.ts",
-  "server/services/videoChainedContinuity.ts",
-  "vitest.config.ts",
-  "vitest.persona-continuity.config.ts",
-  "vitest.stripe-payouts.config.ts",
-  "vitest.video-studio.config.ts",
-];
-const integrationPaths = [
-  ".github/workflows/deploy.yml",
-  "deploy_work_to_prod.sh",
-  "CONSOLIDATION_DEPLOYMENT_PROOF.md",
-  "scripts/consolidatedReleasePolicy.ts",
-  "scripts/consolidatedReleaseRunner.ts",
-  "scripts/consolidatedReleaseEntrypoint.ts",
-  "scripts/prepareConsolidatedReleaseArtifact.ts",
-  "scripts/consolidatedRelease.test.ts",
-  "scripts/consolidatedMigrations.ts",
-  "scripts/consolidatedMigrations.test.ts",
-  "scripts/check-consolidated-release-types.ts",
-  "scripts/run-consolidation-regressions.sh",
-  "scripts/run-historical-security-release-checks.sh",
-  "scripts/portableMariaDbTools.ts",
-  "scripts/portableMariaDbTools.test.ts",
-  "scripts/security-privileged-procedures.json",
+// The one-time reviewed read-only integration is the only routine-approved
+// migration-controller body; changing it requires a separately reviewed policy.
+const APPROVED_PHASE_A_CONTROLLER_SHA256 = "c627c09c0e4e291741b2f39a242639fced4abae7a1840845e96b48e5e68bbcf4";
+
+// Normal product changes may span these trees. Operational and schema changes are
+// deliberately narrower; see docs/ROUTINE_RELEASE.md for the trust boundary.
+const operationalFiles = new Set([
+  ".github/workflows/deploy.yml", "deploy_work_to_prod.sh",
+  "scripts/consolidatedReleasePolicy.ts", "scripts/consolidatedReleaseRunner.ts", "scripts/cv_transaction.py",
+  "scripts/cv_transaction_test.py",
+  "scripts/consolidatedRelease.test.ts", "scripts/bodyCinemaPhaseAMigration.ts",
+  "scripts/bodyCinemaPhaseAMigration.test.ts", "scripts/routineReleasePolicy.test.ts", "scripts/readonlySchemaGate.test.ts",
   "vitest.consolidated-release.config.ts",
-  "server/routers/governedPolloRouter.ts",
-  "server/_core/authorization.security.test.ts",
-  "server/_core/resourceAuthorization.security.test.ts",
-];
-export const CONSOLIDATED_ALLOWED_PATHS = [
-  ...new Set([...featurePaths, ...integrationPaths]),
-].sort();
-
-/**
- * This successor is limited to the Phase A durable candidate lifecycle and
- * its release controller. Auth core, payments, providers, package metadata,
- * lockfiles, historical migrations, and unrelated routes remain excluded.
- */
-const bodyCinemaPhaseAReleasePaths = [
-  "shared/bodyCinemaHd.ts",
-  "server/services/bodyCinemaHdBlueprint.ts",
-  "server/services/bodyCinemaHdBlueprint.test.ts",
-  "server/services/bodyCinemaHdRenderEngine.ts",
-  "server/services/bodyCinemaHdRenderEngine.test.ts",
-  "server/services/bodyCinemaHdLifecycle.test.ts",
-  "client/src/components/body-cinema/BodyCinemaHdReview.tsx",
-  "client/src/components/body-cinema/BodyCinemaHdReview.test.tsx",
-  "BODY_CINEMA_EVIDENCE_LEDGER.md",
-
-  "client/src/lib/bodyCinemaPerception.ts",
-  "client/src/components/body-cinema/BodyDirectedDirector.tsx",
-  "client/src/components/body-cinema/BodyDirectedDirector.test.tsx",
-  "server/services/bodyCinemaBodyDirection.test.ts",
-  "server/services/bodyCinemaSourceMapService.ts",
-  "server/services/bodyCinemaEditBlueprintService.ts",
-  "shared/bodyCinemaBodyDirection.ts",
-
-  ".github/workflows/deploy.yml",
-  "TODO.md",
-  "client/src/pages/BodyCinemaLifecycle.test.tsx",
-  "client/src/pages/TrailerStudio.tsx",
-  "client/src/pages/VaultXDrop.tsx",
-  "drizzle/0026_body_cinema_candidate_lifecycle.sql",
-  "drizzle/0027_body_cinema_plan_source_scope.sql",
-  "drizzle/meta/_journal.json",
-  "scripts/bodyCinemaPhaseAMigration.test.ts",
-  "scripts/bodyCinemaPhaseAMigration.ts",
-  "scripts/check-video-studio-types.ts",
-  "scripts/check-consolidated-release-types.ts",
-  "scripts/consolidatedReleasePolicy.ts",
-  "scripts/consolidatedReleaseRunner.ts",
-  "scripts/consolidatedRelease.test.ts",
-  "scripts/run-body-cinema-phase-a-tests.sh",
-  "server/_core/index.ts",
-  "server/routers/bodyCinemaCandidateLifecycleRouter.ts",
-  "server/routers/bodyCinemaCandidatePlayback.ts",
-  "server/routers/bodyCinemaRouter.ts",
-  "server/routers/mediaAssets.ts",
-  "server/services/bodyCinemaCandidateLifecycle.ts",
-  "server/services/bodyCinemaCandidateLifecycle.test.ts",
-  "server/services/bodyCinemaLifecycleBoundaries.test.ts",
-  "server/services/creationProjectService.ts",
-  "server/services/governedPolloService.test.ts",
-  "server/services/polloCapabilityRegistryService.ts",
-  "shared/bodyCinemaCandidateLifecycle.ts",
-  "vitest.body-cinema-lifecycle.config.ts",
-];
-export const CONSOLIDATED_BODY_CINEMA_PHASE_A_ALLOWED_PATHS = [
-  ...new Set(bodyCinemaPhaseAReleasePaths),
-].sort();
+]);
+export function routineReleasePathAllowed(file: string): boolean {
+  if (!file || /[\x00-\x1f\x7f\\]/.test(file) || file.split("/").some(p => !p || p === "." || p === "..")) return false;
+  if (operationalFiles.has(file)) return true;
+  if (/^(?:server|shared)\/(?:[^/]+\/)*(?:migrations?|schema)(?:\/|\.|$)/i.test(file)) return false;
+  if (/\.(?:sql|pem|key|crt|p12)$/i.test(file) || /(^|\/)\.env(?:\.|$)/.test(file)) return false;
+  if (file.startsWith("server/_core/") && /(?:auth|trpc|security)/i.test(file)) return false;
+  if (/(?:^|\/)(?:security[^/]*|[^/]*\.security\.[^/]*)$/i.test(file)) return false;
+  if (file === "TODO.md" || file === "README.md") return true;
+  return /^(?:client|server|shared|workers|public|docs)\//.test(file);
+}
 
 function git(root: string, args: string[]): string {
   try {
-    return execFileSync("git", args, {
+    return execFileSync("git", ["-c", `safe.directory=${root}`, ...args], {
       cwd: root,
       encoding: "utf8",
       timeout: 30000,
@@ -200,7 +73,7 @@ function git(root: string, args: string[]): string {
 }
 function gitBytes(root: string, args: string[]): Buffer {
   try {
-    return execFileSync("git", args, {
+    return execFileSync("git", ["-c", `safe.directory=${root}`, ...args], {
       cwd: root,
       timeout: 30000,
       maxBuffer: 4 * 1024 * 1024,
@@ -250,17 +123,19 @@ export function checkConsolidatedCheckout(
   sha: string,
   ref: string,
   event: string,
-  before: string
+  before: string,
+  forced: string,
+  protectedRef: string,
+  scopeBase: string = before
 ): void {
   requireRelease(/^[a-f0-9]{40}$/.test(sha), "INVALID_RELEASE_SHA");
   requireRelease(
     ref === "refs/heads/main" && event === "push",
     "UNAPPROVED_CONSOLIDATED_TRIGGER"
   );
-  requireRelease(
-    before === CONSOLIDATED_RELEASE_CHECKOUT_PARENT,
-    "UNAPPROVED_CONSOLIDATED_BASELINE"
-  );
+  requireRelease(/^[a-f0-9]{40}$/.test(before) && !/^0{40}$/.test(before) && before !== sha,
+    "INVALID_RELEASE_BEFORE");
+  requireRelease(forced === "false" && protectedRef === "true", "UNPROTECTED_OR_FORCED_PUSH");
   const root = realpathSync(workspace);
   requireRelease(
     root !== APP_ROOT && !root.startsWith(`${APP_ROOT}/`),
@@ -271,11 +146,9 @@ export function checkConsolidatedCheckout(
       git(root, ["rev-parse", "HEAD"]) === sha,
     "CONSOLIDATED_CHECKOUT_IDENTITY_MISMATCH"
   );
-  requireRelease(
-    git(root, ["rev-parse", `${sha}^`]) ===
-      CONSOLIDATED_RELEASE_CHECKOUT_PARENT,
-    "CONSOLIDATED_RELEASE_PARENT_MISMATCH"
-  );
+  requireRelease(/^[a-f0-9]{40}$/.test(scopeBase) && !/^0{40}$/.test(scopeBase), "INVALID_DEPLOYED_BASELINE");
+  git(root, ["merge-base", "--is-ancestor", scopeBase, before]);
+  git(root, ["merge-base", "--is-ancestor", before, sha]);
   requireRelease(
     git(root, ["status", "--porcelain", "--untracked-files=all"]) === "",
     "DIRTY_CONSOLIDATED_CHECKOUT"
@@ -285,42 +158,35 @@ export function checkConsolidatedCheckout(
     ...Object.values(APPROVED_FEATURE_HEADS),
   ])
     git(root, ["merge-base", "--is-ancestor", required, sha]);
-  const names = git(root, [
-    "diff",
-    "--name-only",
-    CONSOLIDATED_RELEASE_PARENT,
-    sha,
-  ])
-    .split("\n")
-    .filter(Boolean);
-  const allowed = new Set(CONSOLIDATED_BODY_CINEMA_PHASE_A_ALLOWED_PATHS);
-  requireRelease(
-    names.length > 0 && names.every(name => allowed.has(name)),
-    "UNAPPROVED_BODY_CINEMA_PHASE_A_PATH"
-  );
-  requireRelease(
-    !git(root, [
-      "diff",
-      "--name-only",
-      "--diff-filter=DR",
-      CONSOLIDATED_RELEASE_PARENT,
-      sha,
-    ]),
-    "BODY_CINEMA_PHASE_A_DELETE_OR_RENAME_FORBIDDEN"
-  );
-  for (const file of names) {
-    const meta = lstatSync(path.join(root, file));
-    requireRelease(
-      meta.isFile() && !meta.isSymbolicLink() && meta.nlink === 1,
-      "UNSAFE_CONSOLIDATED_SOURCE_FILE"
-    );
-    requireRelease(
-      sha256(readFileSync(path.join(root, file))) ===
-        sha256(gitBytes(root, ["show", `${sha}:${file}`])),
-      "BODY_CINEMA_PHASE_A_SOURCE_BYTES_CHANGED"
-    );
+  // Examine every introduced commit relative to its first parent, including
+  // merge resolutions and intermediate changes later reverted. NUL protects
+  // spaces/newlines and --no-renames checks both old and new paths.
+  const commits = git(root, ["rev-list", `${scopeBase}..${sha}`]).split("\n").filter(Boolean);
+  const names = new Set<string>();
+  for (const commit of commits) {
+    const parents = git(root, ["rev-list", "--parents", "-n", "1", commit]).split(" ");
+    requireRelease(parents.length >= 2, "ROOT_COMMIT_IN_RELEASE_RANGE");
+    const paths = gitBytes(root, ["diff", "--no-renames", "--name-only", "-z", parents[1]!, commit]).toString("utf8").split("\0").filter(Boolean);
+    for (const file of paths) {
+      requireRelease(routineReleasePathAllowed(file), "SENSITIVE_OR_OUT_OF_SCOPE_PATH");
+      if (file === "scripts/bodyCinemaPhaseAMigration.ts")
+        requireRelease(sha256(gitBytes(root, ["show", `${commit}:${file}`])) === APPROVED_PHASE_A_CONTROLLER_SHA256,
+          "UNAPPROVED_MIGRATION_CONTROLLER_CHANGE");
+      names.add(file);
+    }
   }
-  if (names.includes("server/services/localTrailerCut.ts")) {
+  requireRelease(names.size > 0, "EMPTY_RELEASE_SCOPE");
+  for (const file of names) {
+    // A normal application deletion is allowed, but never followed through a symlink.
+    const exists = git(root, ["ls-tree", "--full-tree", sha, "--", file]);
+    if (!exists) continue;
+    const meta = lstatSync(path.join(root, file));
+    requireRelease(meta.isFile() && !meta.isSymbolicLink() && meta.nlink === 1,
+      "UNSAFE_CONSOLIDATED_SOURCE_FILE");
+    requireRelease(sha256(readFileSync(path.join(root, file))) === sha256(gitBytes(root, ["show", `${sha}:${file}`])),
+      "CONSOLIDATED_SOURCE_BYTES_CHANGED");
+  }
+  if (names.has("server/services/localTrailerCut.ts")) {
     const localTrailerCut = readFileSync(
       path.join(root, "server/services/localTrailerCut.ts"),
       "utf8"
@@ -334,18 +200,6 @@ export function checkConsolidatedCheckout(
       "LOCAL_TRAILER_CUT_PRODUCTION_ENABLEMENT_FORBIDDEN"
     );
   }
-  for (const file of ["pnpm-lock.yaml", "package-lock.json", "yarn.lock"])
-    requireRelease(
-      !git(root, [
-        "diff",
-        "--name-only",
-        CONSOLIDATED_RELEASE_PARENT,
-        sha,
-        "--",
-        file,
-      ]),
-      "LOCKFILE_CHANGED"
-    );
   assertConsolidatedPackage(
     JSON.parse(
       git(root, ["show", `${CONSOLIDATED_SECURITY_BASELINE}:package.json`])

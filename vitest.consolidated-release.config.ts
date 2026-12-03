@@ -16,6 +16,8 @@ export default defineConfig({
     ...base.test,
     include: [
       "scripts/consolidatedRelease.test.ts",
+      "scripts/routineReleasePolicy.test.ts",
+      "scripts/readonlySchemaGate.test.ts",
       "scripts/consolidatedMigrations.test.ts",
       "scripts/portableMariaDbTools.test.ts",
     ],

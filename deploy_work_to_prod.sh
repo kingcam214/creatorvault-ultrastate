@@ -21,8 +21,9 @@ cd -- "$CREATORVAULT_RELEASE_WORKSPACE"
 [ -f dist/consolidated-release-runtime.mjs ] || fail BUILT_RELEASE_CONTROLLER_MISSING
 
 # Only fixed error codes and verified nonsecret release metadata are emitted.
-# The controller owns preflight, protected backup, additive migrations,
-# artifact activation, one reload, live verification and fixture cleanup.
+# The controller owns preflight, read-only migration inspection, retained previous
+# dist backup, atomic artifact activation, guarded live verification and rollback.
+# It does not apply DDL. The original signing source and supervisor remain in force.
 exec env -u NODE_OPTIONS -u NODE_PATH -u NODE_DEBUG -u NODE_DEBUG_NATIVE \
   -u DEBUG -u BASH_ENV -u ENV -u LD_PRELOAD -u LD_LIBRARY_PATH \
   node "$PWD/dist/consolidated-release-runtime.mjs"

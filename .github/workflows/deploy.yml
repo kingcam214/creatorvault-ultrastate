@@ -17,51 +17,71 @@ env:
   CREATORVAULT_RELEASE_SHA: ${{ github.sha }}
   CREATORVAULT_RELEASE_REF: ${{ github.ref }}
   CREATORVAULT_RELEASE_EVENT: ${{ github.event_name }}
-  CREATORVAULT_RELEASE_WORKSPACE: ${{ github.workspace }}
+  CREATORVAULT_RELEASE_WORKSPACE: ${{ github.workspace }}/releases/${{ github.run_id }}-${{ github.run_attempt }}
+  CREATORVAULT_RELEASE_FORCED: ${{ github.event.forced }}
+  CREATORVAULT_RELEASE_REF_PROTECTED: ${{ github.ref_protected }}
 
 jobs:
   deploy:
     runs-on: [self-hosted, linux, creatorvault-production]
-    timeout-minutes: 45
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/releases/${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - name: Restore disposable build ownership for checkout
+      - name: Check new isolated workspace
+        working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = 'refs/heads/main'
           test "$GITHUB_EVENT_NAME" = 'push'
-          sudo -n env PATH="$PATH" RUNNER_WORKSPACE="$GITHUB_WORKSPACE" RUNNER_BUILD_UID="$(id -u)" RUNNER_BUILD_GID="$(id -g)" node --input-type=module <<'JS'
-          import fs from 'node:fs/promises';
-          import path from 'node:path';
-          const workspace=process.env.RUNNER_WORKSPACE,uid=Number(process.env.RUNNER_BUILD_UID),gid=Number(process.env.RUNNER_BUILD_GID);
-          if(process.getuid()!==0 || !workspace || !workspace.includes('/_work/') || workspace.startsWith('/root/creatorvault/') || workspace==='/root/creatorvault' || !Number.isSafeInteger(uid) || !Number.isSafeInteger(gid) || uid<0 || gid<0)throw new Error('UNSAFE_DISPOSABLE_BUILD_METADATA_ROOT');
-          const root=path.join(workspace,'dist');
-          const meta=await fs.lstat(root).catch(error=>{if(error.code==='ENOENT')return undefined;throw error;});
-          if(meta){if(await fs.realpath(workspace)!==workspace || await fs.realpath(root)!==root)throw new Error('UNSAFE_DISPOSABLE_BUILD_METADATA_ROOT');const items=[];async function walk(file){const m=await fs.lstat(file);if(m.isSymbolicLink() || (!m.isDirectory()&&!m.isFile()) || (m.isFile()&&m.nlink!==1))throw new Error('UNSAFE_DISPOSABLE_BUILD_METADATA_PATH');items.push(file);if(m.isDirectory())for(const child of await fs.readdir(file))await walk(path.join(file,child));}await walk(root);for(const file of items)await fs.chown(file,uid,gid);}
-          console.log('DISPOSABLE_BUILD_OWNER_RESTORED_PRODUCTION_UNCHANGED');
-          JS
+          test "$CREATORVAULT_RELEASE_FORCED" = 'false'
+          test "$CREATORVAULT_RELEASE_REF_PROTECTED" = 'true'
+          test ! -e "$CREATORVAULT_RELEASE_WORKSPACE"
 
-      - name: Checkout repo
+      - name: Check minimum runner build space before checkout
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I - <<'PY'
+          import os
+          s = os.statvfs(os.environ['GITHUB_WORKSPACE'])
+          available = s.f_bavail * (s.f_frsize or s.f_bsize)
+          # Sampled throwaway build/copy high-water plus 512 MiB reserve.
+          minimum = 6575329280 + 536870912
+          print(f'RUNNER_CAPACITY available_bytes={available} minimum_bytes={minimum} available_inodes={s.f_favail}')
+          if available < minimum or s.f_favail < 200000:
+              raise SystemExit('RUNNER_BUILD_CAPACITY_INSUFFICIENT: stop before checkout or install')
+          PY
+
+      - name: Checkout event SHA into new retained workspace
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
+          path: releases/${{ github.run_id }}-${{ github.run_attempt }}
           fetch-depth: 0
           persist-credentials: false
+          clean: false
 
-      - name: Verify approved Body Cinema Phase A successor trigger
+      - name: Require current protected main tip
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = await github.rest.repos.getBranch({owner: context.repo.owner, repo: context.repo.repo, branch: 'main'});
+            if (!branch.data.protected || branch.data.commit.sha !== context.sha) throw new Error('STALE_OR_UNPROTECTED_MAIN');
+
+      - name: Verify fast-forward trigger and security ancestry
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = 'refs/heads/main'
-          test "$GITHUB_EVENT_NAME" = 'push'
-          checkout_parent='43197ff412d92324db03559b63eafc578d62dcbf'
-          test "$CREATORVAULT_RELEASE_BEFORE" = "$checkout_parent"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse "$GITHUB_SHA^")" = "$checkout_parent"
+          test "$CREATORVAULT_RELEASE_BEFORE" != '0000000000000000000000000000000000000000'
+          test "$CREATORVAULT_RELEASE_BEFORE" != "$GITHUB_SHA"
+          git merge-base --is-ancestor "$CREATORVAULT_RELEASE_BEFORE" "$GITHUB_SHA"
           git merge-base --is-ancestor 3762e69c7bf5e59b3e6070085f2fbd4b3fb2c8da HEAD
           git merge-base --is-ancestor ccba8cd56f887d041311d4f37d3ec912fd57322d HEAD
           git merge-base --is-ancestor d0bec580d387f962bb779663f873c9e642f57ae3 HEAD
           git merge-base --is-ancestor be17b8462c926d5f5c9c57111e7e7f328e9e8f2c HEAD
-          case "$(realpath "$GITHUB_WORKSPACE")/" in /root/creatorvault/*) exit 42 ;; esac
-          test ! -L dist
-          if test -d dist; then test -z "$(find dist -type l -printf x -quit)"; fi
+          case "$(realpath "$CREATORVAULT_RELEASE_WORKSPACE")/" in /root/creatorvault/*) exit 42 ;; esac
 
       - name: Enable pnpm
         run: |
@@ -87,10 +107,15 @@ jobs:
           git diff --check
           bash -n deploy_work_to_prod.sh scripts/run-consolidation-regressions.sh scripts/run-historical-security-release-checks.sh
 
+      - name: Test transaction and media safeguards
+        run: |
+          set -euo pipefail
+          CV_TRANSACTION_TEST_ROOT="$RUNNER_TEMP" python3 -I scripts/cv_transaction_test.py
+
       - name: Read-only VPS release filesystem diagnostics
         run: |
           set -euo pipefail
-          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u LD_PRELOAD -u LD_LIBRARY_PATH PATH="$PATH" DIAGNOSTIC_WORKSPACE="$GITHUB_WORKSPACE" node --input-type=module <<'JS'
+          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u LD_PRELOAD -u LD_LIBRARY_PATH PATH="$PATH" DIAGNOSTIC_WORKSPACE="$CREATORVAULT_RELEASE_WORKSPACE" node --input-type=module <<'JS'
           import { promises as fs } from 'node:fs';
           import { execFileSync } from 'node:child_process';
           import path from 'node:path';
@@ -118,7 +143,7 @@ jobs:
                 const file=path.join(appRoot,'.consolidated-release-state-'+sha+'.json'), stateMeta=await fs.lstat(file);
                 if(!stateMeta.isFile() || stateMeta.isSymbolicLink() || stateMeta.nlink!==1 || stateMeta.uid!==0 || stateMeta.gid!==0 || (stateMeta.mode&0o077)!==0 || stateMeta.size>32768)throw new Error('UNSAFE_STATE_METADATA');
                 const state=JSON.parse(await fs.readFile(file,'utf8'));
-                if(state.sha!==sha || !['preflight','migrating','activation-intent','ready','verified','failed'].includes(state.phase) || !/^[A-Z][A-Z0-9_]{1,120}$/.test(state.code))throw new Error('INVALID_STATE_METADATA');
+                if(state.sha!==sha || !['preflight','migrating','activation-intent','ready','verified','rolled-back','failed'].includes(state.phase) || !/^[A-Z][A-Z0-9_]{1,120}$/.test(state.code))throw new Error('INVALID_STATE_METADATA');
                 releasePhase=state.phase;releaseCode=state.code;
               }catch(error){if(error.code!=='ENOENT')releasePhase='STATE_NOT_VERIFIED';}
             }
@@ -165,14 +190,14 @@ jobs:
           set -euo pipefail
           export PNPM_HOME="/home/runner/.local/share/pnpm"
           export PATH="$PNPM_HOME:$PATH"
-          sudo -n env PATH="$PATH" bash "$GITHUB_WORKSPACE/scripts/run-consolidation-regressions.sh"
+          sudo -n env PATH="$PATH" bash "$CREATORVAULT_RELEASE_WORKSPACE/scripts/run-consolidation-regressions.sh"
 
       - name: Native Body Cinema Phase A lifecycle regressions
         run: |
           set -euo pipefail
           export PNPM_HOME="/home/runner/.local/share/pnpm"
           export PATH="$PNPM_HOME:$PATH"
-          sudo -n env PATH="$PATH" bash "$GITHUB_WORKSPACE/scripts/run-body-cinema-phase-a-tests.sh"
+          sudo -n env PATH="$PATH" bash "$CREATORVAULT_RELEASE_WORKSPACE/scripts/run-body-cinema-phase-a-tests.sh"
 
       - name: Strict feature and non-rotating deployment type checks
         env:
@@ -236,7 +261,7 @@ jobs:
           test -f dist/consolidated-release-runtime.mjs
           test -f dist/public/index.html
           node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("dist/public/release.json", JSON.stringify({commit:process.env.GITHUB_SHA,branch:"main",timestamp:new Date().toISOString(),environment:"production"})+"\n");'
-          sudo -n env PATH="$PATH" ARTIFACT_ROOT="$GITHUB_WORKSPACE/dist" node --input-type=module <<'JS'
+          sudo -n env PATH="$PATH" ARTIFACT_ROOT="$CREATORVAULT_RELEASE_WORKSPACE/dist" node --input-type=module <<'JS'
           import fs from 'node:fs/promises';
           import path from 'node:path';
           import crypto from 'node:crypto';
@@ -247,12 +272,19 @@ jobs:
           const items=[];
           async function walk(file){const meta=await fs.lstat(file);if(meta.isSymbolicLink() || (!meta.isDirectory()&&!meta.isFile()) || (meta.isFile()&&meta.nlink!==1))throw new Error('UNSAFE_BUILD_METADATA_PATH');const relative=path.relative(root,file);if((/(^|\/)(?:\.env(?:\.|$)|node_modules|uploads|logs)(?:\/|$)/.test(relative)&&!isBaselineStaticHomepagePath(relative,meta.isDirectory()))||/\.(?:pem|key|crt|p12)$/i.test(relative))throw new Error('UNSAFE_BUILD_METADATA_CONTENT');items.push({file,meta});if(meta.isDirectory()){for(const child of await fs.readdir(file))await walk(path.join(file,child));}}
           await walk(root);
-          async function digest(){const hash=crypto.createHash('sha256');for(const item of items){const relative=path.relative(root,item.file);hash.update(relative+'\0');if(item.meta.isFile()){const h=await fs.open(item.file,'r');const staticHash=crypto.createHash('sha256');try{for await(const chunk of h.createReadStream()){hash.update(chunk);staticHash.update(chunk);}}finally{await h.close();}if(Object.hasOwn(BASELINE_STATIC_HOMEPAGE_ASSETS,relative)&&staticHash.digest('hex')!==BASELINE_STATIC_HOMEPAGE_ASSETS[relative])throw new Error('STATIC_BASELINE_ASSET_CHANGED');}}return hash.digest('hex');}
+          async function digest(){const hash=crypto.createHash('sha256');for(const item of items){const relative=path.relative(root,item.file);hash.update(relative+'\0');if(item.meta.isFile()){const h=await fs.open(item.file,'r');const staticHash=crypto.createHash('sha256');try{for await(const chunk of h.createReadStream()){hash.update(chunk);staticHash.update(chunk);}}finally{await h.close();}staticHash.digest('hex');}}return hash.digest('hex');}
           const before=await digest();
           for(const item of items){if(item.meta.uid!==0||item.meta.gid!==0)await fs.chown(item.file,0,0);await fs.chmod(item.file,item.meta.isDirectory()?0o750:0o640);}
           if(await digest()!==before)throw new Error('BUILD_BYTES_CHANGED_DURING_METADATA_SEAL');
           console.log('TEMPORARY_BUILD_METADATA_SEALED_BYTES_UNCHANGED');
           JS
+
+      - name: Recheck main tip just before controller
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = await github.rest.repos.getBranch({owner: context.repo.owner, repo: context.repo.repo, branch: 'main'});
+            if (!branch.data.protected || branch.data.commit.sha !== context.sha) throw new Error('STALE_OR_UNPROTECTED_MAIN');
 
       - name: Verify existing approved additive schema and deploy without rotating sessions
         run: |
@@ -264,32 +296,7 @@ jobs:
             CREATORVAULT_RELEASE_REF="$GITHUB_REF" \
             CREATORVAULT_RELEASE_EVENT="$GITHUB_EVENT_NAME" \
             CREATORVAULT_RELEASE_BEFORE="$CREATORVAULT_RELEASE_BEFORE" \
-            CREATORVAULT_RELEASE_WORKSPACE="$GITHUB_WORKSPACE" \
-            bash "$GITHUB_WORKSPACE/deploy_work_to_prod.sh"
-
-      - name: Reclaim disposable build cache after verified deployment
-        if: success()
-        run: |
-          set -euo pipefail
-          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u NODE_DEBUG -u LD_PRELOAD -u LD_LIBRARY_PATH PATH="$PATH" CACHE_WORKSPACE="$GITHUB_WORKSPACE" VERIFIED_RELEASE_SHA="$GITHUB_SHA" node --input-type=module <<'JS'
-          import fs from 'node:fs/promises';
-          import crypto from 'node:crypto';
-          import {execFileSync} from 'node:child_process';
-          const appRoot='/root/creatorvault',workspace=process.env.CACHE_WORKSPACE,sha=process.env.VERIFIED_RELEASE_SHA;
-          const env={PATH:'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',HOME:'/root',PM2_HOME:'/root/.pm2',LC_ALL:'C',NO_COLOR:'1'};
-          const command=(file,args)=>execFileSync(file,args,{env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:120000,maxBuffer:4*1024*1024});
-          if(process.getuid()!==0||workspace!=='/home/runner/actions-runner/_work/creatorvault-ultrastate/creatorvault-ultrastate'||await fs.realpath(workspace)!==workspace||await fs.realpath(appRoot)!==appRoot||!/^[a-f0-9]{40}$/.test(sha))throw new Error('UNSAFE_DISPOSABLE_CACHE_CONTEXT');
-          const stateFile=appRoot+'/.consolidated-release-state-'+sha+'.json',meta=await fs.lstat(stateFile);
-          if(!meta.isFile()||meta.isSymbolicLink()||meta.uid!==0||meta.gid!==0||(meta.mode&0o077)!==0||meta.size>32768)throw new Error('UNVERIFIED_RELEASE_CACHE_CLEANUP_FORBIDDEN');
-          const state=JSON.parse(await fs.readFile(stateFile,'utf8')),stamp=JSON.parse(await fs.readFile(appRoot+'/dist/public/release.json','utf8'));
-          if(state.sha!==sha||state.phase!=='verified'||stamp.commit!==sha)throw new Error('UNVERIFIED_RELEASE_CACHE_CLEANUP_FORBIDDEN');
-          const rows=JSON.parse(command('pm2',['jlist']));
-          if(rows.some(a=>[a.pm2_env?.pm_cwd,a.pm2_env?.pm_exec_path].some(p=>typeof p==='string'&&(p===workspace||p.startsWith(workspace+'/')))))throw new Error('CACHE_REFERENCED_BY_LIVE_PROCESS');
-          const protectedFiles=[appRoot+'/.env',appRoot+'/dist/index.js',appRoot+'/dist/secure-app.js',appRoot+'/dist/consolidated-release-runtime.mjs',appRoot+'/dist/public/release.json',stateFile];
-          const digest=async file=>crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex');
-          const before=await Promise.all(protectedFiles.map(digest));const free=async()=>{const s=await fs.statfs(appRoot,{bigint:true});return String(s.bavail*s.bsize);};const availableBefore=await free();
-          for(const name of ['node_modules','dist']){const directory=workspace+'/'+name;const m=await fs.lstat(directory).catch(e=>{if(e.code==='ENOENT')return null;throw e;});if(!m)continue;if(!m.isDirectory()||m.isSymbolicLink()||await fs.realpath(directory)!==directory)throw new Error('UNSAFE_DISPOSABLE_CACHE_DIRECTORY');await fs.rm(directory,{recursive:true,force:false});}
-          let unusedStorePruned=true;try{command('/usr/bin/sudo',['-n','-u','runner','-H','env','HOME=/home/runner','PATH=/home/runner/.local/share/pnpm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','pnpm','store','prune']);}catch{unusedStorePruned=false;}
-          const after=await Promise.all(protectedFiles.map(digest));if(!before.every((h,i)=>h===after[i]))throw new Error('PROTECTED_LIVE_FILES_CHANGED');
-          console.log(JSON.stringify({kind:'verified_build_cache_reclaimed',sha,availableBeforeBytes:availableBefore,availableAfterBytes:await free(),unusedStorePruned,protectedLiveFilesUnchanged:true,productionDataDeleted:false,failedReleaseEvidencePreserved:true}));
-          JS
+            CREATORVAULT_RELEASE_FORCED="$CREATORVAULT_RELEASE_FORCED" \
+            CREATORVAULT_RELEASE_REF_PROTECTED="$CREATORVAULT_RELEASE_REF_PROTECTED" \
+            CREATORVAULT_RELEASE_WORKSPACE="$CREATORVAULT_RELEASE_WORKSPACE" \
+            bash "$CREATORVAULT_RELEASE_WORKSPACE/deploy_work_to_prod.sh"

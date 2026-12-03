@@ -1212,3 +1212,57 @@ export async function applyBodyCinemaPhaseAMigration(
   }
   fail("CONTROL_FLOW_INVALID");
 }
+
+/**
+ * Verify an already-applied Phase A state without applying or recovering it.
+ * The advisory lock coordinates with this module's migrator, not arbitrary DDL
+ * or ledger writers. A successful inspection is a point-in-time proof only.
+ */
+export async function verifyBodyCinemaPhaseAMigrationReadOnly(
+  databaseUrl: string,
+  root: string
+): Promise<{ alreadyApplied: 2 }> {
+  if (
+    typeof databaseUrl !== "string" || databaseUrl.trim().length === 0 ||
+    typeof root !== "string" || root.length === 0
+  )
+    fail("INVALID_ARGUMENT");
+  await Promise.all([
+    loadPinnedMigration(root, BODY_CINEMA_PHASE_A_MIGRATION),
+    loadPinnedMigration(root, BODY_CINEMA_PLAN_SOURCE_SCOPE_MIGRATION),
+  ]);
+  const connection = await mysql
+    .createConnection(databaseUrl)
+    .catch(() => fail("CONNECTION_FAILED"));
+  let locked = false;
+  try {
+    await acquireLock(connection);
+    locked = true;
+    await verifyLegacyMigrationsReadOnly(databaseUrl, root);
+    if (!(await tableExists(connection, MIGRATION_TABLE)))
+      fail("MIGRATION_LEDGER_MISSING");
+    if (!(await canonicalMigrationTable(connection)))
+      fail("MIGRATION_LEDGER_INVALID");
+    if (!(await runtimeTablePrerequisitesMatch(connection)))
+      fail("RUNTIME_SCHEMA_PREREQUISITES_INVALID");
+    const metadata = await recordState(connection);
+    const scopeMetadata = await recordState(connection, BODY_CINEMA_PLAN_SOURCE_SCOPE_MIGRATION);
+    if (metadata !== "recorded") fail("MIGRATION_PENDING");
+    if (scopeMetadata !== "recorded") fail("SCOPE_MIGRATION_PENDING");
+    if (!(await tableExists(connection, LIFECYCLE_TABLE)) ||
+        !(await lifecycleFingerprintMatches(connection, true)))
+      fail("RECORDED_SCOPE_SCHEMA_MISMATCH");
+    if (await scopePreservationIntent(connection) === null)
+      fail("RECORDED_SCOPE_SCHEMA_MISMATCH");
+    // The intent proves the migration's preservation protocol ran; historical
+    // rows can legitimately change after release and are not compared to it.
+    return { alreadyApplied: 2 };
+  } catch (error: unknown) {
+    if (error instanceof BodyCinemaPhaseAMigrationError) throw error;
+    fail("DATABASE_INSPECTION_FAILED");
+  } finally {
+    if (locked) await releaseLock(connection);
+    await connection.end().catch(() => undefined);
+  }
+  fail("CONTROL_FLOW_INVALID");
+}
