@@ -26,4 +26,4 @@ cd -- "$CREATORVAULT_RELEASE_WORKSPACE"
 # It does not apply DDL. The original signing source and supervisor remain in force.
 exec env -u NODE_OPTIONS -u NODE_PATH -u NODE_DEBUG -u NODE_DEBUG_NATIVE \
   -u DEBUG -u BASH_ENV -u ENV -u LD_PRELOAD -u LD_LIBRARY_PATH \
-  node "$PWD/dist/consolidated-release-runtime.mjs"
+  /usr/bin/node "$PWD/dist/consolidated-release-runtime.mjs"

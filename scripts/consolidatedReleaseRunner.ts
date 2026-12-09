@@ -906,28 +906,13 @@ async function treeDigest(directory: string): Promise<string> {
 }
 
 async function assertPackageParity(workspace: string): Promise<void> {
-  const currentText = await fs.readFile(`${APP_ROOT}/package.json`, "utf8");
-  const candidateText = await fs.readFile(
-    path.join(workspace, "package.json"),
-    "utf8"
-  );
-  let current: Record<string, unknown>;
-  let candidate: Record<string, unknown>;
-  try {
-    current = record(JSON.parse(currentText) as unknown);
-    candidate = record(JSON.parse(candidateText) as unknown);
-  } catch {
-    throw new ReleaseFailure("CONSOLIDATED_PACKAGE_METADATA_INVALID");
+  // The initial loader and both supervised/transaction checks use the same
+  // installed tree. Byte equality is stricter than comparing dependency fields.
+  for (const name of ["package.json", "pnpm-lock.yaml"]) {
+    const current = await fs.readFile(path.join(APP_ROOT, name));
+    const candidate = await fs.readFile(path.join(workspace, name));
+    requireRelease(current.equals(candidate), "CONSOLIDATED_DEPENDENCY_OR_LOCKFILE_MISMATCH");
   }
-  requireRelease(
-    JSON.stringify(current.dependencies) ===
-      JSON.stringify(candidate.dependencies) &&
-      JSON.stringify(current.devDependencies) ===
-        JSON.stringify(candidate.devDependencies) &&
-      (await fs.readFile(`${APP_ROOT}/pnpm-lock.yaml`, "utf8")) ===
-        (await fs.readFile(path.join(workspace, "pnpm-lock.yaml"), "utf8")),
-    "CONSOLIDATED_DEPENDENCY_OR_LOCKFILE_MISMATCH"
-  );
 }
 
 async function stageCandidate(workspace: string, sha: string): Promise<string> {

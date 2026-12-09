@@ -18,13 +18,21 @@ env:
   CREATORVAULT_RELEASE_REF: ${{ github.ref }}
   CREATORVAULT_RELEASE_EVENT: ${{ github.event_name }}
   CREATORVAULT_RELEASE_WORKSPACE: ${{ github.workspace }}/releases/${{ github.run_id }}-${{ github.run_attempt }}
+  CREATORVAULT_ARTIFACT_DOWNLOAD: ${{ github.workspace }}/artifact-downloads/${{ github.run_id }}-${{ github.run_attempt }}
   CREATORVAULT_RELEASE_FORCED: ${{ github.event.forced }}
   CREATORVAULT_RELEASE_REF_PROTECTED: ${{ github.ref_protected }}
 
 jobs:
-  deploy:
-    runs-on: [self-hosted, linux, creatorvault-production]
-    timeout-minutes: 60
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      sha256: ${{ steps.package.outputs.sha256 }}
+      archive_bytes: ${{ steps.package.outputs.archive_bytes }}
+      checkout_bytes: ${{ steps.model.outputs.checkout_bytes }}
+      checkout_inodes: ${{ steps.model.outputs.checkout_inodes }}
+      sparse_mode: ${{ steps.plan.outputs.mode }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}/releases/${{ github.run_id }}-${{ github.run_attempt }}
@@ -55,7 +63,7 @@ jobs:
           PY
 
       - name: Checkout event SHA into new retained workspace
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
           path: releases/${{ github.run_id }}-${{ github.run_attempt }}
@@ -64,7 +72,7 @@ jobs:
           clean: false
 
       - name: Require current protected main tip
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const branch = await github.rest.repos.getBranch({owner: context.repo.owner, repo: context.repo.repo, branch: 'main'});
@@ -83,13 +91,84 @@ jobs:
           git merge-base --is-ancestor be17b8462c926d5f5c9c57111e7e7f328e9e8f2c HEAD
           case "$(realpath "$CREATORVAULT_RELEASE_WORKSPACE")/" in /root/creatorvault/*) exit 42 ;; esac
 
-      - name: Enable pnpm
+      - name: Plan the conservative deploy checkout from complete history
+        id: plan
         run: |
           set -euo pipefail
-          export PNPM_HOME="/home/runner/.local/share/pnpm"
-          export PATH="$PNPM_HOME:$PATH"
-          command -v pnpm >/dev/null
-          pnpm --version
+          mode="$(/usr/bin/python3 -I scripts/cv_sparse_checkout.py plan "$PWD")"
+          [[ "$mode" = include || "$mode" = exclude ]]
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Gate the extra hosted model checkout
+        run: |
+          set -euo pipefail
+          read -r bytes inodes < <(/usr/bin/python3 -I scripts/cv_sparse_checkout.py measure "$PWD")
+          /usr/bin/python3 -I - "$bytes" "$inodes" <<'PY'
+          import os, sys
+          size, count = map(int, sys.argv[1:])
+          s = os.statvfs(os.environ['GITHUB_WORKSPACE']); b = s.f_frsize or s.f_bsize
+          # Model checkout is transient and coexists with the full build checkout.
+          need = 2*size + 64*1024*1024 + 536870912
+          nodes = 2*count + 10000
+          print(f'HOSTED_MODEL_CAPACITY free_bytes={s.f_bavail*b} needed_bytes={need} free_inodes={s.f_favail} needed_inodes={nodes}')
+          if s.f_bavail*b < need or s.f_favail < nodes: raise SystemExit('HOSTED_MODEL_CAPACITY_INSUFFICIENT')
+          PY
+
+      - name: Model sparse deploy checkout without unchanged videos
+        if: steps.plan.outputs.mode == 'exclude'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-model/${{ github.run_id }}-${{ github.run_attempt }}
+          fetch-depth: 0
+          persist-credentials: false
+          clean: false
+          filter: blob:limit=4194305
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/client/public/videos/
+
+      - name: Model deploy checkout including touched videos
+        if: steps.plan.outputs.mode == 'include'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: checkout-model/${{ github.run_id }}-${{ github.run_attempt }}
+          fetch-depth: 0
+          persist-credentials: false
+          clean: false
+          filter: blob:limit=4194305
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+
+      - name: Verify and measure actual deploy-checkout model
+        id: model
+        env:
+          SPARSE_MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          set -euo pipefail
+          model="$GITHUB_WORKSPACE/checkout-model/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C "$model" remote remove origin
+          /usr/bin/python3 -I scripts/cv_sparse_checkout.py verify "$model" "$SPARSE_MODE"
+          read -r bytes inodes < <(/usr/bin/python3 -I scripts/cv_sparse_checkout.py measure "$model")
+          [[ "$bytes" =~ ^[1-9][0-9]*$ && "$inodes" =~ ^[1-9][0-9]*$ ]]
+          echo "checkout_bytes=$bytes" >> "$GITHUB_OUTPUT"
+          echo "checkout_inodes=$inodes" >> "$GITHUB_OUTPUT"
+          # Only the transient hosted model is removed; the full build remains.
+          rm -rf -- "$model"
+
+      - name: Set up Node 20.20.0 on hosted build runner
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20.20.0
+
+      - name: Set up pnpm 10.4.1 on hosted build runner
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.4.1
+          run_install: false
 
       - name: Install dependencies
         run: |
@@ -112,45 +191,10 @@ jobs:
           set -euo pipefail
           CV_TRANSACTION_TEST_ROOT="$RUNNER_TEMP" python3 -I scripts/cv_transaction_test.py
 
-      - name: Read-only VPS release filesystem diagnostics
+      - name: Test hosted artifact transport safeguards
         run: |
           set -euo pipefail
-          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u LD_PRELOAD -u LD_LIBRARY_PATH PATH="$PATH" DIAGNOSTIC_WORKSPACE="$CREATORVAULT_RELEASE_WORKSPACE" node --input-type=module <<'JS'
-          import { promises as fs } from 'node:fs';
-          import { execFileSync } from 'node:child_process';
-          import path from 'node:path';
-          const appRoot='/root/creatorvault', workspace=process.env.DIAGNOSTIC_WORKSPACE;
-          if(process.getuid()!==0 || !workspace || !workspace.includes('/_work/') || workspace===appRoot || workspace.startsWith(appRoot+'/'))throw new Error('UNSAFE_READ_ONLY_DIAGNOSTIC_CONTEXT');
-          const meta=await fs.lstat(appRoot);
-          if(!meta.isDirectory() || meta.isSymbolicLink() || await fs.realpath(appRoot)!==appRoot || await fs.realpath(workspace)!==workspace)throw new Error('UNSAFE_READ_ONLY_DIAGNOSTIC_ROOT');
-          for(const directory of [appRoot,workspace,'/tmp']){
-            const stat=await fs.statfs(directory,{bigint:true});
-            console.log(JSON.stringify({kind:'filesystem',directory,type:stat.type.toString(),totalBytes:(stat.blocks*stat.bsize).toString(),availableBytes:(stat.bavail*stat.bsize).toString(),freeBytes:(stat.bfree*stat.bsize).toString(),totalInodes:stat.files.toString(),freeInodes:stat.ffree.toString()}));
-          }
-          const names=(await fs.readdir(appRoot)).filter(name=>/^(?:\.consolidated-release-(?:stage|control)-[a-f0-9]{40}|dist\.secure-[a-f0-9]{40}|dist|node_modules|uploads|logs|\.consolidated-release-backups)$/.test(name)).sort();
-          if(names.length>100)throw new Error('READ_ONLY_DIAGNOSTIC_DIRECTORY_LIMIT');
-          for(const name of names){
-            const directory=path.join(appRoot,name), item=await fs.lstat(directory);
-            if(!item.isDirectory() || item.isSymbolicLink() || await fs.realpath(directory)!==directory){console.log(JSON.stringify({kind:'directory_skipped',name,reason:'NOT_CANONICAL_DIRECTORY'}));continue;}
-            const output=execFileSync('/usr/bin/du',['-sx','--block-size=1','--',directory],{encoding:'utf8',timeout:60000,maxBuffer:4096,env:{PATH:'/usr/bin:/bin',LC_ALL:'C'},stdio:['ignore','pipe','pipe']});
-            const bytes=/^([0-9]+)\s/.exec(output)?.[1];
-            if(!bytes)throw new Error('READ_ONLY_DIAGNOSTIC_SIZE_INVALID');
-            const sha=/^\.consolidated-release-(?:stage|control)-([a-f0-9]{40})$/.exec(name)?.[1];
-            let releasePhase='NOT_A_TEMPORARY_RELEASE_DIRECTORY',releaseCode;
-            if(sha){
-              releasePhase='NO_RECORDED_STATE';
-              try{
-                const file=path.join(appRoot,'.consolidated-release-state-'+sha+'.json'), stateMeta=await fs.lstat(file);
-                if(!stateMeta.isFile() || stateMeta.isSymbolicLink() || stateMeta.nlink!==1 || stateMeta.uid!==0 || stateMeta.gid!==0 || (stateMeta.mode&0o077)!==0 || stateMeta.size>32768)throw new Error('UNSAFE_STATE_METADATA');
-                const state=JSON.parse(await fs.readFile(file,'utf8'));
-                if(state.sha!==sha || !['preflight','migrating','activation-intent','ready','verified','rolled-back','failed'].includes(state.phase) || !/^[A-Z][A-Z0-9_]{1,120}$/.test(state.code))throw new Error('INVALID_STATE_METADATA');
-                releasePhase=state.phase;releaseCode=state.code;
-              }catch(error){if(error.code!=='ENOENT')releasePhase='STATE_NOT_VERIFIED';}
-            }
-            console.log(JSON.stringify({kind:'directory_size',name,bytes,releasePhase,releaseCode,deletionAuthorized:false}));
-          }
-          console.log('READ_ONLY_STORAGE_DIAGNOSTICS_COMPLETE_NO_FILES_CHANGED');
-          JS
+          sudo -n env CV_TEST_NODE="$(command -v node)" /usr/bin/python3 -I scripts/cv_hosted_artifact_test.py
 
       - name: Historical completed security-controller regressions
         run: |
@@ -180,10 +224,12 @@ jobs:
           set -euo pipefail
           command -v apt-get >/dev/null
           command -v dpkg-deb >/dev/null
+          # Only the ephemeral hosted VM is changed, never the production VPS.
+          sudo -n apt-get update -qq
+          sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
           command -v ffmpeg >/dev/null
           command -v ffprobe >/dev/null
           # Database binaries are extracted privately if needed, never installed.
-          sudo -n apt-get update -qq
 
       - name: Retained Stripe Persona Video Studio and additive migration regressions
         run: |
@@ -248,6 +294,13 @@ jobs:
           set -euo pipefail
           export PNPM_HOME="/home/runner/.local/share/pnpm"
           export PATH="$PNPM_HOME:$PATH"
+          # Match the observed previous isolated build: no inherited VITE_*
+          # variables or loaded Vite env files. In particular, never transfer
+          # the live .env or implicitly publish its VITE_ prefixed secrets.
+          while IFS= read -r name; do unset "$name"; done < <(compgen -A variable | sed -n '/^VITE_/p')
+          for file in .env .env.local .env.production .env.production.local; do
+            test ! -e "$file" && test ! -L "$file"
+          done
           pnpm build:client
 
       - name: Stamp and validate guarded consolidated artifact
@@ -261,7 +314,303 @@ jobs:
           test -f dist/consolidated-release-runtime.mjs
           test -f dist/public/index.html
           node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("dist/public/release.json", JSON.stringify({commit:process.env.GITHUB_SHA,branch:"main",timestamp:new Date().toISOString(),environment:"production"})+"\n");'
-          sudo -n env PATH="$PATH" ARTIFACT_ROOT="$CREATORVAULT_RELEASE_WORKSPACE/dist" node --input-type=module <<'JS'
+
+      - name: Reject unsafe build content before artifact upload
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs/promises';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          const root=path.resolve('dist');
+          const {isBaselineStaticHomepagePath}=await import(pathToFileURL(path.join(root,'consolidated-release-runtime.mjs')).href);
+          async function walk(file){
+            const m=await fs.lstat(file), r=path.relative(root,file);
+            if(m.isSymbolicLink() || (!m.isDirectory() && !m.isFile()) || (m.isFile() && m.nlink!==1))throw new Error('UNSAFE_BUILD_CONTENT');
+            if((/(^|\/)(?:\.env(?:\.|$)|node_modules|uploads|storage|logs)(?:\/|$)/.test(r) && !isBaselineStaticHomepagePath(r,m.isDirectory())) || /\.(?:pem|key|crt|p12)$/i.test(r))throw new Error('UNSAFE_BUILD_CONTENT');
+            if(m.isDirectory())for(const child of await fs.readdir(file))await walk(path.join(file,child));
+          }
+          await walk(root);
+          console.log('HOSTED_BUILD_CONTENT_PATH_CHECK=PASS');
+          JS
+
+      - name: Package guarded dist-only build
+        id: package
+        env:
+          SPARSE_MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(node --version)" = v20.20.0
+          dir="$(mktemp -d "$RUNNER_TEMP/cv-hosted-artifact.XXXXXXXX")"
+          export HOSTED_PACKAGE_DIR="$dir"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const digest=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+          const metadata={commit:process.env.GITHUB_SHA,run_id:process.env.GITHUB_RUN_ID,run_attempt:process.env.GITHUB_RUN_ATTEMPT,ref:process.env.GITHUB_REF,platform:process.platform,arch:process.arch,node:process.version,package_sha256:digest('package.json'),lock_sha256:digest('pnpm-lock.yaml')};
+          fs.writeFileSync(process.env.HOSTED_PACKAGE_DIR+'/build-metadata.json',JSON.stringify(metadata)+'\n',{flag:'wx',mode:0o600});
+          JS
+          /usr/bin/python3 -I scripts/cv_hosted_artifact.py --write-video-contract "$SPARSE_MODE" "$dir/build-metadata.json" "$PWD/dist"
+          exclude=()
+          if [[ "$SPARSE_MODE" = exclude ]]; then
+            exclude=(--anchored --no-wildcards --exclude=dist/public/videos)
+          elif [[ "$SPARSE_MODE" != include ]]; then exit 42; fi
+          # The tests run under sudo, so archive as root on this ephemeral hosted VM.
+          # Hard-dereference copies file bytes rather than transporting hardlinks.
+          sudo -n tar --hard-dereference --format=pax "${exclude[@]}" -czf "$dir/creatorvault.tar.gz" -C "$CREATORVAULT_RELEASE_WORKSPACE" dist -C "$dir" build-metadata.json
+          /usr/bin/python3 -I scripts/cv_hosted_artifact.py --check-video-contract "$dir/build-metadata.json" "$PWD/dist"
+          sudo -n chown "$(id -u):$(id -g)" "$dir/creatorvault.tar.gz"
+          hash="$(sha256sum "$dir/creatorvault.tar.gz" | cut -d ' ' -f1)"
+          [[ "$hash" =~ ^[a-f0-9]{64}$ ]]
+          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
+          echo "archive_bytes=$(stat -c %s "$dir/creatorvault.tar.gz")" >> "$GITHUB_OUTPUT"
+          echo "path=$dir/creatorvault.tar.gz" >> "$GITHUB_OUTPUT"
+
+      - name: Upload immutable same-run build artifact
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: creatorvault-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.package.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: false
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, linux, creatorvault-production]
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/releases/${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check new isolated workspace
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$GITHUB_EVENT_NAME" = 'push'
+          test "$CREATORVAULT_RELEASE_FORCED" = 'false'
+          test "$CREATORVAULT_RELEASE_REF_PROTECTED" = 'true'
+          test ! -e "$CREATORVAULT_RELEASE_WORKSPACE"
+
+      - name: Gate checkout capacity on measured hosted checkout
+        working-directory: ${{ github.workspace }}
+        env:
+          CHECKOUT_BYTES: ${{ needs.build.outputs.checkout_bytes }}
+          CHECKOUT_INODES: ${{ needs.build.outputs.checkout_inodes }}
+          ARCHIVE_BYTES: ${{ needs.build.outputs.archive_bytes }}
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I - <<'PY'
+          import os
+          e=os.environ
+          values=[e['CHECKOUT_BYTES'],e['CHECKOUT_INODES'],e['ARCHIVE_BYTES']]
+          if any(not x.isascii() or not x.isdigit() or int(x)<=0 for x in values): raise SystemExit('HOSTED_CHECKOUT_BUDGET_INVALID')
+          work=e['GITHUB_WORKSPACE']; temp=e['RUNNER_TEMP']
+          # Same filesystem is required for an atomic private move and makes
+          # transport and checkout temporary allocations visible to both gates.
+          # Reserve both the measured checkout and the later artifact transport.
+          if len({os.stat(x).st_dev for x in (work,temp,'/root')}) != 1: raise SystemExit('HOSTED_FILESYSTEM_LAYOUT_UNSUPPORTED')
+          st=os.statvfs(work); b=st.f_frsize or st.f_bsize
+          need=2*int(values[0])+2*int(values[1])*b+3*int(values[2])+128*1024*1024+536870912
+          nodes=2*int(values[1])+10000
+          print(f'HOSTED_CHECKOUT_CAPACITY free_bytes={st.f_bavail*b} needed_bytes={need} free_inodes={st.f_favail} needed_inodes={nodes}')
+          if st.f_bavail*b < need or st.f_favail < nodes: raise SystemExit('HOSTED_CHECKOUT_CAPACITY_INSUFFICIENT')
+          PY
+
+      - name: Sparse deploy checkout without unchanged videos
+        if: needs.build.outputs.sparse_mode == 'exclude'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: releases/${{ github.run_id }}-${{ github.run_attempt }}
+          fetch-depth: 0
+          persist-credentials: false
+          clean: false
+          filter: blob:limit=4194305
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/client/public/videos/
+
+      - name: Deploy checkout including touched videos
+        if: needs.build.outputs.sparse_mode == 'include'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: releases/${{ github.run_id }}-${{ github.run_attempt }}
+          fetch-depth: 0
+          persist-credentials: false
+          clean: false
+          filter: blob:limit=4194305
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+
+      - name: Require offline sparse history and immutable mode
+        env:
+          SPARSE_MODE: ${{ needs.build.outputs.sparse_mode }}
+        run: |
+          set -euo pipefail
+          git remote remove origin
+          /usr/bin/python3 -I scripts/cv_sparse_checkout.py verify "$PWD" "$SPARSE_MODE"
+
+
+      - name: Require current protected main tip
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const branch = await github.rest.repos.getBranch({owner: context.repo.owner, repo: context.repo.repo, branch: 'main'});
+            if (!branch.data.protected || branch.data.commit.sha !== context.sha) throw new Error('STALE_OR_UNPROTECTED_MAIN');
+
+      - name: Verify fast-forward trigger and security ancestry
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$CREATORVAULT_RELEASE_BEFORE" != '0000000000000000000000000000000000000000'
+          test "$CREATORVAULT_RELEASE_BEFORE" != "$GITHUB_SHA"
+          git merge-base --is-ancestor "$CREATORVAULT_RELEASE_BEFORE" "$GITHUB_SHA"
+          git merge-base --is-ancestor 3762e69c7bf5e59b3e6070085f2fbd4b3fb2c8da HEAD
+          git merge-base --is-ancestor ccba8cd56f887d041311d4f37d3ec912fd57322d HEAD
+          git merge-base --is-ancestor d0bec580d387f962bb779663f873c9e642f57ae3 HEAD
+          git merge-base --is-ancestor be17b8462c926d5f5c9c57111e7e7f328e9e8f2c HEAD
+          case "$(realpath "$CREATORVAULT_RELEASE_WORKSPACE")/" in /root/creatorvault/*) exit 42 ;; esac
+
+      - name: Read-only VPS release filesystem diagnostics
+        run: |
+          set -euo pipefail
+          # Do not run a PATH-selected, runner-writable Node as root, even for diagnostics.
+          sudo -n /usr/bin/python3 -I - <<'PY'
+          import os, stat
+          for name in ('/', '/usr', '/usr/bin', '/usr/bin/node'):
+              n=os.lstat(name)
+              if n.st_uid != 0 or n.st_gid != 0 or n.st_mode & 0o022 or stat.S_ISLNK(n.st_mode): raise SystemExit('HOSTED_NODE_PATH_UNPROTECTED')
+              if name == '/usr/bin/node' and (not stat.S_ISREG(n.st_mode) or n.st_nlink != 1): raise SystemExit('HOSTED_NODE_PATH_UNPROTECTED')
+          PY
+          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u LD_PRELOAD -u LD_LIBRARY_PATH PATH='/usr/bin:/bin' DIAGNOSTIC_WORKSPACE="$CREATORVAULT_RELEASE_WORKSPACE" /usr/bin/node --input-type=module <<'JS'
+          import { promises as fs } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import path from 'node:path';
+          const appRoot='/root/creatorvault', workspace=process.env.DIAGNOSTIC_WORKSPACE;
+          if(process.getuid()!==0 || !workspace || !workspace.includes('/_work/') || workspace===appRoot || workspace.startsWith(appRoot+'/'))throw new Error('UNSAFE_READ_ONLY_DIAGNOSTIC_CONTEXT');
+          const meta=await fs.lstat(appRoot);
+          if(!meta.isDirectory() || meta.isSymbolicLink() || await fs.realpath(appRoot)!==appRoot || await fs.realpath(workspace)!==workspace)throw new Error('UNSAFE_READ_ONLY_DIAGNOSTIC_ROOT');
+          for(const directory of [appRoot,workspace,'/tmp']){
+            const stat=await fs.statfs(directory,{bigint:true});
+            console.log(JSON.stringify({kind:'filesystem',directory,type:stat.type.toString(),totalBytes:(stat.blocks*stat.bsize).toString(),availableBytes:(stat.bavail*stat.bsize).toString(),freeBytes:(stat.bfree*stat.bsize).toString(),totalInodes:stat.files.toString(),freeInodes:stat.ffree.toString()}));
+          }
+          const names=(await fs.readdir(appRoot)).filter(name=>/^(?:\.consolidated-release-(?:stage|control)-[a-f0-9]{40}|dist\.secure-[a-f0-9]{40}|dist|node_modules|uploads|logs|\.consolidated-release-backups)$/.test(name)).sort();
+          if(names.length>100)throw new Error('READ_ONLY_DIAGNOSTIC_DIRECTORY_LIMIT');
+          for(const name of names){
+            const directory=path.join(appRoot,name), item=await fs.lstat(directory);
+            if(!item.isDirectory() || item.isSymbolicLink() || await fs.realpath(directory)!==directory){console.log(JSON.stringify({kind:'directory_skipped',name,reason:'NOT_CANONICAL_DIRECTORY'}));continue;}
+            const output=execFileSync('/usr/bin/du',['-sx','--block-size=1','--',directory],{encoding:'utf8',timeout:60000,maxBuffer:4096,env:{PATH:'/usr/bin:/bin',LC_ALL:'C'},stdio:['ignore','pipe','pipe']});
+            const bytes=/^([0-9]+)\s/.exec(output)?.[1];
+            if(!bytes)throw new Error('READ_ONLY_DIAGNOSTIC_SIZE_INVALID');
+            const sha=/^\.consolidated-release-(?:stage|control)-([a-f0-9]{40})$/.exec(name)?.[1];
+            let releasePhase='NOT_A_TEMPORARY_RELEASE_DIRECTORY',releaseCode;
+            if(sha){
+              releasePhase='NO_RECORDED_STATE';
+              try{
+                const file=path.join(appRoot,'.consolidated-release-state-'+sha+'.json'), stateMeta=await fs.lstat(file);
+                if(!stateMeta.isFile() || stateMeta.isSymbolicLink() || stateMeta.nlink!==1 || stateMeta.uid!==0 || stateMeta.gid!==0 || (stateMeta.mode&0o077)!==0 || stateMeta.size>32768)throw new Error('UNSAFE_STATE_METADATA');
+                const state=JSON.parse(await fs.readFile(file,'utf8'));
+                if(state.sha!==sha || !['preflight','migrating','activation-intent','ready','verified','rolled-back','failed'].includes(state.phase) || !/^[A-Z][A-Z0-9_]{1,120}$/.test(state.code))throw new Error('INVALID_STATE_METADATA');
+                releasePhase=state.phase;releaseCode=state.code;
+              }catch(error){if(error.code!=='ENOENT')releasePhase='STATE_NOT_VERIFIED';}
+            }
+            console.log(JSON.stringify({kind:'directory_size',name,bytes,releasePhase,releaseCode,deletionAuthorized:false}));
+          }
+          console.log('READ_ONLY_STORAGE_DIAGNOSTICS_COMPLETE_NO_FILES_CHANGED');
+          JS
+
+      - name: Check artifact download destination
+        working-directory: ${{ github.workspace }}
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+          ARCHIVE_BYTES: ${{ needs.build.outputs.archive_bytes }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$ARCHIVE_BYTES" =~ ^[1-9][0-9]*$ ]]
+          test ! -e "$CREATORVAULT_ARTIFACT_DOWNLOAD" && test ! -L "$CREATORVAULT_ARTIFACT_DOWNLOAD"
+          /usr/bin/python3 -I - <<'PY'
+          import os
+          st=os.statvfs(os.environ['GITHUB_WORKSPACE']); b=st.f_frsize or st.f_bsize
+          # Outer v4 ZIP/download temporary, extracted tar and protected copy,
+          # plus conservative ZIP overhead and reserve. Same-device gate above.
+          need=3*int(os.environ['ARCHIVE_BYTES'])+64*1024*1024+536870912
+          nodes=10016
+          print(f'HOSTED_DOWNLOAD_CAPACITY free_bytes={st.f_bavail*b} needed_bytes={need} free_inodes={st.f_favail} needed_inodes={nodes}')
+          if st.f_bavail*b < need or st.f_favail < nodes: raise SystemExit('HOSTED_DOWNLOAD_CAPACITY_INSUFFICIENT')
+          PY
+
+      - name: Download the exact successful build artifact from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ env.CREATORVAULT_ARTIFACT_DOWNLOAD }}
+
+      - name: Protect workspace, verify dist-only artifact and bind installed runtime
+        working-directory: ${{ github.workspace }}
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.sha256 }}
+          ARCHIVE_BYTES: ${{ needs.build.outputs.archive_bytes }}
+          SPARSE_MODE: ${{ needs.build.outputs.sparse_mode }}
+        run: |
+          set -euo pipefail
+          test "$(find "$CREATORVAULT_ARTIFACT_DOWNLOAD" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          test "$(stat -c %s "$CREATORVAULT_ARTIFACT_DOWNLOAD/creatorvault.tar.gz")" = "$ARCHIVE_BYTES"
+          # Move the complete checkout atomically out of runner-writable parents.
+          # The private directory prevents substitution of the node_modules link.
+          sudo -n env SOURCE="$CREATORVAULT_RELEASE_WORKSPACE" RUN_ID="$GITHUB_RUN_ID" ATTEMPT="$GITHUB_RUN_ATTEMPT" /usr/bin/python3 -I - <<'PY'
+          import os, re, stat
+          from pathlib import Path
+          e=os.environ; run=e['RUN_ID']; attempt=e['ATTEMPT']; src=Path(e['SOURCE'])
+          if not re.fullmatch(r'[1-9][0-9]*',run) or not re.fullmatch(r'[1-9][0-9]*',attempt): raise SystemExit('HOSTED_WORKSPACE_ID_INVALID')
+          if src.name != run+'-'+attempt or src.is_symlink() or src.resolve(strict=True) != src: raise SystemExit('HOSTED_WORKSPACE_INVALID')
+          for name in ('/usr','/usr/bin','/usr/bin/node'):
+              n=os.lstat(name)
+              if n.st_uid != 0 or n.st_gid != 0 or n.st_mode & 0o022 or stat.S_ISLNK(n.st_mode): raise SystemExit('HOSTED_NODE_PATH_UNPROTECTED')
+              if name == '/usr/bin/node' and (not stat.S_ISREG(n.st_mode) or n.st_nlink != 1): raise SystemExit('HOSTED_NODE_PATH_UNPROTECTED')
+          fd=os.open(src,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW); original=os.fstat(fd)
+          base=Path('/root/.creatorvault-hosted-workspaces')
+          try: base.mkdir(mode=0o700)
+          except FileExistsError: pass
+          m=base.lstat()
+          if not stat.S_ISDIR(m.st_mode) or m.st_uid != 0 or m.st_gid != 0 or m.st_mode & 0o077 or base.resolve(strict=True) != base: raise SystemExit('HOSTED_PRIVATE_ROOT_INVALID')
+          dst=base/src.name
+          if os.path.lexists(dst): raise SystemExit('HOSTED_PRIVATE_WORKSPACE_EXISTS')
+          # renameat2 NOREPLACE prevents even another privileged invocation from replacing a destination.
+          import ctypes
+          libc=ctypes.CDLL(None,use_errno=True)
+          if libc.renameat2(-100,os.fsencode(src),-100,os.fsencode(dst),1) != 0: raise OSError(ctypes.get_errno(),'HOSTED_WORKSPACE_MOVE_FAILED')
+          after=dst.lstat()
+          if not stat.S_ISDIR(after.st_mode) or (after.st_dev,after.st_ino)!=(original.st_dev,original.st_ino): raise SystemExit('HOSTED_WORKSPACE_MOVE_CHANGED')
+          os.chown(dst,0,0); os.chmod(dst,0o700); os.close(fd)
+          PY
+          protected="/root/.creatorvault-hosted-workspaces/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(/usr/bin/node --version)" = v20.20.0
+          test "$(/usr/bin/node -p 'process.platform+":"+process.arch')" = linux:x64
+          sudo -n env GITHUB_SHA="$GITHUB_SHA" GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" ARCHIVE_BYTES="$ARCHIVE_BYTES" SPARSE_MODE="$SPARSE_MODE" \
+            /usr/bin/python3 -I "$protected/scripts/cv_hosted_artifact.py" \
+            "$CREATORVAULT_ARTIFACT_DOWNLOAD/creatorvault.tar.gz" "$protected" "$EXPECTED_SHA256"
+          # Delete only this run's downloaded file, after the verified private copy
+          # was extracted; preserve all prior releases, media and backups.
+          rm -- "$CREATORVAULT_ARTIFACT_DOWNLOAD/creatorvault.tar.gz"
+          sudo -n /usr/bin/python3 -I "$protected/scripts/cv_hosted_artifact.py" --bind "$protected"
+          echo "CREATORVAULT_RELEASE_WORKSPACE=$protected" >> "$GITHUB_ENV"
+
+      - name: Seal verified candidate metadata on the VPS
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          sudo -n env -u NODE_OPTIONS -u NODE_PATH -u LD_PRELOAD -u LD_LIBRARY_PATH PATH="$PATH" ARTIFACT_ROOT="$CREATORVAULT_RELEASE_WORKSPACE/dist" /usr/bin/node --input-type=module <<'JS'
           import fs from 'node:fs/promises';
           import path from 'node:path';
           import crypto from 'node:crypto';
@@ -280,13 +629,14 @@ jobs:
           JS
 
       - name: Recheck main tip just before controller
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const branch = await github.rest.repos.getBranch({owner: context.repo.owner, repo: context.repo.repo, branch: 'main'});
             if (!branch.data.protected || branch.data.commit.sha !== context.sha) throw new Error('STALE_OR_UNPROTECTED_MAIN');
 
       - name: Verify existing approved additive schema and deploy without rotating sessions
+        working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
           export PNPM_HOME="/home/runner/.local/share/pnpm"

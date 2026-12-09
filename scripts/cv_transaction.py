@@ -2,7 +2,8 @@
 """CreatorVault transaction candidate. Run only with a reviewed, trusted local config.
 Linux; Python stdlib only. No schema writes, installs, cleanups or production defaults.
 """
-import argparse, ctypes, errno, fcntl, hashlib, json, os, shutil, socket, stat, subprocess, sys, time, urllib.request, urllib.error
+import argparse, ctypes, errno, fcntl, hashlib, json, os, re, shutil, socket, stat, subprocess, sys, time, urllib.request, urllib.error, urllib.parse
+from collections import deque
 from pathlib import Path
 
 MUTABLE_DEFAULT = ['public/uploads', 'public/videos', 'public/storage']
@@ -28,6 +29,40 @@ def validate_rel(s):
     require(isinstance(s, str) and s and not p.is_absolute() and all(x not in ('.','..') for x in s.split('/')), 'MUTABLE_PATH_INVALID')
     return p
 
+def dependency_link_error(root, link):
+    """Return escape/invalid or None; inspect each component even after ENOENT.
+
+    Missing contained targets are inert only while the protected tree stays
+    unchanged. Absolute links, escapes, unreadable paths and loops fail closed.
+    """
+    root = Path(root).resolve(strict=True)
+    link = Path(link).absolute()
+    try: parts = list(link.relative_to(root).parts[:-1])
+    except ValueError: return 'escape'
+    try: target = os.readlink(link)
+    except OSError: return 'invalid'
+    if os.path.isabs(target) or not within(Path(os.path.normpath(os.path.join(str(link.parent), target))), root):
+        return 'escape'
+    pending = deque(target.split('/')); expansions = 1
+    while pending:
+        part = pending.popleft()
+        if part in ('', '.'): continue
+        if part == '..':
+            if not parts: return 'escape'
+            parts.pop(); continue
+        parts.append(part); current = root.joinpath(*parts)
+        try: info = current.lstat()
+        except FileNotFoundError: continue
+        except OSError: return 'invalid'
+        if stat.S_ISLNK(info.st_mode):
+            parts.pop(); expansions += 1
+            if expansions > 40: return 'invalid'
+            try: next_target = os.readlink(current)
+            except OSError: return 'invalid'
+            if os.path.isabs(next_target): return 'escape'
+            pending.extendleft(reversed(next_target.split('/')))
+    return None
+
 def manifest(root, exclude=(), symlinks=True, internal_links=False):
     """Hash all entries without following symlinks. Refuse special files."""
     root = Path(root); out = {}
@@ -43,7 +78,8 @@ def manifest(root, exclude=(), symlinks=True, internal_links=False):
             require(symlinks, 'UNEXPECTED_SYMLINK:'+str(rel))
             target = os.readlink(p); rec.update(type='symlink', target=target)
             if internal_links:
-                require(not os.path.isabs(target) and within(p.resolve(strict=True), root.resolve()), 'DEPENDENCY_LINK_ESCAPES:'+str(rel))
+                error = dependency_link_error(root, p)
+                require(error is None, ('DEPENDENCY_LINK_ESCAPES:' if error == 'escape' else 'DEPENDENCY_LINK_INVALID:')+str(rel))
         else: raise Failure('UNSUPPORTED_FILE_TYPE:'+str(rel))
         out[str(rel)] = rec
         if rec['type'] == 'dir':
@@ -99,21 +135,53 @@ def exchange(a,b):
         e=ctypes.get_errno(); raise OSError(e,os.strerror(e))
     fsync_dir(Path(a).parent); fsync_dir(Path(b).parent)
 
+class NoHealthRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
 def http(url):
     try:
-        with urllib.request.urlopen(url,timeout=4) as r:
+        # Keep the configured public release endpoint; never silently follow a
+        # redirect or replace a denied release check with another health route.
+        # This is the same User-Agent and cache policy used by the observed
+        # successful public release probe, not an authentication credential.
+        req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache','Accept':'application/json'})
+        with urllib.request.build_opener(NoHealthRedirect()).open(req,timeout=4) as r:
             require(r.status==200,'HEALTH_HTTP_'+str(r.status))
-            payload=json.loads(r.read(65537)); require(isinstance(payload,dict),'HEALTH_RESPONSE_INVALID'); return payload
+            require(not r.headers.get('Location'),'HEALTH_REDIRECT')
+            body=r.read(65537); require(len(body)<=65536,'HEALTH_RESPONSE_TOO_LARGE')
+            payload=json.loads(body); require(isinstance(payload,dict),'HEALTH_RESPONSE_INVALID'); return payload
     except Failure: raise
-    except urllib.error.HTTPError as e: raise Failure('HEALTH_HTTP_'+str(e.code))
+    except urllib.error.HTTPError as e:
+        e.close(); raise Failure('HEALTH_HTTP_'+str(e.code))
     except Exception as e: raise Failure('HEALTH_FAILED:'+type(e).__name__)
 
-def wait_health(url, field, expected, timeout):
+def supervised_liveness_url(release_url):
+    # The supervised controller configures this exact public release path. Use
+    # its same origin for the known read-only tRPC liveness procedure; a 200
+    # from the SPA fallback at /api/health is not a health response.
+    try: parts=urllib.parse.urlsplit(release_url)
+    except ValueError: raise Failure('HEALTH_URL_INVALID')
+    require(parts.scheme in ('http','https') and parts.netloc and parts.path=='/__release'
+            and not parts.query and not parts.fragment and not parts.username and not parts.password,
+            'HEALTH_URL_INVALID')
+    query=urllib.parse.urlencode({'input':json.dumps({'json':{'timestamp':0}},separators=(',',':'))})
+    return urllib.parse.urlunsplit((parts.scheme,parts.netloc,'/api/trpc/system.health',query,''))
+
+def check_liveness(url):
+    try: obj=http(url)
+    except Failure as e: raise Failure('LIVENESS_'+str(e))
+    result=obj.get('result'); data=result.get('data') if isinstance(result,dict) else None
+    value=data.get('json') if isinstance(data,dict) else None
+    require(isinstance(value,dict) and value.get('ok') is True,'LIVENESS_RESPONSE_INVALID')
+
+def wait_health(url, field, expected, timeout, liveness_url=None):
     until=time.monotonic()+timeout; last='HEALTH_FAILED'
     while time.monotonic()<until:
         try:
             obj=http(url)
             require(obj.get(field)==expected,'HEALTH_VERSION_MISMATCH')
+            if liveness_url: check_liveness(liveness_url)
             return
         except Failure as e: last=str(e); time.sleep(.25)
     raise Failure(last)
@@ -219,6 +287,89 @@ def check_media(source,target,rel):
         if rec['type']=='file': require(rec['sha256']==old['sha256'] and rec['size']==old['size'],'MEDIA_COLLISION:'+str(rel/path))
     return cm,lm
 
+def hosted_video_contract(candidate, c):
+    """Read the archive-verified metadata from the protected workspace, not config."""
+    p=candidate/'dist/.hosted-build-metadata.json'
+    if not os.path.lexists(p) and not c.get('_supervised'): return None, None
+    try:
+        fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        with os.fdopen(fd,'rb') as f:
+            s=os.fstat(f.fileno())
+            require(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==os.geteuid()
+                    and not s.st_mode&0o022 and s.st_size<=16384,'OMITTED_METADATA_INVALID')
+            raw=f.read(16385)
+        data=json.loads(raw)
+    except (OSError,ValueError,TypeError): raise Failure('OMITTED_METADATA_INVALID')
+    require(isinstance(data,dict) and data.get('commit')==c['candidate_health_value'],'OMITTED_METADATA_INVALID')
+    mode=data.get('video_mode'); entries=data.get('omitted_videos')
+    require(mode in ('include','exclude') and isinstance(entries,list),'OMITTED_METADATA_INVALID')
+    if mode=='include':
+        require(not entries,'OMITTED_METADATA_INVALID'); return raw, None
+    seen={}
+    for item in entries:
+        require(isinstance(item,dict) and item.get('type') in ('dir','file'),'OMITTED_METADATA_INVALID')
+        p=item.get('path'); typ=item['type']
+        require(isinstance(p,str) and (p=='.' or (p and not p.startswith('/') and '\\' not in p
+                and all(x not in ('','.','..') for x in p.split('/'))
+                and all(ord(x)>=32 and ord(x)!=127 for x in p))),'OMITTED_METADATA_INVALID')
+        require(set(item)==({'path','type'} if typ=='dir' else {'path','type','size','sha256'}) and p not in seen,'OMITTED_METADATA_INVALID')
+        if typ=='file':
+            require(type(item['size']) is int and item['size']>=0 and isinstance(item['sha256'],str)
+                    and re.fullmatch(r'[a-f0-9]{64}',item['sha256']) is not None,'OMITTED_METADATA_INVALID')
+        seen[p]=item
+    require(seen.get('.')=={'path':'.','type':'dir'} and any(x['type']=='file' for x in entries),'OMITTED_METADATA_INVALID')
+    for p in seen:
+        if p!='.': require(seen.get(p.rpartition('/')[0] or '.',{}).get('type')=='dir','OMITTED_METADATA_INVALID')
+    return raw, entries
+
+def verify_omitted_videos(live, source, entries, stage):
+    """Read fixed live public/videos; do not follow any descendant link or alter media."""
+    if entries is None: return
+    rel=Path('public/videos')
+    require(not os.path.lexists(source/rel),'OMITTED_CANDIDATE_VIDEO_PRESENT')
+    try:
+        target,_=media_anchor(live,rel,stage)
+        rootfd=os.open(target,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+        try:
+            rootst=os.fstat(rootfd)
+            for item in entries:
+                if item['path']=='.': continue
+                components=item['path'].split('/'); chain=[]; parent=rootfd
+                try:
+                    for name in components[:-1]:
+                        child=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent)
+                        chain.append((parent,name,child,os.fstat(child))); parent=child
+                    name=components[-1]
+                    flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
+                    if item['type']=='dir': flags|=os.O_DIRECTORY
+                    fd=os.open(name,flags,dir_fd=parent)
+                    try:
+                        before=os.fstat(fd)
+                        if item['type']=='dir': require(stat.S_ISDIR(before.st_mode),'OMITTED_VIDEO_MISMATCH')
+                        else:
+                            require(stat.S_ISREG(before.st_mode) and before.st_size==item['size'],'OMITTED_VIDEO_MISMATCH')
+                            h=hashlib.sha256()
+                            with os.fdopen(os.dup(fd),'rb') as f:
+                                for block in iter(lambda:f.read(1024*1024),b''): h.update(block)
+                            digest=h.hexdigest()
+                            require(digest==item['sha256'],'OMITTED_VIDEO_MISMATCH')
+                        after=os.fstat(fd); current=os.stat(name,dir_fd=parent,follow_symlinks=False)
+                        identity=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+                        require(identity(before)==identity(after)==identity(current),'OMITTED_VIDEO_CHANGED')
+                        for pfd,n,cfd,prior in chain:
+                            now=os.stat(n,dir_fd=pfd,follow_symlinks=False)
+                            require((prior.st_dev,prior.st_ino)==(now.st_dev,now.st_ino),'OMITTED_VIDEO_CHANGED')
+                    finally: os.close(fd)
+                finally:
+                    for _,_,child,_ in reversed(chain): os.close(child)
+            now=os.stat(target,follow_symlinks=False)
+            require((rootst.st_dev,rootst.st_ino)==(now.st_dev,now.st_ino),'OMITTED_VIDEO_CHANGED')
+            current,_=media_anchor(live,rel,stage)
+            currentst=current.stat()
+            require((rootst.st_dev,rootst.st_ino)==(currentst.st_dev,currentst.st_ino),'OMITTED_VIDEO_CHANGED')
+        finally: os.close(rootfd)
+    except OSError as e: raise Failure('OMITTED_VIDEO_UNAVAILABLE') from e
+
 def add_media(src,dst,cm,adds):
     if not dst.exists(): dst.mkdir(parents=True,exist_ok=True)
     # Publish a second inode exclusively: the retained snapshot must never
@@ -289,8 +440,14 @@ def txn(c):
 
 def locked_txn(c,app,candidate,live,source,mut,txbase):
     pm=PM2(c,app); old_pid=pm.inspect(); health=c['health_url']; field=c['health_field']
+    liveness=supervised_liveness_url(health) if c.get('_supervised') else None
     old_marker=http(health).get(field); require(isinstance(old_marker,str) and old_marker,'OLD_HEALTH_MARKER_INVALID')
+    if liveness: check_liveness(liveness)
     expected=c['candidate_health_value']; require(isinstance(expected,str) and expected,'CANDIDATE_HEALTH_MARKER_INVALID')
+    video_metadata, omitted_videos=hosted_video_contract(candidate,c)
+    if omitted_videos is not None:
+        require(Path('public/videos') in mut,'OMITTED_VIDEO_MUTABLE_PATH_REQUIRED')
+        verify_omitted_videos(live,source,omitted_videos,txbase/'placeholder')
     for f in ['package.json','pnpm-lock.yaml']:
         a=app/f; b=candidate/f
         require(a.is_file() and not a.is_symlink() and b.is_file() and not b.is_symlink() and a.read_bytes()==b.read_bytes(),'RUNTIME_MANIFEST_MISMATCH:'+f)
@@ -363,12 +520,16 @@ def locked_txn(c,app,candidate,live,source,mut,txbase):
         st=os.statvfs(app); require(st.f_bavail*(st.f_frsize or st.f_bsize)>=int(c.get('headroom_bytes',536870912)) and st.f_favail>=int(c.get('headroom_inodes',10000)),'CAPACITY_HEADROOM_EXHAUSTED')
         old_inode=live.stat().st_ino; new_inode=stage.stat().st_ino
         log('SWAP_INTENT',old_inode=old_inode,candidate_inode=new_inode,live=str(live),stage=str(stage))
+        require(hosted_video_contract(candidate,c)[0]==video_metadata,'OMITTED_METADATA_CHANGED')
+        verify_omitted_videos(live,source,omitted_videos,stage)
         exchange(live,stage); swapped=True; log('ACTIVATED')
+        verify_omitted_videos(live,source,omitted_videos,stage)
         notify(c,'ready',transaction=str(tx)) # guarded candidate may boot only under matching active supervisor
         stopped=False; new_pid=pm.reload()
-        wait_health(health,field,expected,int(c.get('health_timeout_seconds',15)))
+        wait_health(health,field,expected,int(c.get('health_timeout_seconds',15)),liveness)
         require(manifest(live,exclude=mut,symlinks=False)==cand_imm,'CANDIDATE_IMMUTABLE_CHANGED')
         require(manifest(deps,internal_links=True)==dependencies,'DEPENDENCIES_CHANGED')
+        verify_omitted_videos(live,source,omitted_videos,stage)
         notify(c,'verify_candidate',transaction=str(tx),pid=new_pid)
         log('CANDIDATE_CHECKS_PASSED',new_pid=new_pid,marker=expected)
         notify(c,'commit',transaction=str(tx),pid=new_pid)
@@ -394,7 +555,7 @@ def locked_txn(c,app,candidate,live,source,mut,txbase):
                 try: log('RESTORED_ARTIFACT')
                 except Exception: pass
                 stopped=False; pid=pm.reload()
-                wait_health(health,field,old_marker,int(c.get('health_timeout_seconds',15)))
+                wait_health(health,field,old_marker,int(c.get('health_timeout_seconds',15)),liveness)
                 require(manifest(live,exclude=mut,symlinks=False)==live_imm,'RESTORE_VERIFY_FAILED')
                 log('ROLLBACK_VERIFIED',pid=pid); notify(c,'rollback_verified',transaction=str(tx),pid=pid); return {'status':'ROLLED_BACK','transaction':str(tx),'reason':reason,'pid':pid}
             except Exception as restore:
@@ -403,7 +564,7 @@ def locked_txn(c,app,candidate,live,source,mut,txbase):
                 raise Failure('ROLLBACK_UNCONFIRMED:'+reason+':'+str(restore))
         if stopped:
             try:
-                stopped=False; pm.reload(); wait_health(health,field,old_marker,int(c.get('health_timeout_seconds',15)))
+                stopped=False; pm.reload(); wait_health(health,field,old_marker,int(c.get('health_timeout_seconds',15)),liveness)
                 log('OLD_PROCESS_RESTARTED'); notify(c,'rollback_verified',transaction=str(tx),pid=pm.inspect())
             except Exception as restore:
                 try: log('RESTART_UNCONFIRMED',reason=str(restore))

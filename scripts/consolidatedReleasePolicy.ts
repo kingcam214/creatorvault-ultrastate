@@ -43,6 +43,7 @@ const operationalFiles = new Set([
   ".github/workflows/deploy.yml", "deploy_work_to_prod.sh",
   "scripts/consolidatedReleasePolicy.ts", "scripts/consolidatedReleaseRunner.ts", "scripts/cv_transaction.py",
   "scripts/cv_transaction_test.py",
+  "scripts/cv_hosted_artifact.py", "scripts/cv_hosted_artifact_test.py", "scripts/cv_sparse_checkout.py",
   "scripts/consolidatedRelease.test.ts", "scripts/bodyCinemaPhaseAMigration.ts",
   "scripts/bodyCinemaPhaseAMigration.test.ts", "scripts/routineReleasePolicy.test.ts", "scripts/readonlySchemaGate.test.ts",
   "vitest.consolidated-release.config.ts",
@@ -60,7 +61,10 @@ export function routineReleasePathAllowed(file: string): boolean {
 
 function git(root: string, args: string[]): string {
   try {
-    return execFileSync("git", ["-c", `safe.directory=${root}`, ...args], {
+    return execFileSync("git", ["-c", `safe.directory=${root}`, "-c", "protocol.allow=never",
+      "-c", "protocol.file.allow=never", "-c", "protocol.http.allow=never",
+      "-c", "protocol.https.allow=never", "-c", "protocol.ssh.allow=never",
+      "-c", "protocol.git.allow=never", "-c", "protocol.ext.allow=never", ...args], {
       cwd: root,
       encoding: "utf8",
       timeout: 30000,
@@ -73,7 +77,10 @@ function git(root: string, args: string[]): string {
 }
 function gitBytes(root: string, args: string[]): Buffer {
   try {
-    return execFileSync("git", ["-c", `safe.directory=${root}`, ...args], {
+    return execFileSync("git", ["-c", `safe.directory=${root}`, "-c", "protocol.allow=never",
+      "-c", "protocol.file.allow=never", "-c", "protocol.http.allow=never",
+      "-c", "protocol.https.allow=never", "-c", "protocol.ssh.allow=never",
+      "-c", "protocol.git.allow=never", "-c", "protocol.ext.allow=never", ...args], {
       cwd: root,
       timeout: 30000,
       maxBuffer: 4 * 1024 * 1024,
@@ -147,6 +154,8 @@ export function checkConsolidatedCheckout(
     "CONSOLIDATED_CHECKOUT_IDENTITY_MISMATCH"
   );
   requireRelease(/^[a-f0-9]{40}$/.test(scopeBase) && !/^0{40}$/.test(scopeBase), "INVALID_DEPLOYED_BASELINE");
+  // A sparse deployment may omit videos only over this enclosing history.
+  git(root, ["merge-base", "--is-ancestor", CONSOLIDATED_SECURITY_BASELINE, scopeBase]);
   git(root, ["merge-base", "--is-ancestor", scopeBase, before]);
   git(root, ["merge-base", "--is-ancestor", before, sha]);
   requireRelease(
