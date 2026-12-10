@@ -7,6 +7,7 @@ import {
   type BodyCinemaFrameEvidence,
 } from "./bodyCinemaEvidenceService";
 import { assessBodyCinemaOutput } from "./bodyCinemaOutputReviewService";
+import { deriveBodyCinemaSourceMap, type BodyCinemaSourceMap } from "./bodyCinemaSourceMapService";
 
 function makeLandmarks(offset = 0) {
   return Array.from({ length: 33 }, (_, index) => ({
@@ -65,6 +66,10 @@ function sourceEvidence(): BodyCinemaEvidenceRecord {
   };
 }
 
+function sourceMapFor(source: BodyCinemaEvidenceRecord): BodyCinemaSourceMap {
+  return { ...deriveBodyCinemaSourceMap(source), id: "00000000-0000-4000-8000-000000000002", creatorId: source.creatorId, evidenceId: source.id };
+}
+
 describe("Body Cinema no-spend source intelligence", () => {
   it("derives durable scene boundaries, multi-signal shot ranks, and four materially distinct timecoded treatment plans", () => {
     const analysis = deriveBodyCinemaDirections(makeFrames("1234567890abcdef"));
@@ -94,7 +99,7 @@ describe("Body Cinema no-spend source intelligence", () => {
     const review = assessBodyCinemaOutput(source, {
       outputFingerprint: "a".repeat(64),
       frameEvidence: makeFrames("abcdef1234567890"),
-    });
+    }, [], sourceMapFor(source));
 
     expect(review.status).toBe("accepted");
     expect(review.treatmentScore).toBeGreaterThanOrEqual(60);
@@ -102,12 +107,28 @@ describe("Body Cinema no-spend source intelligence", () => {
     expect(review.reasons.join(" ")).toContain("Accepted: treatment luxury-reveal");
   });
 
+  it("fails closed without a ready, authorized Source Map", () => {
+    const source = sourceEvidence();
+    const input = { outputFingerprint: "a".repeat(64), frameEvidence: makeFrames("abcdef1234567890") };
+    const missing = assessBodyCinemaOutput(source, input);
+    expect(missing.status).toBe("rejected");
+    expect(missing.reasons.join(" ")).toContain("no ready Source Map");
+    const blockedMap = { ...sourceMapFor(source), status: "blocked" as const };
+    const blocked = assessBodyCinemaOutput(source, input, [], blockedMap);
+    expect(blocked.status).toBe("rejected");
+    expect(blocked.reasons.join(" ")).toContain("no ready Source Map");
+    const routeMap = { ...sourceMapFor(source), routes: { allowed: [], blocked: [] } };
+    const denied = assessBodyCinemaOutput(source, input, [], routeMap);
+    expect(denied.status).toBe("rejected");
+    expect(denied.reasons.join(" ")).toContain("not eligible");
+  });
+
   it("rejects an output that is identical to the uploaded source or duplicates a prior treatment", () => {
     const source = sourceEvidence();
     const exactSource = assessBodyCinemaOutput(source, {
       outputFingerprint: source.sourceFingerprint,
       frameEvidence: makeFrames("1234567890abcdef"),
-    });
+    }, [], sourceMapFor(source));
     expect(exactSource.status).toBe("rejected");
     expect(exactSource.reasons.join(" ")).toContain("identical to the source asset");
 
@@ -117,7 +138,7 @@ describe("Body Cinema no-spend source intelligence", () => {
     }, [{
       outputFingerprint: "c".repeat(64),
       frameEvidence: makeFrames("abcdef1234567890"),
-    }]);
+    }], sourceMapFor(source));
     expect(duplicateTreatment.status).toBe("rejected");
     expect(duplicateTreatment.reasons.join(" ")).toContain("near-duplicate treatment");
   });

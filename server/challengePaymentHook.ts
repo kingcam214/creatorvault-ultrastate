@@ -127,12 +127,13 @@ export async function creditChallengePayment(
       VALUES (${challenge.id}, ${amountDollars}, ${source}, ${descriptionWithProof}, NOW())
     `);
 
+    // MySQL single-table UPDATE assignments are evaluated left-to-right: the counter is already incremented below.
     await db.db.execute(sql`
       UPDATE empire_challenges
       SET
         current_revenue = current_revenue + ${amountDollars},
-        status = CASE WHEN current_revenue + ${amountDollars} >= target_revenue THEN 'met' ELSE status END,
-        timestamp_met = CASE WHEN current_revenue + ${amountDollars} >= target_revenue AND timestamp_met IS NULL THEN NOW() ELSE timestamp_met END
+        status = CASE WHEN current_revenue >= target_revenue THEN 'met' ELSE status END,
+        timestamp_met = CASE WHEN current_revenue >= target_revenue AND timestamp_met IS NULL THEN NOW() ELSE timestamp_met END
       WHERE id = ${challenge.id}
     `);
 
