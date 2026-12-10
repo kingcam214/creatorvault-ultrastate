@@ -12,7 +12,7 @@ import Stripe from "stripe";
 import { getStripe, verifyWebhookSignature } from "../services/stripeVaultLive";
 import { settleCreatorCheckout, settleCreatorStripeEvent } from "../services/stripeCreatorPayoutEvents";
 import { recordStripeVaultLiveCheckout } from "../services/stripeVaultLiveRevenue";
-import { creditChallengePaymentCents, type ChallengePaymentProof } from "../challengePaymentHook";
+import { creditChallengePaymentCents, type ChallengeCreditResult, type ChallengePaymentProof } from "../challengePaymentHook";
 
 /**
  * Stripe webhook endpoint handler
@@ -48,6 +48,13 @@ export async function handleStripeWebhook(req: Request, res: Response) {
   console.log(`[Stripe Webhook] Received event: ${event.type}`, { livemode: event.livemode });
 
   try {
+    // Checkout fulfillment below must still run when only challenge credit fails.
+    // Report the failure after all normal handling, so Stripe can retry delivery.
+    let challengeCreditFailed = false;
+    const noteChallengeCredit = async (pending: Promise<ChallengeCreditResult>) => {
+      const result = await pending;
+      if (result.retryable === true) challengeCreditFailed = true;
+    };
     if (event.account && event.type !== "account.updated") return res.json({ received: true, skipped: true });
     if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
       await settleCreatorStripeEvent(getStripe(), event);
@@ -68,11 +75,11 @@ export async function handleStripeWebhook(req: Request, res: Response) {
         const challengeId = session.metadata?.challengeId || "active";
         const offerSlug = session.metadata?.offerSlug || session.metadata?.type || "ai_agent_challenge_purchase";
         const desc = `AI Agent Challenge checkout — ${offerSlug}; challenge=${challengeId}`;
-        await creditChallengePaymentCents(session.amount_total, "stripe_ai_agent_challenge_checkout", desc, buildStripeChallengeProof(event, session, {
+        await noteChallengeCredit(creditChallengePaymentCents(session.amount_total, "stripe_ai_agent_challenge_checkout", desc, buildStripeChallengeProof(event, session, {
           paymentObjectId: session.payment_intent ? String(session.payment_intent) : session.id,
           customerRef: getStripeCustomerRef(session.customer, session.customer_email || session.customer_details?.email),
           productRef: `ai_agent_challenge:${challengeId}:${offerSlug}`,
-        }));
+        })));
       }
 
       if (session.metadata?.type === "vaultx_ppv") {
@@ -105,33 +112,35 @@ export async function handleStripeWebhook(req: Request, res: Response) {
       // Only credit if not already credited via checkout.session.completed
       // (checkout sessions also fire payment_intent.succeeded — skip duplicates)
       if (pi.amount > 0 && isChallengeRevenueEligible(pi.metadata) && pi.metadata?.challengeCredited !== "via_checkout_session") {
-        await creditChallengePaymentCents(pi.amount, "stripe_ai_agent_challenge_payment_intent", `AI Agent Challenge payment intent — ${pi.description || pi.id}`, buildStripeChallengeProof(event, pi, {
+        await noteChallengeCredit(creditChallengePaymentCents(pi.amount, "stripe_ai_agent_challenge_payment_intent", `AI Agent Challenge payment intent — ${pi.description || pi.id}`, buildStripeChallengeProof(event, pi, {
           paymentObjectId: pi.id,
           customerRef: getStripeCustomerRef(pi.customer, pi.receipt_email),
           productRef: pi.metadata?.challengeId ? `ai_agent_challenge:${pi.metadata.challengeId}:${pi.metadata.offerSlug || pi.metadata.type || "payment_intent"}` : "ai_agent_challenge:payment_intent",
-        }));
+        })));
       }
     } else if (event.type === "invoice.paid") {
       const invoice = event.data.object as Stripe.Invoice;
       const invoicePaymentObject = invoice as Stripe.Invoice & { payment_intent?: string | Stripe.PaymentIntent | null; subscription?: string | Stripe.Subscription | null };
       if (invoice.amount_paid > 0 && isChallengeRevenueEligible(invoice.metadata)) {
-        await creditChallengePaymentCents(invoice.amount_paid, "stripe_ai_agent_challenge_subscription_renewal", `AI Agent Challenge subscription renewal — ${invoice.customer_email || invoice.customer}`, buildStripeChallengeProof(event, invoice, {
+        await noteChallengeCredit(creditChallengePaymentCents(invoice.amount_paid, "stripe_ai_agent_challenge_subscription_renewal", `AI Agent Challenge subscription renewal — ${invoice.customer_email || invoice.customer}`, buildStripeChallengeProof(event, invoice, {
           paymentObjectId: invoicePaymentObject.payment_intent ? String(invoicePaymentObject.payment_intent) : invoice.id,
           customerRef: getStripeCustomerRef(invoice.customer, invoice.customer_email),
           productRef: invoice.metadata?.challengeId ? `ai_agent_challenge:${invoice.metadata.challengeId}:${invoicePaymentObject.subscription || "subscription"}` : "ai_agent_challenge:subscription_renewal",
-        }));
+        })));
       }
     } else if (event.type === "charge.succeeded") {
       const charge = event.data.object as Stripe.Charge;
       // Only credit standalone charges (not attached to payment intents already credited)
       if (charge.amount > 0 && !charge.payment_intent && isChallengeRevenueEligible(charge.metadata)) {
-        await creditChallengePaymentCents(charge.amount, "stripe_ai_agent_challenge_charge", `AI Agent Challenge charge — ${charge.description || charge.id}`, buildStripeChallengeProof(event, charge, {
+        await noteChallengeCredit(creditChallengePaymentCents(charge.amount, "stripe_ai_agent_challenge_charge", `AI Agent Challenge charge — ${charge.description || charge.id}`, buildStripeChallengeProof(event, charge, {
           paymentObjectId: charge.id,
           customerRef: getStripeCustomerRef(charge.customer, charge.billing_details?.email),
           productRef: charge.metadata?.challengeId ? `ai_agent_challenge:${charge.metadata.challengeId}:${charge.metadata.offerSlug || charge.metadata.type || "charge"}` : "ai_agent_challenge:charge",
-        }));
+        })));
       }
     }
+
+    if (challengeCreditFailed) throw new Error("Challenge credit failed; retry delivery");
 
     // Return 200 to acknowledge receipt
     res.json({ received: true });

@@ -6,6 +6,7 @@
  * checkout starts, projections, and test payments are not real revenue.
  */
 
+import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import * as db from "./db";
 
@@ -28,13 +29,15 @@ export type ChallengeCreditResult = {
   challengeId?: number | string;
   amountDollars?: number;
   proofId?: string;
+  // Only infrastructure/transaction failures are retryable; intentional refusals are not.
+  retryable?: boolean;
 };
 
 function extractRows(result: any): any[] {
-  if (!result) return [];
-  if (Array.isArray(result) && result.length >= 1 && Array.isArray(result[0])) return result[0] as any[];
-  if (Array.isArray(result)) return result;
-  return [];
+  // This hook uses Drizzle/mysql2, whose SELECT result is [rows, fields].
+  // A malformed response is not evidence that no active challenge exists.
+  if (Array.isArray(result) && Array.isArray(result[0])) return result[0];
+  throw new Error("Unexpected challenge SELECT result");
 }
 
 function missingProofFields(proof?: Partial<ChallengePaymentProof>): string[] {
@@ -50,6 +53,10 @@ function missingProofFields(proof?: Partial<ChallengePaymentProof>): string[] {
   return missing;
 }
 
+function proofKey(proofId: string): string {
+  return createHash("sha256").update(proofId, "utf8").digest("hex");
+}
+
 function buildRecordedDescription(description: string, proof: ChallengePaymentProof): string {
   const proofSummary = [
     `proof:${proof.proofId}`,
@@ -62,7 +69,8 @@ function buildRecordedDescription(description: string, proof: ChallengePaymentPr
     proof.eventType ? `event:${proof.eventType}` : null,
   ].filter(Boolean).join(" | ");
 
-  return `${description} | MONEY_TRUTH ${proofSummary}`.slice(0, 500);
+  // The fixed-size marker comes first so long descriptions cannot truncate retry identity.
+  return `MONEY_TRUTH_KEY proof_sha256:${proofKey(proof.proofId)} | ${description} | MONEY_TRUTH ${proofSummary}`.slice(0, 500);
 }
 
 /**
@@ -92,56 +100,66 @@ export async function creditChallengePayment(
   const liveProof = proof as ChallengePaymentProof;
 
   try {
-    const result = await db.db.execute(sql`
-      SELECT id, current_revenue, target_revenue FROM empire_challenges WHERE status = 'active' LIMIT 1
-    `);
-    const rows = extractRows(result);
-    if (!rows[0]) return { credited: false, reason: "no_active_challenge", proofId: liveProof.proofId };
+    // All cooperating hook calls lock the selected challenge before checking the
+    // existing proof. Both writes commit together or roll back together. This
+    // relies on transactional tables and the same database for both tables.
+    const outcome = await db.db.transaction(async (tx: { execute: (query: any) => Promise<any> }): Promise<ChallengeCreditResult> => {
+      const result = await tx.execute(sql`
+        SELECT id, current_revenue, target_revenue FROM empire_challenges WHERE status = 'active' LIMIT 1 FOR UPDATE
+      `);
+      const rows = extractRows(result);
+      if (!rows[0]) return { credited: false, reason: "no_active_challenge", proofId: liveProof.proofId };
 
-    const challenge = rows[0];
-    const descriptionWithProof = buildRecordedDescription(description, liveProof);
+      const challenge = rows[0];
+      const descriptionWithProof = buildRecordedDescription(description, liveProof);
+      const marker = `MONEY_TRUTH_KEY proof_sha256:${proofKey(liveProof.proofId)}`;
+      // A locking/current read sees the latest committed proof after waiting for
+      // the challenge-row lock, including under REPEATABLE READ isolation.
+      const duplicateResult = await tx.execute(sql`
+        SELECT id FROM empire_challenge_transactions
+        WHERE challenge_id = ${challenge.id}
+          AND source = ${source}
+          AND (description LIKE ${`%proof:${liveProof.proofId}%`}
+            OR LEFT(description, ${marker.length}) = ${marker})
+        LIMIT 1 FOR UPDATE
+      `);
+      if (extractRows(duplicateResult)[0]) {
+        return {
+          credited: false,
+          reason: "duplicate_payment_proof",
+          challengeId: challenge.id,
+          amountDollars,
+          proofId: liveProof.proofId,
+        };
+      }
 
-    const duplicateResult = await db.db.execute(sql`
-      SELECT id FROM empire_challenge_transactions
-      WHERE challenge_id = ${challenge.id}
-        AND source = ${source}
-        AND description LIKE ${`%proof:${liveProof.proofId}%`}
-      LIMIT 1
-    `);
-    const duplicateRows = extractRows(duplicateResult);
-    if (duplicateRows[0]) {
-      return {
-        credited: false,
-        reason: "duplicate_payment_proof",
-        challengeId: challenge.id,
-        amountDollars,
-        proofId: liveProof.proofId,
-      };
-    }
+      await tx.execute(sql`
+        INSERT INTO empire_challenge_transactions (challenge_id, amount, source, description, recorded_at)
+        VALUES (${challenge.id}, ${amountDollars}, ${source}, ${descriptionWithProof}, NOW())
+      `);
 
-    const newRevenue = parseFloat(challenge.current_revenue || 0) + amountDollars;
-    const isNowMet = newRevenue >= parseFloat(challenge.target_revenue || 5000);
+      // MySQL single-table UPDATE assignments are evaluated left-to-right: the counter is already incremented below.
+      const updateResult = await tx.execute(sql`
+        UPDATE empire_challenges
+        SET
+          current_revenue = current_revenue + ${amountDollars},
+          status = CASE WHEN current_revenue >= target_revenue THEN 'met' ELSE status END,
+          timestamp_met = CASE WHEN current_revenue >= target_revenue AND timestamp_met IS NULL THEN NOW() ELSE timestamp_met END
+        WHERE id = ${challenge.id}
+      `);
+      // mysql2/Drizzle returns [ResultSetHeader, fields]. Do not commit an
+      // inserted transaction if the expected challenge row was not matched.
+      if (Number(updateResult?.[0]?.affectedRows) !== 1) throw new Error("Challenge update did not match one row");
 
-    await db.db.execute(sql`
-      INSERT INTO empire_challenge_transactions (challenge_id, amount, source, description, recorded_at)
-      VALUES (${challenge.id}, ${amountDollars}, ${source}, ${descriptionWithProof}, NOW())
-    `);
+      return { credited: true, challengeId: challenge.id, amountDollars, proofId: liveProof.proofId };
+    });
 
-    // MySQL single-table UPDATE assignments are evaluated left-to-right: the counter is already incremented below.
-    await db.db.execute(sql`
-      UPDATE empire_challenges
-      SET
-        current_revenue = current_revenue + ${amountDollars},
-        status = CASE WHEN current_revenue >= target_revenue THEN 'met' ELSE status END,
-        timestamp_met = CASE WHEN current_revenue >= target_revenue AND timestamp_met IS NULL THEN NOW() ELSE timestamp_met END
-      WHERE id = ${challenge.id}
-    `);
-
-    console.log(`[ChallengeHook] Credited live payment +$${amountDollars.toFixed(2)} from ${source} proof=${liveProof.proofId} → Challenge ${challenge.id} (${newRevenue.toFixed(2)}/${challenge.target_revenue}${isNowMet ? " MET" : ""})`);
-    return { credited: true, challengeId: challenge.id, amountDollars, proofId: liveProof.proofId };
+    // Only report success after the transaction has committed.
+    if (outcome.credited) console.log(`[ChallengeHook] Credited live payment +$${amountDollars.toFixed(2)} from ${source} proof=${liveProof.proofId} → Challenge ${outcome.challengeId}`);
+    return outcome;
   } catch (err) {
     console.error("[ChallengeHook] Failed to credit challenge:", err);
-    return { credited: false, reason: err instanceof Error ? err.message : String(err), proofId: liveProof.proofId };
+    return { credited: false, reason: err instanceof Error ? err.message : String(err), proofId: liveProof.proofId, retryable: true };
   }
 }
 
