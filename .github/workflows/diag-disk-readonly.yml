@@ -14,22 +14,24 @@ jobs:
     runs-on: [self-hosted, linux, creatorvault-production]
     timeout-minutes: 10
     steps:
-      - name: Test the release health request (read-only)
+      - name: Read the failed deploy journal (read-only)
         run: |
           set -u
           OUT="$RUNNER_TEMP/diag.txt"
           exec > "$OUT" 2>&1
-          ORIGIN="https://creatorvault.live"
           echo "== time =="; date -u
-          echo "origin: $ORIGIN"
-          for ua in 'Python-urllib/3.12' 'node' 'Mozilla/5.0 (CreatorVault release check)'; do
-            code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' -A "$ua" "$ORIGIN/__release" || echo curl-failed)
-            echo "User-Agent [$ua] -> HTTP $code"
-          done
-          echo "== response headers for the Python-style request (status, server only) =="
-          curl -sI -m 10 -A 'Python-urllib/3.12' "$ORIGIN/__release" | grep -iE '^(HTTP|server|cf-ray)' || true
-          echo "== release marker as the site reports it =="
-          curl -s -m 10 -A 'Mozilla/5.0 (CreatorVault release check)' "$ORIGIN/__release" | head -c 400; echo
+          echo "== disk =="; df -h /
+          echo "== live release marker =="; curl -s -m 10 -A 'Mozilla/5.0 (CreatorVault release check)' https://creatorvault.live/__release | head -c 300; echo
+          echo "== newest transaction folders =="
+          sudo -n ls -dt /root/creatorvault/.cv-transactions/*/ 2>&1 | head -3
+          T=$(sudo -n ls -dt /root/creatorvault/.cv-transactions/*/ 2>/dev/null | head -1)
+          echo "== journal of newest transaction (last 6000 bytes) =="
+          if [ -n "$T" ]; then sudo -n tail -c 6000 "${T}events.jsonl" 2>&1; fi
+          echo
+          echo "== release control folder for 529e6da (names only) =="
+          sudo -n ls -la /root/creatorvault/.consolidated-release-control-529e6daa67cff914ef5e8426d2c18ec0198b8190 2>&1 | head -20
+          echo "== system log lines about the release, 12:45-13:10 UTC (secrets hidden) =="
+          sudo -n journalctl --no-pager --since '2026-12-21 12:45:00' --until '2026-12-21 13:10:00' 2>&1 | grep -iE 'creatorvault|consolidated|release|cv_transaction|pm2' | grep -ivE 'pass|secret|token|key' | tail -60
           echo "== done, nothing changed =="
 
       - name: Post result to an issue
@@ -43,6 +45,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Diagnostic 5, run ' + context.runId,
+              title: 'Diagnostic 6, run ' + context.runId,
               body: '```\n' + body + '\n```'
             });
