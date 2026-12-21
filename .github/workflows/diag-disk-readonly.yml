@@ -1,0 +1,48 @@
+name: Disk diagnostic (read-only)
+
+on:
+  push:
+    branches:
+      - diag/disk-readonly
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  diag:
+    runs-on: [self-hosted, linux, creatorvault-production]
+    timeout-minutes: 15
+    steps:
+      - name: Measure disk use (read-only, no deletes)
+        run: |
+          set -u
+          OUT="$RUNNER_TEMP/diag.txt"
+          {
+            echo "== time =="; date -u
+            echo "== df =="; df -h /; df -i /
+            echo "== largest folders, depth 3 (GB) =="
+            sudo -n du -xk --max-depth=3 / 2>/dev/null | sort -rn | head -40 | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
+            echo "== app folder top level (GB) =="
+            sudo -n du -xk --max-depth=1 /root/creatorvault 2>/dev/null | sort -rn | head -20 | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
+            echo "== old runner release folders (GB) =="
+            sudo -n find / -xdev -maxdepth 8 -type d -path '*/_work/*/releases/*' -prune -print 2>/dev/null | head -60 | while read -r d; do sudo -n du -sk "$d" 2>/dev/null | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'; done
+            echo "== other common space users (GB) =="
+            sudo -n du -sk /var/lib/mysql /var/lib/docker /var/log /tmp /root/.pm2 /root/.cache /var/cache 2>/dev/null | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
+            echo "== journal =="; journalctl --disk-usage 2>&1
+            echo "== done, nothing changed =="
+          } > "$OUT" 2>&1 || true
+
+      - name: Post result to an issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.readFileSync(process.env.RUNNER_TEMP + '/diag.txt', 'utf8');
+            if (body.length > 60000) body = body.slice(0, 60000);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Disk diagnostic run ' + context.runId,
+              body: '```\n' + body + '\n```'
+            });
