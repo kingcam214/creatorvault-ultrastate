@@ -1,0 +1,88 @@
+name: Post-deploy verify (read-only)
+on:
+  push:
+    branches: [ops/postdeploy-verify]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: [self-hosted, linux, creatorvault-production]
+    timeout-minutes: 15
+    steps:
+      - name: Read-only verification
+        run: |
+          cat > "$RUNNER_TEMP/v.py" <<'PY'
+          import os, re, subprocess, json, glob, tempfile, urllib.parse, time
+          SHA = '90ac0841fe02a65aecc96923b25226c79d3fa3a5'
+          APP = '/root/creatorvault'
+          secrets = set()
+          env = {}
+          try:
+              for line in open(APP + '/.env', errors='replace'):
+                  line = line.strip()
+                  if not line or line.startswith('#') or '=' not in line: continue
+                  k, v = line.split('=', 1); v = v.strip().strip('"').strip("'")
+                  env[k.strip()] = v
+                  if len(v) >= 8: secrets.add(v)
+          except Exception as e:
+              print('ENV_READ_FAIL', type(e).__name__)
+          dbpw = None; u = None
+          try:
+              u = urllib.parse.urlsplit(env.get('DATABASE_URL', ''))
+              if u.password:
+                  dbpw = urllib.parse.unquote(u.password); secrets.add(dbpw); secrets.add(u.password)
+          except Exception: pass
+          SENS = re.compile(r'(?i)(pass|secret|token|key|mysql://)')
+          def red(s):
+              for x in sorted(secrets, key=len, reverse=True):
+                  s = s.replace(x, '***')
+              out = []
+              for l in s.splitlines():
+                  if SENS.search(l):
+                      l = re.sub(r'([=:]).*', r'\1 ***REDACTED***', l, count=1)
+                  out.append(l)
+              return '\n'.join(out)
+          def sh(cmd, t=120, raw=False):
+              try:
+                  p = subprocess.run(['bash', '-c', cmd], capture_output=True, text=True, timeout=t, errors='replace')
+                  o = (p.stdout + p.stderr).rstrip()
+                  return o if raw else red(o)
+              except Exception as e:
+                  return 'CMD_FAIL ' + type(e).__name__
+          def sec(t): print('\n=== ' + t + ' ===', flush=True)
+          sec('STATE FILE'); print(sh('cat %s/.consolidated-release-state-%s.json' % (APP, SHA))[:1500])
+          sec('PM2')
+          try:
+              j = json.loads(sh('PM2_HOME=/root/.pm2 pm2 jlist 2>/dev/null', raw=True))
+              for a in j:
+                  e = a.get('pm2_env', {})
+                  print(a.get('name'), e.get('status'), 'restarts=%s' % e.get('restart_time'), 'uptime_s=%d' % ((time.time()*1000 - e.get('pm_uptime', 0))/1000), 'mem_mb=%d' % (a.get('monit', {}).get('memory', 0)/1e6))
+          except Exception as e: print('PM2_FAIL', type(e).__name__)
+          sec('ROW COUNTS (read-only SELECT)')
+          try:
+              f = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(f.name, 0o600)
+              f.write('[client]\nuser="%s"\npassword="%s"\nhost="%s"\nport=%s\n' % (urllib.parse.unquote(u.username), dbpw.replace('\\', '\\\\').replace('"', '\\"'), u.hostname, u.port or 3306)); f.close()
+              db = u.path.lstrip('/').split('?')[0]
+              q = "SELECT CONCAT('empire_challenge_transactions=',(SELECT COUNT(*) FROM empire_challenge_transactions),' empire_challenges=',(SELECT COUNT(*) FROM empire_challenges))"
+              print(sh('mysql --defaults-extra-file=%s -N -B %s -e "%s"' % (f.name, db, q))); os.unlink(f.name)
+          except Exception as e: print('COUNT_FAIL', type(e).__name__)
+          sec('PREDEPLOY DUMP'); print(sh('ls -la --time-style=long-iso /root/predeploy-backups | tail -6; f=$(ls -t /root/predeploy-backups/*.gz | head -1); gzip -t "$f" && echo "GZIP_OK $f"; zcat "$f" | tail -1 | cut -c1-80', 300))
+          sec('MYSQL BACKUPS'); print(sh('ls -la --time-style=long-iso /opt/backups/mysql | tail -12; echo total_files=$(ls /opt/backups/mysql | wc -l); for f in $(ls -t /opt/backups/mysql/*.gz | head -3); do gzip -t "$f" && echo "GZIP_OK $f"; done', 300))
+          sec('APP BACKUPS'); print(sh('ls -la --time-style=long-iso /opt/backups/app; ls -la --time-style=long-iso /opt/backups; df -h / | tail -1; ls -la /srv/creatorvault-preserved-archive 2>&1 | tail -5'))
+          sec('CRON / TIMERS'); print(sh('for u in root runner; do echo "--crontab $u"; crontab -l -u $u 2>&1; done; echo --cron.d; ls -la /etc/cron.d /etc/cron.daily; systemctl list-timers --all --no-pager 2>&1 | head -30'))
+          sec('FILES REFERENCING backups/app or verify.log')
+          hits = sh("grep -rIlE 'backups/app|verify\\.log|app_\\$|app_%' /etc/cron* /etc/systemd/system /usr/local/bin /usr/local/sbin /opt/backups /opt/scripts /root/scripts /root/bin /root/*.sh /root/creatorvault/scripts/*.sh /root/creatorvault/*.sh /home/runner/*.sh 2>/dev/null | head -20", raw=True)
+          print(hits)
+          for h in [x for x in hits.splitlines() if x.strip() and not x.endswith('.log')][:6]:
+              sec('CONTENT ' + h); print(sh('ls -la "%s"; head -c 6000 "%s"' % (h, h)))
+          sec('VERIFY LOG'); print(sh('f=$(find /opt/backups /var/log /root -maxdepth 3 -name verify.log 2>/dev/null | head -1); echo $f; tail -8 "$f"; find /opt/backups /var/log /root -maxdepth 3 -name "*.log" -newermt "2026-10-20" 2>/dev/null | grep -i back | head; '))
+          sec('BACKUP-RELATED LOG LINES Oct 24-27'); print(sh("grep -hiE 'tar|backup' /var/log/syslog* 2>/dev/null | grep -E 'Oct 2[3-7]' | head -15; journalctl --since '2026-10-23' --until '2026-10-28' --no-pager 2>/dev/null | grep -iE 'backup|tar:' | head -15"))
+          sec('FILES CONTAINING CURRENT DB PASSWORD (names only)')
+          if dbpw:
+              pf = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(pf.name, 0o600); pf.write(dbpw + '\n'); pf.close()
+              print(sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir='.consolidated-release-*' --exclude-dir=_work --exclude-dir=_diag --exclude-dir=predeploy-backups --exclude='*.gz' --exclude='*.sql' /root /etc/cron* /etc/mysql /etc/systemd/system /usr/local/bin /opt/backups /opt/scripts /home/runner /home/*/.my.cnf 2>/dev/null | head -60" % pf.name, 240, raw=True)); os.unlink(pf.name)
+              print('DB user:', red(urllib.parse.unquote(u.username or '')) if False else urllib.parse.unquote(u.username or ''), 'host:', u.hostname)
+          else: print('NO_DB_PASSWORD_PARSED')
+          PY
+          sudo -n /usr/bin/python3 "$RUNNER_TEMP/v.py" || true
+          rm -f "$RUNNER_TEMP/v.py"
