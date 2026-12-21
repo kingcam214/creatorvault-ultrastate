@@ -1,0 +1,49 @@
+name: Remove old app backups (one-time)
+
+on:
+  push:
+    branches:
+      - diag/disk-readonly
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  cleanup:
+    runs-on: [self-hosted, linux, creatorvault-production]
+    timeout-minutes: 10
+    steps:
+      - name: Delete four named old app backups, keep the Oct 23 one
+        run: |
+          set -u
+          OUT="$RUNNER_TEMP/cleanup.txt"
+          {
+            echo "== before =="; df -h /
+            KEEP=/opt/backups/app/app_2026-10-23_03-20-02.tar.gz
+            SIZE=$(sudo -n stat -c %s "$KEEP" 2>/dev/null || echo 0)
+            if [ "$SIZE" -lt 1000000000 ]; then
+              echo "ABORT: the backup to keep is missing or too small; deleting nothing"
+            else
+              for f in app_2026-10-14_03-20-01.tar.gz app_2026-10-21_03-20-01.tar.gz app_2026-10-22_03-20-01.tar.gz app_2026-10-25_03-20-01.tar.gz; do
+                p="/opt/backups/app/$f"
+                if sudo -n test -f "$p"; then sudo -n rm -- "$p" && echo "deleted $p"; else echo "not found $p"; fi
+              done
+            fi
+            echo "== after =="; df -h /
+            echo "== remaining in /opt/backups/app =="; sudo -n ls -la --time-style=long-iso /opt/backups/app | head -30
+          } > "$OUT" 2>&1 || true
+
+      - name: Post result to an issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.readFileSync(process.env.RUNNER_TEMP + '/cleanup.txt', 'utf8');
+            if (body.length > 60000) body = body.slice(0, 60000);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Cleanup result, run ' + context.runId,
+              body: '```\n' + body + '\n```'
+            });
