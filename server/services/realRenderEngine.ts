@@ -316,7 +316,7 @@ function textOverlayFilter(overlay: TextOverlay, W: number, H: number): string {
 }
 
 // ─── Main render ───────────────────────────────────────────────────────────────
-export function startRender(req: RenderRequest): RenderJob {
+export function startRender(req: RenderRequest, beforeRender?: () => Promise<void>): RenderJob {
   assertTechnicalOnlyRequest(req);
   const job: RenderJob = {
     id: randomUUID(),
@@ -328,11 +328,12 @@ export function startRender(req: RenderRequest): RenderJob {
   jobs.set(job.id, job);
   persistJobs();
   // Run async — don't block the request
-  runRender(job, req).catch(e => update(job, { status: "failed", error: String(e?.message || e) }));
+  runRender(job, req, beforeRender).catch(e => update(job, { status: "failed", error: String(e?.message || e) }));
   return job;
 }
 
-async function runRender(job: RenderJob, req: RenderRequest): Promise<void> {
+async function runRender(job: RenderJob, req: RenderRequest, beforeRender?: () => Promise<void>): Promise<void> {
+  if (beforeRender) await beforeRender();
   update(job, { status: "processing", progress: 5 });
 
   const aspect = req.aspect || "9:16";

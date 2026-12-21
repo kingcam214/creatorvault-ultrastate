@@ -13,6 +13,7 @@ import { assertBodyCinemaEditBlueprintReady } from "./bodyCinemaEditBlueprintSer
 import { assertBodyCinemaSourceMapReady } from "./bodyCinemaSourceMapService";
 import { recordBodyCinemaProviderFailure } from "./bodyCinemaProviderResilienceService";
 import { buildVaceMaskedEditContract, type VaceMaskedEditContract, vaceContractFingerprint } from "./bodyCinemaVaceWorkerContract";
+import { assertRenderAllowed, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
 import {
   buildPersonaContinuityProviderInput, isPersonaContinuityJob,
   PERSONA_CONTINUITY_API_PATH, PERSONA_CONTINUITY_MODE, verifyPersonaContinuityReceipt,
@@ -3662,6 +3663,14 @@ export async function reviewCompletedGovernedVaceLightingOutput(params: { jobId:
 
 export async function submitGovernedPolloJob(params: { jobId: number; workerId: string }): Promise<GovernedPolloJob> {
   const leased = await claimGovernedPolloJob(params);
+  if (leased.metadata.tool === "body_cinema" || leased.metadata.bodyCinemaEvidenceId || leased.metadata.bodyCinemaEditBlueprintId || isCreatorVaultVaceLightingJob(leased)) {
+    try {
+      const sourceId = await resolveOwnedRenderSource(leased.creatorId, leased.sourceUrl);
+      await assertRenderAllowed(sourceId);
+    } catch {
+      return failGovernedPolloJob({ jobId: leased.id, code: "body_cinema_attestation_denied", error: new Error("BODY_CINEMA_ATTESTATION_RENDER_DENIED"), releaseBudget: true });
+    }
+  }
   if (isCreatorVaultVaceLightingJob(leased)) return submitGovernedVaceLightingJob(leased, params.workerId);
   if (isReplicateWanVideoEditJob(leased)) return submitGovernedReplicateWanVideoEditJob(leased, params.workerId);
   if (isReplicateWanAnimateJob(leased)) return submitGovernedReplicateWanAnimateJob(leased, params.workerId);
