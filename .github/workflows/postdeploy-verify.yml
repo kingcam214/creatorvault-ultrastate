@@ -50,39 +50,22 @@ jobs:
               except Exception as e:
                   return 'CMD_FAIL ' + type(e).__name__
           def sec(t): print('\n=== ' + t + ' ===', flush=True)
-          sec('STATE FILE'); print(sh('cat %s/.consolidated-release-state-%s.json' % (APP, SHA))[:1500])
-          sec('PM2')
-          try:
-              j = json.loads(sh('PM2_HOME=/root/.pm2 pm2 jlist 2>/dev/null', raw=True))
-              for a in j:
-                  e = a.get('pm2_env', {})
-                  print(a.get('name'), e.get('status'), 'restarts=%s' % e.get('restart_time'), 'uptime_s=%d' % ((time.time()*1000 - e.get('pm_uptime', 0))/1000), 'mem_mb=%d' % (a.get('monit', {}).get('memory', 0)/1e6))
-          except Exception as e: print('PM2_FAIL', type(e).__name__)
-          sec('ROW COUNTS (read-only SELECT)')
-          try:
-              f = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(f.name, 0o600)
-              f.write('[client]\nuser="%s"\npassword="%s"\nhost="%s"\nport=%s\n' % (urllib.parse.unquote(u.username), dbpw.replace('\\', '\\\\').replace('"', '\\"'), u.hostname, u.port or 3306)); f.close()
-              db = u.path.lstrip('/').split('?')[0]
-              q = "SELECT CONCAT('empire_challenge_transactions=',(SELECT COUNT(*) FROM empire_challenge_transactions),' empire_challenges=',(SELECT COUNT(*) FROM empire_challenges))"
-              print(sh('mysql --defaults-extra-file=%s -N -B %s -e "%s"' % (f.name, db, q))); os.unlink(f.name)
-          except Exception as e: print('COUNT_FAIL', type(e).__name__)
-          sec('PREDEPLOY DUMP'); print(sh('ls -la --time-style=long-iso /root/predeploy-backups | tail -6; f=$(ls -t /root/predeploy-backups/*.gz | head -1); gzip -t "$f" && echo "GZIP_OK $f"; zcat "$f" | tail -1 | cut -c1-80', 300))
-          sec('MYSQL BACKUPS'); print(sh('ls -la --time-style=long-iso /opt/backups/mysql | tail -12; echo total_files=$(ls /opt/backups/mysql | wc -l); for f in $(ls -t /opt/backups/mysql/*.gz | head -3); do gzip -t "$f" && echo "GZIP_OK $f"; done', 300))
-          sec('APP BACKUPS'); print(sh('ls -la --time-style=long-iso /opt/backups/app; ls -la --time-style=long-iso /opt/backups; df -h / | tail -1; ls -la /srv/creatorvault-preserved-archive 2>&1 | tail -5'))
-          sec('CRON / TIMERS'); print(sh('for u in root runner; do echo "--crontab $u"; crontab -l -u $u 2>&1; done; echo --cron.d; ls -la /etc/cron.d /etc/cron.daily; systemctl list-timers --all --no-pager 2>&1 | head -30'))
-          sec('FILES REFERENCING backups/app or verify.log')
-          hits = sh("grep -rIlE 'backups/app|verify\\.log|app_\\$|app_%' /etc/cron* /etc/systemd/system /usr/local/bin /usr/local/sbin /opt/backups /opt/scripts /root/scripts /root/bin /root/*.sh /root/creatorvault/scripts/*.sh /root/creatorvault/*.sh /home/runner/*.sh 2>/dev/null | head -20", raw=True)
-          print(hits)
-          for h in [x for x in hits.splitlines() if x.strip() and not x.endswith('.log')][:6]:
-              sec('CONTENT ' + h); print(sh('ls -la "%s"; head -c 6000 "%s"' % (h, h)))
-          sec('VERIFY LOG'); print(sh('f=$(find /opt/backups /var/log /root -maxdepth 3 -name verify.log 2>/dev/null | head -1); echo $f; tail -8 "$f"; find /opt/backups /var/log /root -maxdepth 3 -name "*.log" -newermt "2026-10-20" 2>/dev/null | grep -i back | head; '))
-          sec('BACKUP-RELATED LOG LINES Oct 24-27'); print(sh("grep -hiE 'tar|backup' /var/log/syslog* 2>/dev/null | grep -E 'Oct 2[3-7]' | head -15; journalctl --since '2026-10-23' --until '2026-10-28' --no-pager 2>/dev/null | grep -iE 'backup|tar:' | head -15"))
-          sec('FILES CONTAINING CURRENT DB PASSWORD (names only)')
+          sec('APP BACKUP LOG'); print(sh("wc -l /opt/backups/logs/app_backup.log; grep -nE 'Oct 2[2-7]|Nov  ?[4-7]|Nov 2[5-7]' /opt/backups/logs/app_backup.log | cut -c1-220 | head -40; echo --tail; tail -12 /opt/backups/logs/app_backup.log | cut -c1-220"))
+          sec('DISK'); print(sh("df -h / /srv /opt/backups | cat; findmnt -n /srv; free -m | head -2"))
+          sec('APP DIR SIZES (top 30)'); print(sh("du -xsh --exclude=node_modules /root/creatorvault 2>/dev/null; cd /root/creatorvault && du -xs --block-size=1M .[!.]* * 2>/dev/null | sort -rn | head -30", 300))
+          sec('OTHER BACKUP INPUTS'); print(sh("du -sh /etc/nginx /root/.pm2 /root/.ssh 2>/dev/null; du -xs --block-size=1M /root/.pm2/* | sort -rn | head -5"))
+          sec('OCT 23 ARCHIVE TOP-LEVEL BREAKDOWN'); print(sh("timeout 240 tar -tzvf /opt/backups/app/app_2026-10-23_03-20-02.tar.gz 2>/dev/null | awk '{n=split($6,a,\"/\"); k=a[1]\"/\"a[2]\"/\"a[3]; s[k]+=$3} END{for(k in s) printf \"%d MB %s\\n\", s[k]/1048576, k}' | sort -rn | head -25", 280))
+          sec('backup_mysql.sh'); print(sh("ls -la /usr/local/bin/backup_mysql.sh /usr/local/bin/sync_backups_offsite.sh; cat /usr/local/bin/backup_mysql.sh; echo --log; tail -4 /opt/backups/logs/mysql_backup.log"))
+          sec('MY.CNF / MYSQL'); print(sh("ls -la /root/.my.cnf /home/*/.my.cnf /etc/mysql/debian.cnf 2>&1; ss -ltnp 2>/dev/null | grep -E '3306|33060' | awk '{print $4}'; mysql --version"))
+          sec('HOW APP LOADS ENV'); print(sh("PM2_HOME=/root/.pm2 pm2 jlist 2>/dev/null | python3 -c \"import json,sys; [print(a['name'], a['pm2_env'].get('pm_exec_path'), a['pm2_env'].get('exec_interpreter'), 'args=',a['pm2_env'].get('args'), 'node_args=',a['pm2_env'].get('node_args'), 'cwd=',a['pm2_env'].get('pm_cwd'), 'DATABASE_URL_in_pm2_env=', 'DATABASE_URL' in a['pm2_env'] or 'DATABASE_URL' in a['pm2_env'].get('env',{})) for a in json.load(sys.stdin)]\"; ls -la /root/creatorvault/.env /root/creatorvault/.env.writer.lock /root/creatorvault/ecosystem.config.* 2>&1", raw=True))
+          sec('PASSWORD FILES OUTSIDE /root/creatorvault + active config (names only)')
           if dbpw:
               pf = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(pf.name, 0o600); pf.write(dbpw + '\n'); pf.close()
-              print(sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir='.consolidated-release-*' --exclude-dir=_work --exclude-dir=_diag --exclude-dir=predeploy-backups --exclude='*.gz' --exclude='*.sql' /root /etc/cron* /etc/mysql /etc/systemd/system /usr/local/bin /opt/backups /opt/scripts /home/runner /home/*/.my.cnf 2>/dev/null | head -60" % pf.name, 240, raw=True)); os.unlink(pf.name)
-              print('DB user:', red(urllib.parse.unquote(u.username or '')) if False else urllib.parse.unquote(u.username or ''), 'host:', u.hostname)
-          else: print('NO_DB_PASSWORD_PARSED')
+              print(sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=_work --exclude-dir=creatorvault --exclude-dir=predeploy-backups --exclude='*.gz' --exclude='*.sql' /root /etc /usr/local /opt /home /srv /var/spool/cron 2>/dev/null | head -80" % pf.name, 240, raw=True))
+              print('--count inside /root/creatorvault:', sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git /root/creatorvault 2>/dev/null | wc -l" % pf.name, 240, raw=True))
+              print('--live dist:', sh("timeout 100 grep -rIlF -f %s /root/creatorvault/dist 2>/dev/null | head -5" % pf.name, 120, raw=True))
+              print('--mysql users with this account name:', sh("mysql --defaults-extra-file=%s -N -B -e \"SELECT CONCAT(user,'@',host,' plugin=',plugin) FROM mysql.user WHERE user=CURRENT_USER() OR user='%s'; SELECT CURRENT_USER(); SHOW GRANTS\" 2>&1 | cut -c1-200" % ('/dev/null', 'x'), raw=False) if False else '')
+              os.unlink(pf.name)
           PY
           sudo -n /usr/bin/python3 "$RUNNER_TEMP/v.py" || true
           rm -f "$RUNNER_TEMP/v.py"
