@@ -43,7 +43,7 @@ def manifest(root, exclude=(), symlinks=True, internal_links=False):
             require(symlinks, 'UNEXPECTED_SYMLINK:'+str(rel))
             target = os.readlink(p); rec.update(type='symlink', target=target)
             if internal_links:
-                require(not os.path.isabs(target) and within(p.resolve(strict=True), root.resolve()), 'DEPENDENCY_LINK_ESCAPES:'+str(rel))
+                require(not os.path.isabs(target) and within(Path(os.path.realpath(p)), root.resolve()), 'DEPENDENCY_LINK_ESCAPES:'+str(rel))
         else: raise Failure('UNSUPPORTED_FILE_TYPE:'+str(rel))
         out[str(rel)] = rec
         if rec['type'] == 'dir':
