@@ -8,6 +8,8 @@ export class AttestationError extends Error {
 }
 const failure = (code: string): never => { throw new AttestationError(code); };
 type DbRow = RowDataPacket & Record<string, any>;
+const canonicalAssetId = (value: unknown): value is string =>
+  typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
 async function rows(db: Pool | PoolConnection, sql: string, params: unknown[] = []): Promise<DbRow[]> {
   const [result] = await db.execute<DbRow[]>(sql, params as any[]);
@@ -123,14 +125,14 @@ export class BodyCinemaCreatorAttestationService {
   }
   async assertRenderAllowed(sourceId: string): Promise<void> {
     // Keep even an invalid identifier out of the audit. Never log URLs, paths, media or DB errors.
-    const safeSource = typeof sourceId === "string" && sourceId.length > 0 && sourceId.length <= 191 && !/[\x00-\x1f\x7f]/.test(sourceId) ? sourceId : null;
+    const safeSource = canonicalAssetId(sourceId) ? sourceId : null;
     let reason: string;
     try {
       reason = await this.tx(async connection => {
         const sources = safeSource ? await rows(connection,
           `SELECT m.user_id, a.status, a.method FROM media_assets m
            LEFT JOIN body_cinema_creator_attestations a ON a.creator_id = m.user_id
-           WHERE m.id = ? FOR UPDATE`, [safeSource]) : [];
+           WHERE BINARY m.id = BINARY ? FOR UPDATE`, [safeSource]) : [];
         const creatorId = sources.length === 1 && Number.isSafeInteger(Number(sources[0].user_id)) ? Number(sources[0].user_id) : null;
         const ready = await rows(connection, "SELECT id FROM body_cinema_attestation_events WHERE event_type = 'owner_confirmed_ready' LIMIT 1 FOR UPDATE");
         const result = !safeSource ? "invalid_source" : sources.length !== 1 || !creatorId ? "unknown_source" : !ready.length ? "owner_confirmation_required" : sources[0].status !== "active" || sources[0].method !== "owner_attested" ? "not_active" : "allowed";
@@ -162,7 +164,7 @@ export async function resolveOwnedRenderSource(creatorId: number, sourceUrl: str
   try {
     const pool = await productionPool();
     const found = await rows(pool, "SELECT id FROM media_assets WHERE user_id = ? AND BINARY public_url = BINARY ? AND status = 'ready' LIMIT 2", [positiveId(creatorId), sourceUrl]);
-    if (found.length !== 1 || typeof found[0].id !== "string" || !found[0].id || found[0].id.length > 191) return failure("SOURCE_UNAVAILABLE");
+    if (found.length !== 1 || !canonicalAssetId(found[0].id)) return failure("SOURCE_UNAVAILABLE");
     return found[0].id;
   } catch (error) {
     if (error instanceof AttestationError) throw error;

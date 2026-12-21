@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -17,66 +17,78 @@ function method(source: ts.SourceFile, name: string): ts.Node {
   if (!found) throw new Error(`Missing ${name} in ${source.fileName}`);
   return found;
 }
-function isAwaited(c: ts.CallExpression) { return ts.isAwaitExpression(c.parent); }
-
-// This is a named partial inventory, not a proof that other paths are safe.
-// In particular, direct shared/editor/trailer calls below remain unguarded.
-describe("known Body Cinema and shared render sinks (partial inventory)", () => {
-  it("tracks protected dispatches and explicitly records unguarded generic callers", () => {
-    const inventory = [
-      ["routers/bodyCinemaRouter.ts", "startGuardedBodyCinemaRender", 1],
-      ["routers/bodyCinemaRouter.ts", "startRender", 0],
-      ["services/bodyCinemaRenderBoundary.ts", "startRender", 1],
-      ["services/bodyCinemaCandidateLifecycle.ts", "renderBodyCinemaHd", 1],
-      ["services/creationDirector.ts", "renderVerifiedSourcePreservingMaster", 1],
-      ["services/creationDirector.ts", "submitGovernedPolloJob", 1],
-      ["routers/governedPolloRouter.ts", "submitGovernedPolloJob", 1],
-      ["routers/realEditorRouter.ts", "startRender", 2], // UNGUARDED
-      ["routers/trailerRouter.ts", "startRender", 1], // UNGUARDED
-    ] as const;
-    for (const [file, sink, count] of inventory) expect(calls(parse(file), sink), `${file}:${sink}`).toHaveLength(count);
-    for (const file of ["routers/realEditorRouter.ts", "routers/trailerRouter.ts"]) {
-      for (const call of calls(parse(file), "startRender")) expect(call.arguments).toHaveLength(1);
-    }
-    const engine = parse("services/realRenderEngine.ts");
-    const callback = calls(method(engine, "runRender"), "beforeRender");
-    expect(callback).toHaveLength(1);
-    expect(isAwaited(callback[0])).toBe(true);
-    expect(ts.isIfStatement(callback[0].parent.parent.parent)).toBe(true); // optional: generic calls are not protected
+function awaited(c: ts.CallExpression) { return ts.isAwaitExpression(c.parent); }
+function productionFiles(dir = server): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) return productionFiles(file);
+    return entry.isFile() && /\.tsx?$/.test(file) && !/\.(test|spec|d)\.tsx?$/.test(file) ? [path.relative(server, file)] : [];
   });
-  it("requires ordered awaited checks at HD admission, worker and legacy dispatch", () => {
+}
+
+describe("owner-attestation render boundary", () => {
+  it("requires the shared check at FFmpeg admission and worker before source access", () => {
+    const engine = parse("services/realRenderEngine.ts");
+    const admission = method(engine, "startRender"), worker = method(engine, "runRender"), checks = method(engine, "checkRenderSources");
+    expect(calls(checks, "resolveOwnedRenderSource")).toHaveLength(1);
+    expect(calls(checks, "assertRenderAllowed")).toHaveLength(1);
+    expect(calls(checks, "assertRenderAllowed").every(awaited)).toBe(true);
+    expect(calls(admission, "checkRenderSources")).toHaveLength(1);
+    expect(calls(admission, "checkRenderSources")[0].getStart()).toBeLessThan(calls(admission, "runRender")[0].getStart());
+    const workerChecks = calls(worker, "checkRenderSources");
+    expect(workerChecks).toHaveLength(2);
+    expect(workerChecks.every(awaited)).toBe(true);
+    expect(workerChecks[0].getStart()).toBeLessThan(calls(worker, "fetchToLocal")[0].getStart());
+    expect(calls(worker, "beforeRender")).toHaveLength(0);
+  });
+  it("retains HD admission and worker checks", () => {
     const hd = parse("services/bodyCinemaCandidateLifecycle.ts");
     const admission = method(hd, "executeHdRender"), worker = method(hd, "runHdRender");
-    const admissionChecks = calls(admission, "assertRenderAllowed");
-    const workerChecks = calls(worker, "assertRenderAllowed");
-    const workerSinks = calls(worker, "renderBodyCinemaHd");
-    expect(admissionChecks).toHaveLength(1);
-    expect(workerChecks).toHaveLength(1);
-    expect(workerSinks).toHaveLength(1);
-    expect([...admissionChecks, ...workerChecks].every(isAwaited)).toBe(true);
-    expect(admissionChecks[0].getStart()).toBeLessThan(calls(admission, "compileBodyCinemaHdRecipe")[0].getStart());
-    expect(workerChecks[0].getStart()).toBeLessThan(workerSinks[0].getStart());
-    const boundary = method(parse("services/bodyCinemaRenderBoundary.ts"), "startGuardedBodyCinemaRender");
-    expect(calls(boundary, "resolveOwnedRenderSource")).toHaveLength(2);
-    const checks = calls(boundary, "assertRenderAllowed");
+    const checks = [...calls(admission, "assertRenderAllowed"), ...calls(worker, "assertRenderAllowed")];
     expect(checks).toHaveLength(2);
-    expect(checks.every(isAwaited)).toBe(true);
-    const dispatch = calls(boundary, "startRender");
-    expect(dispatch).toHaveLength(1);
-    expect(dispatch[0].arguments).toHaveLength(2);
-    expect(checks[0].getStart()).toBeLessThan(dispatch[0].getStart());
-    expect(calls(parse("routers/bodyCinemaRouter.ts"), "startGuardedBodyCinemaRender").every(isAwaited)).toBe(true);
+    expect(checks.every(awaited)).toBe(true);
+    expect(calls(worker, "assertRenderAllowed")[0].getStart()).toBeLessThan(calls(worker, "renderBodyCinemaHd")[0].getStart());
   });
-  it("preserves the conditional Creation Director and governed checks without declaring generic paths covered", () => {
-    const director = method(parse("services/creationDirector.ts"), "renderSourcePreservingCreationPlan");
-    const check = calls(director, "assertRenderAllowed");
-    expect(check).toHaveLength(1);
-    expect(isAwaited(check[0])).toBe(true);
-    expect(check[0].getStart()).toBeLessThan(calls(director, "renderVerifiedSourcePreservingMaster")[0].getStart());
-    const governed = method(parse("services/governedPolloService.ts"), "submitGovernedPolloJob");
-    const checks = calls(governed, "assertRenderAllowed");
-    expect(checks).toHaveLength(1);
-    expect(isAwaited(checks[0])).toBe(true);
-    expect(checks[0].getStart()).toBeLessThan(calls(governed, "submitGovernedVaceLightingJob")[0].getStart());
+  it("checks the automatic existing-footage proof before download and frame extraction", () => {
+    const proof = method(parse("services/bodyCinemaExistingMediaProofService.ts"), "runBodyCinemaExistingMediaPreProviderProof");
+    const checks = calls(proof, "assertRenderAllowed"), resolutions = calls(proof, "resolveOwnedRenderSource");
+    expect(checks).toHaveLength(2);
+    expect(resolutions).toHaveLength(2);
+    expect(checks.every(awaited)).toBe(true);
+    expect(checks[0].getStart()).toBeLessThan(calls(proof, "downloadSource")[0].getStart());
+    expect(checks[1].getStart()).toBeLessThan(calls(proof, "buildFrameEvidence")[0].getStart());
+  });
+  it("fails for unreviewed source-bearing dispatches, including newly added calls", () => {
+    // This is deliberately a conservative, incomplete sink vocabulary, not a proof
+    // that a passing scan could discover every dynamic invocation or new API.
+    // Known Remotion, provider and frame-proof sinks must be secured, not waived.
+    const unreviewed = new Set(["renderMedia", "renderStill", "renderWithRemotion", "renderMarketingStill", "renderVerifiedSourcePreservingMaster", "submitGovernedPolloJob", "buildFrameEvidence", "extractFrameToPublicImage", "extractFramesFromVideo"]);
+    const engineCallers = new Map([
+      ["services/bodyCinemaRenderBoundary.ts", ["input.creatorId"]],
+      ["routers/realEditorRouter.ts", ["creatorId", "creatorId"]],
+      ["routers/trailerRouter.ts", ["Number(ctx.user.id)"]],
+    ]);
+    const violations: string[] = [];
+    for (const file of productionFiles()) {
+      const source = parse(file);
+      const aliases = new Map<string, string>();
+      walk(source, node => {
+        if (ts.isImportSpecifier(node)) aliases.set(node.name.text, (node.propertyName || node.name).text);
+      });
+      const engineCalls: ts.CallExpression[] = [];
+      walk(source, node => {
+        if (!ts.isCallExpression(node)) return;
+        const expression = node.expression;
+        const local = ts.isIdentifier(expression) ? expression.text : ts.isPropertyAccessExpression(expression) ? expression.name.text : "";
+        const name = aliases.get(local) || local;
+        if (unreviewed.has(name)) violations.push(`${file}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1} ${name}`);
+        if (name === "startRender") engineCalls.push(node);
+      });
+      const allowed = engineCallers.get(file) || [];
+      if (engineCalls.length !== allowed.length || engineCalls.some((call, i) => call.arguments.length !== 2 || call.arguments[1].getText(source) !== allowed[i])) {
+        if (engineCalls.length || allowed.length) violations.push(`${file}: unexpected startRender dispatch`);
+      }
+    }
+    expect(violations, `Unreviewed render/proof dispatches:\n${violations.join("\n")}`).toEqual([]);
   });
 });

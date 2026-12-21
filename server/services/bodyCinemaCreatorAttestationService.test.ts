@@ -47,6 +47,7 @@ class FakePool {
           return [uncovered.sort((a, b) => a.id - b.id).slice(offset, offset + limit), []];
         }
         if (sql.includes("SELECT m.user_id, a.status, a.method")) {
+          if (!sql.includes("WHERE BINARY m.id = BINARY ?")) throw Error("source UUID comparison is not exact");
           const id = s.assets[p[0]]; return [id ? [{ user_id: id, ...s.attest[id] }] : [], []];
         }
         if (sql.startsWith("SELECT id FROM body_cinema_attestation_events")) return [s.events.some(e => e.type === "owner_confirmed_ready") ? [{ id: 1 }] : [], []];
@@ -76,7 +77,7 @@ describe("creator-level owner-attested bookkeeping", () => {
     db.state.attest[2] = { status: "active", method: "owner_attested", by: 1 };
     await expect(assertRenderAllowed(OLD)).rejects.toThrow("RENDER_DENIED");
     expect(db.state.events.at(-1)).toMatchObject({ type: "check_deny", creator: 2, source: OLD, reason: "owner_confirmation_required" });
-    await expect(assertRenderAllowed("unknown")).rejects.toThrow("RENDER_DENIED");
+    await expect(assertRenderAllowed(FUTURE)).rejects.toThrow("RENDER_DENIED");
     expect(db.state.events.at(-1)?.reason).toBe("unknown_source");
   });
   it("confirms and grants existing creators, covers past and future sources, and honors revocation on the next fresh check", async () => {
@@ -135,12 +136,13 @@ describe("creator-level owner-attested bookkeeping", () => {
     expect(db.state.events.at(-1)).toMatchObject({ type: "check_deny", source: null, reason: "invalid_source" });
   });
   it("resolves exactly one ready owned URL to its string UUID without numeric conversion", async () => {
-    const execute = vi.fn().mockResolvedValueOnce([[{ id: OLD }], []]).mockResolvedValueOnce([[{ id: OLD }, { id: FUTURE }], []]);
+    const execute = vi.fn().mockResolvedValueOnce([[{ id: OLD }], []]).mockResolvedValueOnce([[{ id: OLD }, { id: FUTURE }], []]).mockResolvedValueOnce([[{ id: "123" }], []]);
     holder.pool = { execute };
     const url = "https://example.invalid/source.mp4";
     await expect(resolveOwnedRenderSource(2, url)).resolves.toBe(OLD);
     expect(execute.mock.calls[0][0]).toContain("BINARY public_url = BINARY ? AND status = 'ready'");
     expect(execute.mock.calls[0][1]).toEqual([2, url]);
+    await expect(resolveOwnedRenderSource(2, url)).rejects.toThrow("SOURCE_UNAVAILABLE");
     await expect(resolveOwnedRenderSource(2, url)).rejects.toThrow("SOURCE_UNAVAILABLE");
   });
 });

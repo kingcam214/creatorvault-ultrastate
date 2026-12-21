@@ -312,7 +312,7 @@ export const trailerRouter = router({
         // 3. Render using the modern realRenderEngine
 
         legacyCreativeRenderBlocked();
-        const job = startRender({
+        const job = await startRender({
           clips: renderClips,
           aspect: input.aspect,
           colorGrade: tpl.vibe,
@@ -331,7 +331,7 @@ export const trailerRouter = router({
           letterbox: input.letterbox,
           glitch: input.glitch,
           polish: tpl.polish,
-        });
+      }, Number(ctx.user.id));
 
         return { jobId: job.id, status: job.status, templateApplied: tpl.name, mode: "directed" };
       }
