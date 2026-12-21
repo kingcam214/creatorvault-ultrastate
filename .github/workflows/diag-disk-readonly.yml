@@ -12,29 +12,26 @@ permissions:
 jobs:
   diag:
     runs-on: [self-hosted, linux, creatorvault-production]
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: Check memory, release state, backup logs (read-only, no deletes)
+      - name: Test the release health request (read-only)
         run: |
           set -u
           OUT="$RUNNER_TEMP/diag.txt"
-          {
-            echo "== time =="; date -u
-            echo "== memory and swap =="; free -m; swapon --show
-            echo "== disk =="; df -h /
-            echo "== runner service =="; systemctl list-units --type=service --no-pager 2>&1 | grep -i 'actions.runner' | head -5
-            echo "== release state files (sha, phase, code only) =="
-            for f in /root/creatorvault/.consolidated-release-state-176330d6f08625746d177fc6bb574972060b8b52.json /root/creatorvault/.consolidated-release-state-721fb16a7a096142c45c4116d7f4d1187ca5a50d.json; do echo "-- $f"; sudo -n cat "$f" 2>&1 | head -c 1500; echo; done
-            echo "== files that mention backup in cron (names only) =="
-            sudo -n grep -ils backup /etc/cron.d/* /etc/cron.daily/* /var/spool/cron/crontabs/* 2>/dev/null | head -10
-            echo "== backup log folder =="; sudo -n ls -la --time-style=long-iso /opt/backups/logs 2>&1 | tail -8
-            echo "== newest backup log, last 15 lines (lines with pass/secret/token/key hidden) =="
-            L=$(sudo -n ls -t /opt/backups/logs/* 2>/dev/null | head -1)
-            if [ -n "$L" ]; then sudo -n tail -n 15 "$L" 2>&1 | grep -ivE 'pass|secret|token|key'; fi
-            echo "== done, nothing changed =="
-          } > "$OUT" 2>&1 || true
+          exec > "$OUT" 2>&1
+          echo "== time =="; date -u
+          echo "== public origin line =="; sudo -n grep -h 'PUBLIC_ORIGIN' /root/creatorvault/scripts/securityReleasePolicy.ts | head -3
+          ORIGIN=$(sudo -n grep -h 'PUBLIC_ORIGIN' /root/creatorvault/scripts/securityReleasePolicy.ts | grep -o 'https\?://[A-Za-z0-9._:-]*' | head -1)
+          echo "origin: $ORIGIN"
+          for ua in 'Python-urllib/3.12' 'node' 'Mozilla/5.0 (CreatorVault release check)'; do
+            code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' -A "$ua" "$ORIGIN/__release" || echo curl-failed)
+            echo "User-Agent [$ua] -> HTTP $code"
+          done
+          echo "== python version =="; python3 --version
+          echo "== done, nothing changed =="
 
       - name: Post result to an issue
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
@@ -44,6 +41,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Diagnostic 3, run ' + context.runId,
+              title: 'Diagnostic 4, run ' + context.runId,
               body: '```\n' + body + '\n```'
             });
