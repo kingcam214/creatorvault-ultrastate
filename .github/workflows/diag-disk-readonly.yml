@@ -14,25 +14,23 @@ jobs:
     runs-on: [self-hosted, linux, creatorvault-production]
     timeout-minutes: 15
     steps:
-      - name: List what is using space (read-only, no deletes)
+      - name: Check memory, release state, backup logs (read-only, no deletes)
         run: |
           set -u
           OUT="$RUNNER_TEMP/diag.txt"
           {
             echo "== time =="; date -u
-            echo "== live release marker =="; sudo -n cat /root/creatorvault/dist/public/release.json 2>&1 | head -c 600
-            echo
-            echo "== /opt/backups =="; sudo -n ls -la --time-style=long-iso /opt/backups 2>&1 | head -30
-            echo "== /opt/backups/app entries: GB, path, modified =="
-            sudo -n find /opt/backups/app -maxdepth 1 -mindepth 1 2>&1 | head -80 | while read -r d; do sudo -n du -sk "$d" 2>/dev/null | awk -v p="$d" '{printf "%.2f GB  %s\n", $1/1048576, p}'; sudo -n stat -c '   modified %y' "$d" 2>/dev/null; done
-            echo "== /opt/backups/mysql entries =="
-            sudo -n find /opt/backups/mysql -maxdepth 1 -mindepth 1 -printf '%TY-%Tm-%Td %TH:%TM  %s bytes  %p\n' 2>&1 | sort | tail -40
-            echo "== old release folders in app dir =="
-            sudo -n find /root/creatorvault -maxdepth 1 \( -name 'dist.*' -o -name '.consolidated-release-*' \) -printf '%TY-%Tm-%Td %TH:%TM  %p\n' 2>&1 | sort
-            echo "== docker =="
-            sudo -n docker ps -a --format '{{.Names}}  {{.Image}}  {{.Status}}' 2>&1 | head -30
-            sudo -n docker system df 2>&1 | head -10
-            echo "== snaps =="; snap list --all 2>&1 | head -40
+            echo "== memory and swap =="; free -m; swapon --show
+            echo "== disk =="; df -h /
+            echo "== runner service =="; systemctl list-units --type=service --no-pager 2>&1 | grep -i 'actions.runner' | head -5
+            echo "== release state files (sha, phase, code only) =="
+            for f in /root/creatorvault/.consolidated-release-state-176330d6f08625746d177fc6bb574972060b8b52.json /root/creatorvault/.consolidated-release-state-721fb16a7a096142c45c4116d7f4d1187ca5a50d.json; do echo "-- $f"; sudo -n cat "$f" 2>&1 | head -c 1500; echo; done
+            echo "== files that mention backup in cron (names only) =="
+            sudo -n grep -ils backup /etc/cron.d/* /etc/cron.daily/* /var/spool/cron/crontabs/* 2>/dev/null | head -10
+            echo "== backup log folder =="; sudo -n ls -la --time-style=long-iso /opt/backups/logs 2>&1 | tail -8
+            echo "== newest backup log, last 15 lines (lines with pass/secret/token/key hidden) =="
+            L=$(sudo -n ls -t /opt/backups/logs/* 2>/dev/null | head -1)
+            if [ -n "$L" ]; then sudo -n tail -n 15 "$L" 2>&1 | grep -ivE 'pass|secret|token|key'; fi
             echo "== done, nothing changed =="
           } > "$OUT" 2>&1 || true
 
@@ -46,6 +44,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Disk diagnostic 2, run ' + context.runId,
+              title: 'Diagnostic 3, run ' + context.runId,
               body: '```\n' + body + '\n```'
             });
