@@ -1,0 +1,98 @@
+name: Fix nightly app backup (one-time)
+on:
+  push:
+    branches: [ops/app-backup-fix]
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: [self-hosted, linux, creatorvault-production]
+    timeout-minutes: 30
+    steps:
+      - name: Install fixed script, run once, re-enable cron
+        run: |
+          cat > "$RUNNER_TEMP/backup_app.sh" <<'SH'
+          #!/usr/bin/env bash
+          # CreatorVault nightly application backup.
+          # 2026-12-21: rewritten. The old version archived ~7.4 GB of old release
+          # copies per night and kept 14 days, which filled the disk and left
+          # 0-byte archives. This version skips release leftovers, writes to a
+          # temporary file, verifies it, and keeps only the newest KEEP archives.
+          set -euo pipefail
+
+          DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+          BACKUP_DIR="/opt/backups/app"
+          LOG_FILE="/opt/backups/logs/app_backup.log"
+          KEEP=3
+          MIN_FREE_KB=$((6 * 1024 * 1024))
+
+          APP_DIR="/root/creatorvault"
+          NGINX_DIR="/etc/nginx"
+          PM2_DIR="/root/.pm2"
+          SSH_DIR="/root/.ssh"
+
+          FINAL="$BACKUP_DIR/app_${DATE}.tar.gz"
+          PARTIAL="$BACKUP_DIR/.app_${DATE}.tar.gz.partial"
+
+          log() { echo "[$(date)] $*" >> "$LOG_FILE"; }
+          mkdir -p "$BACKUP_DIR" "$(dirname "$LOG_FILE")"
+
+          exec 9> /var/lock/creatorvault_backup_app.lock
+          if ! flock -n 9; then log "Another app backup is running; exiting"; exit 1; fi
+          trap 'rm -f "$PARTIAL"' EXIT
+
+          log "Starting application backup..."
+          # Empty archives from earlier failed runs are never useful.
+          find "$BACKUP_DIR" -maxdepth 1 -type f \( -name 'app_*.tar.gz' -o -name '.app_*.partial' \) -size 0 -delete
+
+          FREE_KB=$(df -Pk "$BACKUP_DIR" | awk 'NR==2{print $4}')
+          if [ "$FREE_KB" -lt "$MIN_FREE_KB" ]; then
+            log "Backup failed: only $((FREE_KB / 1024)) MB free, need $((MIN_FREE_KB / 1024)) MB"
+            exit 1
+          fi
+
+          set +e
+          nice -n 10 ionice -c2 -n7 tar czf "$PARTIAL" \
+            --exclude="$APP_DIR/node_modules" \
+            --exclude="$APP_DIR/.git" \
+            --exclude="$APP_DIR/build" \
+            --exclude="$APP_DIR/dist.secure-*" \
+            --exclude="$APP_DIR/dist.old" \
+            --exclude="$APP_DIR/dist.prev" \
+            --exclude="$APP_DIR/dist.pre-security-release" \
+            --exclude="$APP_DIR/.consolidated-release-stage-*" \
+            --exclude="$APP_DIR/.consolidated-release-backups" \
+            --exclude="$APP_DIR/.cv-transactions" \
+            "$APP_DIR" "$NGINX_DIR" "$PM2_DIR" "$SSH_DIR" \
+            2>> "$LOG_FILE"
+          RC=$?
+          set -e
+          # tar exit 1 means "a file changed while being read" (live logs); 2+ is fatal.
+          if [ "$RC" -gt 1 ]; then log "Backup failed: tar exit $RC"; exit 1; fi
+
+          if [ ! -s "$PARTIAL" ] || ! gzip -t "$PARTIAL" 2>> "$LOG_FILE"; then
+            log "Backup failed: archive empty or corrupt"; exit 1
+          fi
+          COUNT=$(tar -tzf "$PARTIAL" | wc -l)
+          if [ "$COUNT" -lt 100 ]; then log "Backup failed: only $COUNT entries"; exit 1; fi
+
+          chmod 600 "$PARTIAL"
+          mv "$PARTIAL" "$FINAL"
+          log "Backup successful: $FINAL ($(du -h "$FINAL" | cut -f1), $COUNT entries, tar exit $RC)"
+
+          # Keep only the newest $KEEP archives (names sort by date).
+          ls -1 "$BACKUP_DIR" | grep -E '^app_.*\.tar\.gz$' | sort -r | tail -n +$((KEEP + 1)) | while read -r old; do
+            rm -f -- "$BACKUP_DIR/$old"; log "Pruned $old"
+          done
+          log "Total backup size: $(du -sh "$BACKUP_DIR" | cut -f1)"
+          SH
+          bash -n "$RUNNER_TEMP/backup_app.sh"
+          echo "=== BEFORE ==="; df -h / | tail -1
+          sudo -n cp -p /usr/local/bin/backup_app.sh /usr/local/bin/backup_app.sh.bak-20261221
+          sudo -n install -o root -g root -m 755 "$RUNNER_TEMP/backup_app.sh" /usr/local/bin/backup_app.sh
+          echo "=== RUN ==="
+          sudo -n /usr/local/bin/backup_app.sh && echo "RUN_EXIT 0" || { echo "RUN_FAILED"; sudo -n tail -5 /opt/backups/logs/app_backup.log | cut -c1-200 || true; sudo -n cp -p /usr/local/bin/backup_app.sh.bak-20261221 /usr/local/bin/backup_app.sh; echo "OLD_SCRIPT_RESTORED"; exit 1; }
+          echo "=== PROOF ==="
+          sudo -n bash -c 'ls -la --time-style=long-iso /opt/backups/app; f=$(ls -1 /opt/backups/app/app_2026-12-*.tar.gz | tail -1); echo "FILE $f SIZE_BYTES $(stat -c %s "$f")"; echo "ENTRIES $(tar -tzf "$f" | wc -l)"; tar -tzf "$f" | grep -cE "^root/creatorvault/(node_modules|\.git|dist\.secure|\.consolidated-release)" | sed "s/^/EXCLUDED_ENTRIES_PRESENT /"; for p in root/creatorvault/.env root/creatorvault/package.json root/creatorvault/dist/index.js etc/nginx/nginx.conf root/.ssh/ root/.pm2/dump.pm2; do tar -tzf "$f" "$p" >/dev/null 2>&1 && echo "HAS $p" || echo "MISSING $p"; done; tar -tzf "$f" | sed -n "1p;2000p;20000p"; tail -4 /opt/backups/logs/app_backup.log | cut -c1-200; df -h / | tail -1' || true
+          echo "=== CRON ==="
+          sudo -n bash -c 'umask 077; mkdir -p /root/predeploy-backups; crontab -l > /root/predeploy-backups/root-crontab-20261221.bak; crontab -l | sed -E "s|^# 20 3 \* \* \* /usr/local/bin/backup_app.sh|20 3 * * * /usr/local/bin/backup_app.sh|; s|^# RECOVERY HOLD 2026-11-26: app backup paused.*|# Re-enabled 2026-12-21: script now skips release leftovers and keeps newest 3 archives.|" > /root/predeploy-backups/root-crontab-new.tmp; [ "$(wc -l < /root/predeploy-backups/root-crontab-new.tmp)" = "$(crontab -l | wc -l)" ] && crontab /root/predeploy-backups/root-crontab-new.tmp; rm -f /root/predeploy-backups/root-crontab-new.tmp; crontab -l | grep -nE "backup_app|Re-enabled"; echo "CRON_LINES $(crontab -l | wc -l) BACKUP_LINES $(wc -l < /root/predeploy-backups/root-crontab-20261221.bak)"' || true
