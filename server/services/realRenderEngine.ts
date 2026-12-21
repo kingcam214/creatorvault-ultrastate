@@ -23,6 +23,7 @@ import { spawn, execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { randomUUID } from "crypto";
+import { assertRenderAllowed, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
 
 // ─── Storage paths ──────────────────────────────────────────────────────────
 const PUBLIC_ROOT = "/root/uploads"; // served at /uploads
@@ -316,8 +317,28 @@ function textOverlayFilter(overlay: TextOverlay, W: number, H: number): string {
 }
 
 // ─── Main render ───────────────────────────────────────────────────────────────
-export function startRender(req: RenderRequest): RenderJob {
-  assertTechnicalOnlyRequest(req);
+// A caller's clip type or product label cannot prove that a source is not footage.
+// Resolve every clip against the authenticated owner's ready Media Vault assets.
+async function checkRenderSources(creatorId: number, sources: Array<{ url: string; id?: string }>): Promise<Array<{ url: string; id: string }>> {
+  const checked: Array<{ url: string; id: string }> = [];
+  for (const source of sources) {
+    const id = await resolveOwnedRenderSource(creatorId, source.url);
+    if (source.id !== undefined && source.id !== id) throw new Error("BODY_CINEMA_ATTESTATION_SOURCE_CHANGED");
+    await assertRenderAllowed(id);
+    checked.push({ url: source.url, id });
+  }
+  return checked;
+}
+
+export async function startRender(req: RenderRequest, creatorId: number): Promise<RenderJob> {
+  // Retain an immutable snapshot across asynchronous admission and execution.
+  const request = structuredClone(req);
+  assertTechnicalOnlyRequest(request);
+  if (!Array.isArray(request.clips) || !request.clips.length || request.clips.some(c => !c || typeof c.src !== "string" || !c.src)) {
+    throw new Error("BODY_CINEMA_ATTESTATION_SOURCE_UNAVAILABLE");
+  }
+  const sourceUrls = [...new Set(request.clips.map(c => c.src))];
+  const sources = await checkRenderSources(creatorId, sourceUrls.map(url => ({ url })));
   const job: RenderJob = {
     id: randomUUID(),
     status: "queued",
@@ -328,11 +349,13 @@ export function startRender(req: RenderRequest): RenderJob {
   jobs.set(job.id, job);
   persistJobs();
   // Run async — don't block the request
-  runRender(job, req).catch(e => update(job, { status: "failed", error: String(e?.message || e) }));
+  runRender(job, request, creatorId, sources).catch(e => update(job, { status: "failed", error: String(e?.message || e) }));
   return job;
 }
 
-async function runRender(job: RenderJob, req: RenderRequest): Promise<void> {
+async function runRender(job: RenderJob, req: RenderRequest, creatorId: number, sources: Array<{ url: string; id: string }>): Promise<void> {
+  // Recheck all sources before any source is accessed; revocation after queueing wins.
+  await checkRenderSources(creatorId, sources);
   update(job, { status: "processing", progress: 5 });
 
   const aspect = req.aspect || "9:16";
@@ -352,6 +375,9 @@ async function runRender(job: RenderJob, req: RenderRequest): Promise<void> {
     // 1. Normalize each clip: fetch, trim, scale/pad to aspect, color grade, motion
     for (let i = 0; i < clips.length; i++) {
       const clip = clips[i];
+      const source = sources.find(item => item.url === clip.src);
+      if (!source) throw new Error("BODY_CINEMA_ATTESTATION_SOURCE_CHANGED");
+      await checkRenderSources(creatorId, [source]);
       const ext = isImage(clip.src) ? ".img" : ".mp4";
       const localSrc = path.join(workDir, `src-${i}${ext}`);
       await fetchToLocal(clip.src, localSrc);

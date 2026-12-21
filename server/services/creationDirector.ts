@@ -16,6 +16,7 @@ import {
   listBodyCinemaProviderHealth,
 } from "./bodyCinemaProviderResilienceService";
 import { renderVerifiedSourcePreservingMaster } from "../remotion/remotionRenderService";
+import { assertRenderAllowed, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
 
 export type CreationTool = "body_cinema" | "trailer_maker" | "kingcam_content" | "creator_os";
 export type CreationDirectorState = "planning" | "ready_for_assembly" | "ready_for_governed_submission" | "blocked" | "submitted" | "quality_review" | "accepted" | "rejected" | "cancelled";
@@ -528,6 +529,10 @@ export async function renderSourcePreservingCreationPlan(params: {
   }
   if (plan.creatorId !== params.ownerId) {
     throw new Error("Only the owner of this approved source can prepare its master.");
+  }
+  if (plan.tool === "body_cinema") {
+    const sourceId = await resolveOwnedRenderSource(plan.creatorId, plan.source.assetUrl);
+    await assertRenderAllowed(sourceId);
   }
   const output = await renderVerifiedSourcePreservingMaster({
     jobId: `creation-director-source-master-${plan.requestId}-${randomUUID().slice(0, 8)}`,

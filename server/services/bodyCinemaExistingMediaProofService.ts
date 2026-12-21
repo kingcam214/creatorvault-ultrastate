@@ -21,6 +21,7 @@ import {
 import { createGovernedPolloDraft, ensureGovernedPolloSchema, listGovernedPolloJobs } from "./governedPolloService";
 import { persistBodyCinemaSourceMap } from "./bodyCinemaSourceMapService";
 import { listBodyCinemaVerifiedSourceAttestations } from "./bodyCinemaVerifiedSourceAttestationService";
+import { assertRenderAllowed, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
 
 const execFileAsync = promisify(execFile);
 const OWNER_CREATOR_IDS = [6, 33];
@@ -714,8 +715,17 @@ export async function runBodyCinemaExistingMediaPreProviderProof(): Promise<PreP
           failures.push(`${asset.id}: previously rejected Body Cinema source remains blocked. ${blockedSource.reasons.slice(-1).join(" ")}`);
           continue;
         }
+        // Receipt IDs and legacy evidence are not the owner attestation. The
+        // selected URL must resolve to the same ready canonical Media Vault ID.
+        const sourceId = await resolveOwnedRenderSource(asset.creatorId, asset.sourceUrl);
+        if (sourceId !== asset.id) throw new Error("BODY_CINEMA_ATTESTATION_SOURCE_CHANGED");
+        await assertRenderAllowed(sourceId);
         const { localPath, sourceChecksum, sourceReadOrigin } = await downloadSource(asset, workspace);
         const video = await probeVideo(localPath);
+        if (await resolveOwnedRenderSource(asset.creatorId, asset.sourceUrl) !== sourceId) {
+          throw new Error("BODY_CINEMA_ATTESTATION_SOURCE_CHANGED");
+        }
+        await assertRenderAllowed(sourceId);
         const frameEvidence = await buildFrameEvidence(localPath, video);
         const integrityRejections = sourceIntegrityRejections(asset, video, frameEvidence);
         if (integrityRejections.length) {

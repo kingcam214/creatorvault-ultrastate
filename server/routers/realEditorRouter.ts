@@ -123,7 +123,7 @@ export const realEditorRouter = router({
       }
       const musicUrl = await resolveGovernedMusicForRender(ctx.user.id, input.audioAssetId);
       const { audioAssetId: _audioAssetId, creationProjectId, ...renderInput } = input;
-      const job = startRender({ ...renderInput, musicUrl });
+      const job = await startRender({ ...renderInput, musicUrl }, creatorId);
       if (creationProjectId) {
         await updateCreationProjectLinks({
           creatorId,
@@ -153,7 +153,7 @@ export const realEditorRouter = router({
       const preset = getEditPreset(input.presetId);
       if (!preset) throw new TRPCError({ code: "NOT_FOUND", message: `Edit preset ${input.presetId} not found` });
       const musicUrl = await resolveGovernedMusicForRender(ctx.user.id, input.audioAssetId);
-      const job = startRender({
+      const job = await startRender({
         clips: input.clips,
         aspect: preset.aspect,
         colorGrade: preset.colorGrade,
@@ -165,7 +165,7 @@ export const realEditorRouter = router({
         musicVolume: 0.5,
         watermarkText: input.watermarkText,
         fadeInOut: preset.fadeInOut,
-      });
+      }, creatorId);
       if (input.creationProjectId) {
         await updateCreationProjectLinks({
           creatorId,
