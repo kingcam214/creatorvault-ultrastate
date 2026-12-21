@@ -14,22 +14,25 @@ jobs:
     runs-on: [self-hosted, linux, creatorvault-production]
     timeout-minutes: 15
     steps:
-      - name: Measure disk use (read-only, no deletes)
+      - name: List what is using space (read-only, no deletes)
         run: |
           set -u
           OUT="$RUNNER_TEMP/diag.txt"
           {
             echo "== time =="; date -u
-            echo "== df =="; df -h /; df -i /
-            echo "== largest folders, depth 3 (GB) =="
-            sudo -n du -xk --max-depth=3 / 2>/dev/null | sort -rn | head -40 | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
-            echo "== app folder top level (GB) =="
-            sudo -n du -xk --max-depth=1 /root/creatorvault 2>/dev/null | sort -rn | head -20 | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
-            echo "== old runner release folders (GB) =="
-            sudo -n find / -xdev -maxdepth 8 -type d -path '*/_work/*/releases/*' -prune -print 2>/dev/null | head -60 | while read -r d; do sudo -n du -sk "$d" 2>/dev/null | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'; done
-            echo "== other common space users (GB) =="
-            sudo -n du -sk /var/lib/mysql /var/lib/docker /var/log /tmp /root/.pm2 /root/.cache /var/cache 2>/dev/null | awk '{printf "%.2f GB  %s\n", $1/1048576, $2}'
-            echo "== journal =="; journalctl --disk-usage 2>&1
+            echo "== live release marker =="; sudo -n cat /root/creatorvault/dist/public/release.json 2>&1 | head -c 600
+            echo
+            echo "== /opt/backups =="; sudo -n ls -la --time-style=long-iso /opt/backups 2>&1 | head -30
+            echo "== /opt/backups/app entries: GB, path, modified =="
+            sudo -n find /opt/backups/app -maxdepth 1 -mindepth 1 2>&1 | head -80 | while read -r d; do sudo -n du -sk "$d" 2>/dev/null | awk -v p="$d" '{printf "%.2f GB  %s\n", $1/1048576, p}'; sudo -n stat -c '   modified %y' "$d" 2>/dev/null; done
+            echo "== /opt/backups/mysql entries =="
+            sudo -n find /opt/backups/mysql -maxdepth 1 -mindepth 1 -printf '%TY-%Tm-%Td %TH:%TM  %s bytes  %p\n' 2>&1 | sort | tail -40
+            echo "== old release folders in app dir =="
+            sudo -n find /root/creatorvault -maxdepth 1 \( -name 'dist.*' -o -name '.consolidated-release-*' \) -printf '%TY-%Tm-%Td %TH:%TM  %p\n' 2>&1 | sort
+            echo "== docker =="
+            sudo -n docker ps -a --format '{{.Names}}  {{.Image}}  {{.Status}}' 2>&1 | head -30
+            sudo -n docker system df 2>&1 | head -10
+            echo "== snaps =="; snap list --all 2>&1 | head -40
             echo "== done, nothing changed =="
           } > "$OUT" 2>&1 || true
 
@@ -43,6 +46,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Disk diagnostic run ' + context.runId,
+              title: 'Disk diagnostic 2, run ' + context.runId,
               body: '```\n' + body + '\n```'
             });
