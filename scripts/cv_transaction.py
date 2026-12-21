@@ -101,7 +101,8 @@ def exchange(a,b):
 
 def http(url):
     try:
-        with urllib.request.urlopen(url,timeout=4) as r:
+        req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (CreatorVault release check)'})
+        with urllib.request.urlopen(req,timeout=4) as r:
             require(r.status==200,'HEALTH_HTTP_'+str(r.status))
             payload=json.loads(r.read(65537)); require(isinstance(payload,dict),'HEALTH_RESPONSE_INVALID'); return payload
     except Failure: raise
