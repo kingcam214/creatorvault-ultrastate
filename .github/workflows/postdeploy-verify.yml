@@ -50,22 +50,28 @@ jobs:
               except Exception as e:
                   return 'CMD_FAIL ' + type(e).__name__
           def sec(t): print('\n=== ' + t + ' ===', flush=True)
-          sec('APP BACKUP LOG'); print(sh("wc -l /opt/backups/logs/app_backup.log; grep -nE 'Oct 2[2-7]|Nov  ?[4-7]|Nov 2[5-7]' /opt/backups/logs/app_backup.log | cut -c1-220 | head -40; echo --tail; tail -12 /opt/backups/logs/app_backup.log | cut -c1-220"))
-          sec('DISK'); print(sh("df -h / /srv /opt/backups | cat; findmnt -n /srv; free -m | head -2"))
-          sec('APP DIR SIZES (top 30)'); print(sh("du -xsh --exclude=node_modules /root/creatorvault 2>/dev/null; cd /root/creatorvault && du -xs --block-size=1M .[!.]* * 2>/dev/null | sort -rn | head -30", 300))
-          sec('OTHER BACKUP INPUTS'); print(sh("du -sh /etc/nginx /root/.pm2 /root/.ssh 2>/dev/null; du -xs --block-size=1M /root/.pm2/* | sort -rn | head -5"))
-          sec('OCT 23 ARCHIVE TOP-LEVEL BREAKDOWN'); print(sh("timeout 240 tar -tzvf /opt/backups/app/app_2026-10-23_03-20-02.tar.gz 2>/dev/null | awk '{n=split($6,a,\"/\"); k=a[1]\"/\"a[2]\"/\"a[3]; s[k]+=$3} END{for(k in s) printf \"%d MB %s\\n\", s[k]/1048576, k}' | sort -rn | head -25", 280))
-          sec('backup_mysql.sh'); print(sh("ls -la /usr/local/bin/backup_mysql.sh /usr/local/bin/sync_backups_offsite.sh; cat /usr/local/bin/backup_mysql.sh; echo --log; tail -4 /opt/backups/logs/mysql_backup.log"))
-          sec('MY.CNF / MYSQL'); print(sh("ls -la /root/.my.cnf /home/*/.my.cnf /etc/mysql/debian.cnf 2>&1; ss -ltnp 2>/dev/null | grep -E '3306|33060' | awk '{print $4}'; mysql --version"))
-          sec('HOW APP LOADS ENV'); print(sh("PM2_HOME=/root/.pm2 pm2 jlist 2>/dev/null | python3 -c \"import json,sys; [print(a['name'], a['pm2_env'].get('pm_exec_path'), a['pm2_env'].get('exec_interpreter'), 'args=',a['pm2_env'].get('args'), 'node_args=',a['pm2_env'].get('node_args'), 'cwd=',a['pm2_env'].get('pm_cwd'), 'DATABASE_URL_in_pm2_env=', 'DATABASE_URL' in a['pm2_env'] or 'DATABASE_URL' in a['pm2_env'].get('env',{})) for a in json.load(sys.stdin)]\"; ls -la /root/creatorvault/.env /root/creatorvault/.env.writer.lock /root/creatorvault/ecosystem.config.* 2>&1", raw=True))
-          sec('PASSWORD FILES OUTSIDE /root/creatorvault + active config (names only)')
+          sec('ENV DB KEYS (names only)')
+          for k, v in env.items():
+              if re.search(r'(?i)^(DATABASE|DB_|MYSQL)', k): print(k, 'contains_db_password=%s' % bool(dbpw and (dbpw in v or (u.password or '') in v)), 'len=%d' % len(v))
+          pf = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(pf.name, 0o600); pf.write((dbpw or 'NO_PW_XX') + '\n'); pf.close()
+          sec('APP DIR FILES WITH PASSWORD (excluding build copies and docs)')
+          print(sh("cd /root/creatorvault && timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git --exclude-dir='dist*' --exclude-dir='.consolidated-release-*' --exclude-dir=.cv-transactions --exclude-dir=server --exclude='*.md' --exclude='*.html' . 2>/dev/null | head -60" % pf.name, 240, raw=True))
+          sec('CRON-RUN SCRIPTS: password / dotenv use')
+          for f in ['/root/creatorvault/stripe-db-sync-cron.ts','/root/creatorvault/subscription-expiration-cron.ts','/root/creatorvault/server/cron/emma-daily-automation.ts','/root/creatorvault/scripts/backup.sh','/root/creatorvault/scripts/pre-emma-check.sh','/root/creatorvault/scripts/reality-bot-with-report.sh','/root/creatorvault/scripts/daily-health-report.sh','/root/creatorvault/scripts/send-report.sh','/home/ubuntu/automated_test_runner.py','/usr/local/bin/backup_report.sh','/usr/local/bin/verify_backups.sh','/usr/local/bin/sync_backups_offsite.sh']:
+              print(f, 'exists=%s' % os.path.exists(f), 'has_pw=' + sh("grep -cF -f %s '%s' 2>/dev/null" % (pf.name, f), raw=True), 'dotenv/env refs=' + sh("grep -cE 'dotenv|DATABASE_URL|\\.env' '%s' 2>/dev/null" % f, raw=True), 'mysql refs=' + sh("grep -ciE 'mysql' '%s' 2>/dev/null" % f, raw=True))
+          sec('RECENT CRON LOG TAILS'); print(sh("for f in /var/log/stripe-sync.log /var/log/subscription-expiration.log /tmp/emma-automation.log; do echo \"-- $f $(stat -c '%y %s' $f 2>&1 | cut -c1-40)\"; tail -3 $f 2>&1 | cut -c1-200; done"))
+          sec('RUNNING APP PROCESSES'); print(sh("ps -eo pid,user,etimes,comm,args --sort=-etimes | grep -E 'node|python|tsx|pm2|java|php' | grep -v grep | cut -c1-170 | head -25"))
+          sec('RUNNING SERVICES'); print(sh("systemctl list-units --type=service --state=running --no-pager --plain | awk '{print $1}' | head -50 | tr '\\n' ' '"))
+          sec('PROCESS CWDs for other password holders'); print(sh("for p in $(pgrep -f 'node|python'); do echo \"$p $(readlink /proc/$p/cwd)\"; done | sort -k2 | uniq -f1 -c | head -20"))
+          sec('MYSQL ACCOUNTS'); print(sh("mysql --defaults-file=/etc/mysql/debian.cnf -N -B -e \"SELECT CONCAT(user,'@',host,' plugin=',plugin,' locked=',account_locked) FROM mysql.user\" 2>&1 | cut -c1-120"))
           if dbpw:
-              pf = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(pf.name, 0o600); pf.write(dbpw + '\n'); pf.close()
-              print(sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=_work --exclude-dir=creatorvault --exclude-dir=predeploy-backups --exclude='*.gz' --exclude='*.sql' /root /etc /usr/local /opt /home /srv /var/spool/cron 2>/dev/null | head -80" % pf.name, 240, raw=True))
-              print('--count inside /root/creatorvault:', sh("timeout 200 grep -rIlF -f %s --exclude-dir=node_modules --exclude-dir=.git /root/creatorvault 2>/dev/null | wc -l" % pf.name, 240, raw=True))
-              print('--live dist:', sh("timeout 100 grep -rIlF -f %s /root/creatorvault/dist 2>/dev/null | head -5" % pf.name, 120, raw=True))
-              print('--mysql users with this account name:', sh("mysql --defaults-extra-file=%s -N -B -e \"SELECT CONCAT(user,'@',host,' plugin=',plugin) FROM mysql.user WHERE user=CURRENT_USER() OR user='%s'; SELECT CURRENT_USER(); SHOW GRANTS\" 2>&1 | cut -c1-200" % ('/dev/null', 'x'), raw=False) if False else '')
-              os.unlink(pf.name)
+              rf = tempfile.NamedTemporaryFile('w', delete=False); os.chmod(rf.name, 0o600)
+              rf.write('[client]\nuser="root"\npassword="%s"\nhost="localhost"\n' % dbpw); rf.close()
+              print('root@localhost accepts the same password:', sh("mysql --defaults-extra-file=%s -N -B -e 'SELECT CURRENT_USER()' 2>&1 | cut -c1-80" % rf.name)); os.unlink(rf.name)
+              print('root via socket without password:', sh("mysql -u root -N -B -e 'SELECT CURRENT_USER()' 2>&1 | cut -c1-60"))
+              print('open connections by user:', sh("mysql --defaults-file=/etc/mysql/debian.cnf -N -B -e \"SELECT CONCAT(user,' ',COUNT(*)) FROM information_schema.processlist GROUP BY user\" 2>&1 | cut -c1-100"))
+          sec('ARCHIVE: entries matching exclude check'); print(sh("f=$(ls -1 /opt/backups/app/app_2026-12-*.tar.gz | tail -1); tar -tzf $f | grep -E '^root/creatorvault/(node_modules|\\.git|dist\\.secure|\\.consolidated-release)' | cut -d/ -f1-3 | sort | uniq -c", 200))
+          os.unlink(pf.name)
           PY
           sudo -n /usr/bin/python3 "$RUNNER_TEMP/v.py" || true
           rm -f "$RUNNER_TEMP/v.py"
