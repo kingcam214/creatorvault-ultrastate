@@ -86,6 +86,42 @@ class MediaPublicationTests(unittest.TestCase):
         self.assertEqual((self.saved / 'retained/asset').read_bytes(), b'candidate bytes')
 
 
+class DependencyManifestTests(unittest.TestCase):
+    def setUp(self):
+        base = os.environ.get('CV_TRANSACTION_TEST_ROOT')
+        self.temp = tempfile.TemporaryDirectory(prefix='cv-dependency-test-', dir=base)
+        self.addCleanup(self.temp.cleanup)
+        self.parent = Path(self.temp.name)
+        self.root = self.parent / 'deps'
+        self.root.mkdir()
+
+    def test_dangling_inside_is_accepted(self):
+        (self.root / 'tool').symlink_to('missing/tool')
+        self.assertEqual(tx.manifest(self.root, internal_links=True)['tool']['type'], 'symlink')
+
+    def test_existing_inside_is_accepted(self):
+        (self.root / 'target').write_bytes(b'fixture')
+        (self.root / 'tool').symlink_to('target')
+        self.assertEqual(tx.manifest(self.root, internal_links=True)['tool']['type'], 'symlink')
+
+    def test_dangling_outside_is_rejected(self):
+        (self.root / 'tool').symlink_to('../missing-target')
+        with self.assertRaisesRegex(tx.Failure, 'DEPENDENCY_LINK_ESCAPES'):
+            tx.manifest(self.root, internal_links=True)
+
+    def test_existing_outside_is_rejected(self):
+        (self.parent / 'outside').write_bytes(b'fixture')
+        (self.root / 'tool').symlink_to('../outside')
+        with self.assertRaisesRegex(tx.Failure, 'DEPENDENCY_LINK_ESCAPES'):
+            tx.manifest(self.root, internal_links=True)
+
+    def test_absolute_is_rejected(self):
+        (self.root / 'target').write_bytes(b'fixture')
+        (self.root / 'tool').symlink_to(str(self.root / 'target'))
+        with self.assertRaisesRegex(tx.Failure, 'DEPENDENCY_LINK_ESCAPES'):
+            tx.manifest(self.root, internal_links=True)
+
+
 class RunnerCapacityTests(unittest.TestCase):
     def check(self, available, inodes):
         workflow = Path(__file__).resolve().parents[1] / '.github/workflows/deploy.yml'
