@@ -7,6 +7,7 @@ import {
 } from "../../shared/bodyCinemaHd";
 import { compileBodyCinemaHdRecipe } from "./bodyCinemaHdBlueprint";
 import { renderBodyCinemaHd } from "./bodyCinemaHdRenderEngine";
+import { assertRenderAllowed } from "./bodyCinemaCreatorAttestationService";
 import { lstat } from "node:fs/promises";
 import { createHash, randomUUID } from "crypto";
 import { execFile } from "child_process";
@@ -1182,13 +1183,21 @@ export class BodyCinemaCandidateLifecycleService {
           "precondition",
           "Another HD candidate is rendering. This saved blueprint is unchanged; wait for that job to finish."
         );
+      const sourceId = await this.transaction(async connection => {
+        const row = await this.lockBodyDirectedRow(connection, input.creatorId, parsed.id);
+        return row.source_asset_id;
+      });
+      await assertRenderAllowed(sourceId);
       const admission = await this.transaction(async connection => {
         const row = await this.lockBodyDirectedRow(
           connection,
           input.creatorId,
           parsed.id
         );
-        await this.reverifyFrozenSource(connection, row, input.creatorId);
+        const verifiedSource = await this.reverifyFrozenSource(connection, row, input.creatorId);
+        if (row.source_asset_id !== sourceId || verifiedSource.snapshot.assetId !== sourceId) {
+          failure("conflict", "The owned HD source changed during authorization.");
+        }
         const record = await this.readBodyDirectedRecord(connection, row);
         const project = await this.readBodyDirectedProject(
           connection,
@@ -1288,6 +1297,20 @@ export class BodyCinemaCandidateLifecycleService {
         id: job.lifecycleId,
         artifact: "source",
       });
+      const sourceId = await this.transaction(async connection => {
+        const row = await this.lockBodyDirectedRow(connection, job.creatorId, job.lifecycleId);
+        const verified = await this.reverifyFrozenSource(connection, row, job.creatorId);
+        const record = await this.readBodyDirectedRecord(connection, row);
+        const project = await this.readBodyDirectedProject(connection, row, true);
+        const metadata = parseJsonRecord(project.metadata_json, "The owned project metadata");
+        const current = this.parseHdJob(metadata.bodyCinemaHdRenderV1, record);
+        if (current.id !== job.id || current.status !== "rendering" || current.recipeHash !== job.recipeHash ||
+            row.source_asset_id !== verified.snapshot.assetId || verified.snapshot.assetId !== job.recipe.sourceAssetId) {
+          failure("conflict", "The queued HD job no longer matches its owned source and saved recipe.");
+        }
+        return verified.snapshot.assetId;
+      });
+      await assertRenderAllowed(sourceId);
       const result = await renderBodyCinemaHd({
         sourcePath: `/proc/${process.pid}/fd/${source.handle.fd}`,
         outputPath,
