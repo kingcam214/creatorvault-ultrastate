@@ -68,6 +68,13 @@ async function executeSchema(database: Pool): Promise<void> {
     event_type varchar(96) NOT NULL, detail_json longtext NULL, created_at datetime(3) NOT NULL,
     KEY creation_project_events_project (project_id, created_at)
   ) ENGINE=InnoDB`);
+  // The production gate reads and audits in platform_settings. This table and
+  // its synthetic state exist only in the required private socket fixture.
+  await database.query(`CREATE TABLE IF NOT EXISTS platform_settings (
+    id int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    setting_key varchar(255) NOT NULL UNIQUE, setting_value text,
+    updated_by int NULL, updated_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB`);
   await database.query(`CREATE TABLE IF NOT EXISTS body_cinema_candidate_lifecycles (
     id char(36) NOT NULL PRIMARY KEY, project_id char(36) NOT NULL, creator_id bigint NOT NULL,
     source_asset_id varchar(191) NOT NULL, source_sha256 char(64) NOT NULL,
@@ -518,7 +525,27 @@ describe("Body Cinema HD lifecycle native persistence proof", () => {
         recipeHash: "f".repeat(64),
         authorization: exactAuthorization,
       })
+    ).rejects.toMatchObject({ code: "RENDER_DENIED" });
+    await pool.execute(
+      "INSERT INTO platform_settings (setting_key, setting_value, updated_by) VALUES (?, ?, ?)",
+      [`body_cinema_attestation:creator:${creatorId}`, JSON.stringify({
+        status: "active", method: "owner_attested", by: 1,
+        at: new Date().toISOString(), note: "synthetic fixture",
+      }), 1]
+    );
+    await expect(
+      service.executeHdRender({
+        creatorId,
+        id: frozen.id,
+        jobId: prepared.id,
+        recipeHash: "f".repeat(64),
+        authorization: exactAuthorization,
+      })
     ).rejects.toMatchObject({ code: "conflict" });
+    const [checks] = await pool.query<(RowDataPacket & { setting_value: string })[]>(
+      "SELECT setting_value FROM platform_settings WHERE setting_key LIKE 'body_cinema_attestation_event:%' ORDER BY id"
+    );
+    expect(checks.map(row => JSON.parse(row.setting_value).reason)).toEqual(["not_active", "allowed"]);
     expect(await service.getHdRender(creatorId, frozen.id)).toEqual(prepared);
 
     const [renderEvents] = await pool.query<
