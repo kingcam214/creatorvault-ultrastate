@@ -14,22 +14,25 @@ jobs:
     runs-on: [self-hosted, linux, creatorvault-production]
     timeout-minutes: 10
     steps:
-      - name: Read the failed deploy journal (read-only)
+      - name: Verify the deploy (read-only)
         run: |
-          set -u
           OUT="$RUNNER_TEMP/diag.txt"
           exec > "$OUT" 2>&1
+          UA='Mozilla/5.0 (CreatorVault release check)'
           echo "== time =="; date -u
-          echo "== release and transaction items (names, dates) =="
-          sudo -n bash -c 'ls -dlat --time-style=long-iso /root/creatorvault/.consolidated-release-* /root/creatorvault/.cv-* 2>&1 | head -40'
-          echo "== newest transaction folder contents =="
-          sudo -n bash -c 'T=$(ls -dt /root/creatorvault/.cv-transactions/*/ 2>/dev/null | head -1); echo "$T"; [ -n "$T" ] && ls -la "$T"'
-          echo "== newest transaction journal, last 5000 bytes (secret-looking lines hidden) =="
-          sudo -n bash -c 'T=$(ls -dt /root/creatorvault/.cv-transactions/*/ 2>/dev/null | head -1); [ -n "$T" ] && tail -c 5000 "${T}events.jsonl"' 2>&1 | grep -ivE 'pass|secret|token|key'
+          echo "== live release marker =="
+          curl -s -m 10 -A "$UA" https://creatorvault.live/__release | python3 -c 'import sys,json; d=json.load(sys.stdin); print({k:d.get(k) for k in ("gitSha","commit","builtAt","deployedAt")})' || true
+          echo "== state file for 9d6f316 =="
+          sudo -n bash -c 'cat /root/creatorvault/.consolidated-release-state-9d6f31606c8ca28a09bcbdf03bf2b63fd35a3bf0.json' || true
           echo
-          echo "== full state file for 529e6da, with secret-looking lines hidden =="
-          sudo -n bash -c 'cat /root/creatorvault/.consolidated-release-state-529e6daa67cff914ef5e8426d2c18ec0198b8190.json' 2>&1 | grep -ivE 'pass|secret|token|key' | head -c 3000
-          echo
+          echo "== pm2 status =="
+          sudo -n bash -c 'pm2 jlist' | python3 -c 'import sys,json; [print(a.get("name"),a["pm2_env"].get("status"),"restarts",a["pm2_env"].get("restart_time")) for a in json.load(sys.stdin)]' || true
+          echo "== route status codes (401 or 405 means the route exists; 404 means not deployed) =="
+          for p in '/' '/api/trpc/bodyCinema.lifecycle.listMine' '/api/trpc/bodyCinema.attestationAdmin.uncovered?input=%7B%22json%22%3A%7B%22offset%22%3A0%2C%22limit%22%3A1%7D%7D'; do
+            code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' -A "$UA" "https://creatorvault.live$p" || echo curl-failed)
+            echo "$p -> HTTP $code"
+          done
+          echo "== disk =="; df -h / | tail -1
           echo "== done, nothing changed =="
 
       - name: Post result to an issue
@@ -43,6 +46,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Diagnostic 8, run ' + context.runId,
+              title: 'Diagnostic 9, run ' + context.runId,
               body: '```\n' + body + '\n```'
             });
