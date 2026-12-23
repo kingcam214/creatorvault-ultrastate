@@ -43,7 +43,7 @@ import { listBodyCinemaGoldStandardBaselines, registerAcceptedTechnicalSourceBas
 import { recoverVerifiedLegacyBodyCinemaSource } from "../services/bodyCinemaVerifiedSourceAttestationService";
 import { buildAudioDirectedTimeline } from "../services/audioTimelinePlanner";
 import { getCanonicalAudioAsset } from "../services/audioIntelligenceService";
-import { startRender } from "../services/realRenderEngine";
+import { startGuardedBodyCinemaRender } from "../services/bodyCinemaRenderBoundary";
 import { getCreationProject, updateCreationProjectLinks, assertCreationProjectOutsideCandidateLifecycle } from "../services/creationProjectService";
 import { buildCreationCapabilities, getCreationPlan, prepareCreationPlan, toCreatorFacingCreationPlan } from "../services/creationDirector";
 import { bodyCinemaCandidateLifecycleRouter } from "./bodyCinemaCandidateLifecycleRouter";
@@ -382,7 +382,7 @@ export const bodyCinemaRouter = router({
         watermarkText: input.watermarkText || null,
         audio: audioDirection,
       });
-      const job = startRender(recipe.request);
+      const job = await startGuardedBodyCinemaRender({ creatorId, sourceUrl: input.sourceAssetUrl, request: recipe.request });
       await updateCreationProjectLinks({
         creatorId,
         projectId: input.creationProjectId,
@@ -394,6 +394,7 @@ export const bodyCinemaRouter = router({
           state: "in_progress",
           metadata: {
             finishingLane: "source_preserving_assembly",
+            sourceSha256: job.sourceSha256,
             sourceMapId: sourceMap.id,
             sourceMapVersion: sourceMap.analysisVersion,
             editBlueprintId: editBlueprint.id,

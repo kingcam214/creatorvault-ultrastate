@@ -21,6 +21,7 @@ import {
 import { createGovernedPolloDraft, ensureGovernedPolloSchema, listGovernedPolloJobs } from "./governedPolloService";
 import { persistBodyCinemaSourceMap } from "./bodyCinemaSourceMapService";
 import { listBodyCinemaVerifiedSourceAttestations } from "./bodyCinemaVerifiedSourceAttestationService";
+import { assertRenderAllowed, auditDeniedRenderAttempt, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
 
 const execFileAsync = promisify(execFile);
 const OWNER_CREATOR_IDS = [6, 33];
@@ -667,6 +668,8 @@ async function restorePersistedPreProviderAttestation(): Promise<boolean> {
     const evidence = await getBodyCinemaSourceEvidence(job.creatorId, evidenceId);
     if (!evidence || evidence.analysisStatus !== "verified" || evidence.reviewStatus !== "ready" || evidence.selectedDirectionId !== treatmentId) continue;
     if (evidence.sourceMediaUrl !== job.sourceUrl || evidence.sourceFingerprint !== job.sourceChecksum) continue;
+    const canonicalSourceId = await resolveOwnedRenderSource(job.creatorId, job.sourceUrl);
+    await assertRenderAllowed(canonicalSourceId);
     await persistBodyCinemaSourceMap({ creatorId: job.creatorId, evidenceId });
     updateAttestation({
       state: "ready",
@@ -709,6 +712,14 @@ export async function runBodyCinemaExistingMediaPreProviderProof(): Promise<PreP
     try {
     for (const asset of candidates) {
       try {
+        const sourceId = await resolveOwnedRenderSource(asset.creatorId, asset.sourceUrl);
+        // Direct-upload receipts identify the storage object, not media_assets.id.
+        // Other eligible candidates already identify the canonical media row.
+        if (asset.ownershipBasis !== "verified_upload_receipt" && sourceId !== asset.id) {
+          await auditDeniedRenderAttempt();
+          throw new Error("BODY_CINEMA_SOURCE_ID_MISMATCH");
+        }
+        await assertRenderAllowed(sourceId);
         const blockedSource = await getBodyCinemaSourceUrlBlock(asset.creatorId, asset.sourceUrl);
         if (blockedSource) {
           failures.push(`${asset.id}: previously rejected Body Cinema source remains blocked. ${blockedSource.reasons.slice(-1).join(" ")}`);

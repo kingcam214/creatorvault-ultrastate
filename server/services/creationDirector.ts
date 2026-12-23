@@ -16,6 +16,8 @@ import {
   listBodyCinemaProviderHealth,
 } from "./bodyCinemaProviderResilienceService";
 import { renderVerifiedSourcePreservingMaster } from "../remotion/remotionRenderService";
+import { assertRenderAllowed, resolveOwnedRenderSource } from "./bodyCinemaCreatorAttestationService";
+import { renderTracedBodyCinemaMaster } from "./bodyCinemaSourceTrace";
 
 export type CreationTool = "body_cinema" | "trailer_maker" | "kingcam_content" | "creator_os";
 export type CreationDirectorState = "planning" | "ready_for_assembly" | "ready_for_governed_submission" | "blocked" | "submitted" | "quality_review" | "accepted" | "rejected" | "cancelled";
@@ -529,11 +531,22 @@ export async function renderSourcePreservingCreationPlan(params: {
   if (plan.creatorId !== params.ownerId) {
     throw new Error("Only the owner of this approved source can prepare its master.");
   }
-  const output = await renderVerifiedSourcePreservingMaster({
+  const renderRequest = {
     jobId: `creation-director-source-master-${plan.requestId}-${randomUUID().slice(0, 8)}`,
     sourceVideoUrl: plan.source.assetUrl,
     preserveSourceAudio: true,
-  });
+  };
+  let output: Awaited<ReturnType<typeof renderVerifiedSourcePreservingMaster>>;
+  let sourceSha256: string | undefined;
+  if (plan.tool === "body_cinema") {
+    const sourceId = await resolveOwnedRenderSource(plan.creatorId, plan.source.assetUrl);
+    await assertRenderAllowed(sourceId);
+    const traced = await renderTracedBodyCinemaMaster(renderRequest);
+    output = traced;
+    sourceSha256 = traced.sourceSha256;
+  } else {
+    output = await renderVerifiedSourcePreservingMaster(renderRequest);
+  }
   if (!output.render.success || !output.render.videoUrl) {
     throw new Error(output.render.error || "CreatorVault could not prepare the source-preserving master.");
   }
@@ -556,6 +569,7 @@ export async function renderSourcePreservingCreationPlan(params: {
         artifactUrl,
         thumbnailUrl,
         source: output.source,
+        ...(sourceSha256 ? { sourceSha256 } : {}),
         renderedAt: new Date().toISOString(),
         reviewRequired: true,
         noSyntheticGeneration: true,
@@ -572,6 +586,7 @@ export async function renderSourcePreservingCreationPlan(params: {
       engine: "remotion",
       artifactUrl,
       source: output.source,
+      ...(sourceSha256 ? { sourceSha256 } : {}),
       reviewRequired: true,
       noSyntheticGeneration: true,
       noCreativeTransformation: true,
