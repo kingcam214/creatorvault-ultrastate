@@ -13,7 +13,7 @@ import {
   validControllerArguments,
   type ReleaseState,
 } from "./consolidatedReleaseRunner";
-import { CONSOLIDATED_SECURITY_BASELINE, routineReleasePathAllowed } from "./consolidatedReleasePolicy";
+import { CONSOLIDATED_SECURITY_BASELINE, routineReleasePathAllowed, assertReviewedPrivilegedInventory } from "./consolidatedReleasePolicy";
 
 const SHA = "a".repeat(40);
 const root = path.resolve(import.meta.dirname, "..");
@@ -107,6 +107,19 @@ describe("consolidated non-rotating guarded release", () => {
   it("permits ordinary app changes but fences operational, authentication and schema paths", () => {
     for (const file of ["TODO.md", "client/src/new/feature.tsx", "server/routers/new-feature.ts", "shared/feature.ts", "docs/ROUTINE_RELEASE.md", ".github/workflows/deploy.yml", "scripts/consolidatedReleasePolicy.ts"]) expect(routineReleasePathAllowed(file)).toBe(true);
     for (const file of ["drizzle/schema.ts", "drizzle/9999_new.sql", "package.json", "pnpm-lock.yaml", "scripts/arbitrary.ts", "server/_core/authenticationRoutes.ts", "server/_core/trpc.ts", "client/.env", "public/key.pem", "server/migrations/new.ts", "shared/schema.ts"]) expect(routineReleasePathAllowed(file)).toBe(false);
+  });
+
+  it("permits only the exact owner-reviewed privileged inventory and rejects additions, removals and rewritten bytes", () => {
+    const inventory = readFileSync(path.join(root, "scripts/security-privileged-procedures.json"));
+    expect(routineReleasePathAllowed("scripts/security-privileged-procedures.json")).toBe(true);
+    expect(() => assertReviewedPrivilegedInventory(inventory)).not.toThrow();
+    const entries = JSON.parse(inventory.toString()) as string[];
+    expect(entries).toContain("bodyCinema.attestationAdmin.uncovered");
+    for (const altered of [
+      JSON.stringify([...entries, "bodyCinema.unreviewedAdmin"]),
+      JSON.stringify(entries.filter(entry => entry !== "bodyCinema.attestationAdmin.uncovered")),
+      inventory.toString() + "\n",
+    ]) expect(() => assertReviewedPrivilegedInventory(altered)).toThrow("UNREVIEWED_PRIVILEGED_INVENTORY_BYTES");
   });
 
   it("holds the verified security baseline on pre-activation failure and fails closed only after activation intent", () => {

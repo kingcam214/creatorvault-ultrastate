@@ -139,13 +139,14 @@ export class BodyCinemaCreatorAttestationService {
       return { granted: items.length };
     }, true);
   }
-  async revoke(actor: number, creator: number) {
+  async revoke(actor: number, creator: number, ownerInstructionNote?: string) {
     creator = positiveId(creator);
+    if (ownerInstructionNote !== undefined && ownerInstructionNote !== "owner instruction: test or unidentified account") fail("INVALID_INSTRUCTION_NOTE");
     return this.transaction(async conn => {
       await admin(conn, actor);
       const found = await query(conn, "SELECT id FROM users WHERE id = ? LIMIT 1", [creator]);
       if (found.length !== 1) fail("UNKNOWN_CREATOR");
-      const value: State = { status: "revoked", method: "owner_attested", by: actor, at: new Date().toISOString(), note: `revoke:${randomUUID()}` };
+      const value: State = { status: "revoked", method: "owner_attested", by: actor, at: new Date().toISOString(), note: ownerInstructionNote ?? `revoke:${randomUUID()}` };
       await conn.execute(`INSERT INTO platform_settings (setting_key, setting_value, updated_by) VALUES (?, ?, ?)
         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), updated_by = VALUES(updated_by)`, [stateKey(creator), JSON.stringify(value), actor]);
       await audit(conn, "revoke", actor, creator, null, "owner_revoked");

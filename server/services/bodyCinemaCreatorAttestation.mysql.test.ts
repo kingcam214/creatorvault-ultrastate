@@ -146,4 +146,18 @@ describe.skipIf(!fixture)("Body Cinema attestation: isolated synthetic MySQL 8",
     expect(JSON.parse(rows[0].setting_value)).toMatchObject({ status: "active", method: "owner_attested", by: 1, note: `owner chat instruction ${timestamp}` });
     expect(Number(rows[0].updated_by)).toBe(1);
   });
+  it("records the exact owner test-account revocation note without changing grant audits", async () => {
+    const note = "owner instruction: test or unidentified account";
+    const [before] = await pool.query<any[]>("SELECT setting_key,setting_value,updated_by FROM platform_settings WHERE setting_key LIKE 'body_cinema_attestation_event:%' ORDER BY id");
+    await expect(service.revoke(1, 4, "unreviewed note")).rejects.toThrow("INVALID_INSTRUCTION_NOTE");
+    await expect(service.revoke(5, 4, note)).rejects.toThrow("FORBIDDEN");
+    await service.revoke(1, 4, note);
+    const [state] = await pool.query<any[]>("SELECT setting_value,updated_by FROM platform_settings WHERE setting_key='body_cinema_attestation:creator:4'");
+    expect(JSON.parse(state[0].setting_value)).toMatchObject({ status: "revoked", by: 1, method: "owner_attested", note });
+    expect(Number(state[0].updated_by)).toBe(1);
+    const [after] = await pool.query<any[]>("SELECT setting_key,setting_value,updated_by FROM platform_settings WHERE setting_key LIKE 'body_cinema_attestation_event:%' ORDER BY id");
+    expect(after.slice(0, before.length)).toEqual(before);
+    expect(after).toHaveLength(before.length + 1);
+    expect(JSON.parse(after[after.length - 1].setting_value)).toMatchObject({ type: "revoke", actor: 1, creator: 4, reason: "owner_revoked" });
+  });
 });

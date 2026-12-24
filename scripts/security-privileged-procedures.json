@@ -26,6 +26,7 @@
   "agentExecutor.runStripeRevenueTruth",
   "agentExecutor.runVaultxRevenueIntelligenceTruth",
   "analytics.getEventsByType",
+  "bodyCinema.attestationAdmin.uncovered",
   "bodyCinema.goldStandardBaselines",
   "bodyCinema.recoverVerifiedLegacySourceEligibility",
   "bodyCinema.registerAcceptedTechnicalBaseline",
