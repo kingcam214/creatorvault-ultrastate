@@ -37,10 +37,16 @@ export const BODY_CINEMA_PHASE_A_MIGRATION_HASHES = {
 // migration-controller body; changing it requires a separately reviewed policy.
 const APPROVED_PHASE_A_CONTROLLER_SHA256 = "c627c09c0e4e291741b2f39a242639fced4abae7a1840845e96b48e5e68bbcf4";
 
+// The owner explicitly requested bodyCinema.attestationAdmin.uncovered in Stage 0.
+// This exact inventory includes only that addition; arbitrary inventory edits
+// remain forbidden even though the reviewed file can now enter a release.
+const APPROVED_PRIVILEGED_INVENTORY_SHA256 = "04bc3c89ad9c3f7eca06f685ab6350df73c90c42d48e92a629ae643ebc001e22";
+
 // Normal product changes may span these trees. Operational and schema changes are
 // deliberately narrower; see docs/ROUTINE_RELEASE.md for the trust boundary.
 const operationalFiles = new Set([
   ".github/workflows/deploy.yml", "deploy_work_to_prod.sh",
+  "scripts/security-privileged-procedures.json",
   "scripts/consolidatedReleasePolicy.ts", "scripts/consolidatedReleaseRunner.ts", "scripts/cv_transaction.py",
   "scripts/cv_transaction_test.py",
   "scripts/consolidatedRelease.test.ts", "scripts/bodyCinemaPhaseAMigration.ts",
@@ -85,6 +91,9 @@ function gitBytes(root: string, args: string[]): Buffer {
 }
 function sha256(value: string | Buffer): string {
   return createHash("sha256").update(value).digest("hex");
+}
+export function assertReviewedPrivilegedInventory(value: string | Buffer): void {
+  requireRelease(sha256(value) === APPROVED_PRIVILEGED_INVENTORY_SHA256, "UNREVIEWED_PRIVILEGED_INVENTORY_BYTES");
 }
 export function assertConsolidatedPackage(
   before: unknown,
@@ -172,6 +181,8 @@ export function checkConsolidatedCheckout(
       if (file === "scripts/bodyCinemaPhaseAMigration.ts")
         requireRelease(sha256(gitBytes(root, ["show", `${commit}:${file}`])) === APPROVED_PHASE_A_CONTROLLER_SHA256,
           "UNAPPROVED_MIGRATION_CONTROLLER_CHANGE");
+      if (file === "scripts/security-privileged-procedures.json")
+        assertReviewedPrivilegedInventory(gitBytes(root, ["show", `${commit}:${file}`]));
       names.add(file);
     }
   }
@@ -244,6 +255,7 @@ export function checkConsolidatedCheckout(
       ),
     "PRIVILEGED_PROCEDURE_REMOVED_OR_UNGUARDED"
   );
+  assertReviewedPrivilegedInventory(readFileSync(path.join(root, "scripts/security-privileged-procedures.json")));
   const expectedInventory = JSON.parse(
     readFileSync(
       path.join(root, "scripts/security-privileged-procedures.json"),

@@ -47,6 +47,7 @@ import { startGuardedBodyCinemaRender } from "../services/bodyCinemaRenderBounda
 import { getCreationProject, updateCreationProjectLinks, assertCreationProjectOutsideCandidateLifecycle } from "../services/creationProjectService";
 import { buildCreationCapabilities, getCreationPlan, prepareCreationPlan, toCreatorFacingCreationPlan } from "../services/creationDirector";
 import { bodyCinemaCandidateLifecycleRouter } from "./bodyCinemaCandidateLifecycleRouter";
+import { bodyCinemaAttestationRouter } from "./bodyCinemaAttestationRouter";
 
 const cinemaRouter = new BodyCinemaRouter();
 const configuredProviders: Record<string, boolean> = {
@@ -95,6 +96,7 @@ function evidencePrecondition(message: string): TRPCError {
 
 export const bodyCinemaRouter = router({
   lifecycle: bodyCinemaCandidateLifecycleRouter,
+  attestationAdmin: bodyCinemaAttestationRouter,
 
   savedSourceInventory: ownerProcedure.query(async ({ ctx }) => {
     if (![6, 33].includes(Number(ctx.user.id))) {
