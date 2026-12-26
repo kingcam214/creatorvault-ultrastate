@@ -191,6 +191,7 @@ import EmmaEmpire from "./pages/EmmaEmpire";
 import EmmaHome from "./pages/EmmaHome";
 import EmmaNetworkHome from "./pages/EmmaNetworkHome";
 import FanSubscribe from "./pages/FanSubscribe";
+import SubscriptionSuccess from "./pages/SubscriptionSuccess";
 import HollywoodReplacement from "./pages/HollywoodReplacement";
 import InfluencerDashboard from "./pages/InfluencerDashboard";
 import JoinVaultLive from "./pages/JoinVaultLive";
@@ -444,6 +445,7 @@ function Router() {
       <Route path={"/join-vaultlive"} component={JoinVaultLive} />
       <Route path={"/control-room"}>{() => { window.location.replace("/dashboard"); return null; }}</Route>
       <Route path={"/subscribe/:creatorId"} component={FanSubscribe} />
+      <Route path={"/subscription-success"} component={SubscriptionSuccess} />
       <Route path={"/emma"} component={EmmaHome} />
       <Route path={"/emma-empire"} component={EmmaEmpire} />
       <Route path="/chica" component={ChicaCockpit} />

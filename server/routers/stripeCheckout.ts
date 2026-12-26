@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 import { stripe } from "../_core/stripe";
 import { db } from "../db";
@@ -109,6 +110,7 @@ export const stripeCheckoutRouter = router({
         tierId: String(tier.id), creatorId: String(tier.creatorId),
         fanId: String(ctx.user.id), payoutRule: CREATOR_NET_PAYOUT_RULE,
       };
+      const appUrl = process.env.VITE_APP_URL || process.env.APP_URL || "https://creatorvault.live";
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
         line_items: [
@@ -128,8 +130,8 @@ export const stripeCheckoutRouter = router({
           },
         ],
         mode: "subscription",
-        success_url: `${process.env.VITE_APP_URL || "http://localhost:3000"}/subscription-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${process.env.VITE_APP_URL || "http://localhost:3000"}/subscribe/${tier.id}`,
+        success_url: `${appUrl}/subscription-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${appUrl}/subscribe/${tier.creatorId}`,
         metadata,
         subscription_data: { metadata },
       });
@@ -137,6 +139,31 @@ export const stripeCheckoutRouter = router({
       return {
         sessionId: session.id,
         url: session.url,
+      };
+    }),
+  /** Read-only payment confirmation; never grants access or changes payment records. */
+  getCheckoutSessionStatus: protectedProcedure
+    .input(z.object({ sessionId: z.string().max(255).regex(/^cs_(?:test_|live_)?[A-Za-z0-9]+$/) }))
+    .query(async ({ ctx, input }) => {
+      if (!stripe) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Payment verification is unavailable." });
+      }
+      let session;
+      try {
+        session = await stripe.checkout.sessions.retrieve(input.sessionId);
+      } catch {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Payment could not be verified. Please try again later." });
+      }
+      const creatorId = Number(session.metadata?.creatorId);
+      const tierId = Number(session.metadata?.tierId);
+      if (session.mode !== "subscription" || session.metadata?.fanId !== String(ctx.user.id)
+        || !Number.isSafeInteger(creatorId) || creatorId <= 0
+        || !Number.isSafeInteger(tierId) || tierId <= 0) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Checkout not found for your account." });
+      }
+      return {
+        paymentConfirmed: session.status === "complete" && session.payment_status === "paid",
+        creatorId,
       };
     }),
 });
