@@ -1,3 +1,4 @@
+Start with docs/READ_FIRST.md. READ-CHECK: HARBOR-4417
 # CreatorVault platform map
 
 Source: `kingcam214/creatorvault-ultrastate`, `main`, `0a9e6aa73a737860c20242d663a443f4a300ed9c`. Read-only mastery pass: 2026-12-25. This map inventories the source at that commit; it does not certify the current live server. Only this document is proposed for change. No app, build, install, deployment, migration, database, provider or production command was run.
