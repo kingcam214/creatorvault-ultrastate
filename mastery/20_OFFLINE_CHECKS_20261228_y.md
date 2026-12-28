@@ -1,0 +1,5 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Isolated mocked Body Cinema read-only schema-gate tests
+
+At 2026-12-28 21:56 UTC, a temporary copy outside the repository ran `scripts/readonlySchemaGate.test.ts` using Vitest 2.1.9 with the pinned SQL/journal copied from the source tree and database access mocked. A seccomp filter denied socket creation, connection, binding and related network calls; the test wrapper verified the denial. Vitest reported **3 tests passed**: missing 0026, missing 0027 and missing lifecycle table each reject, perform fake SELECT-only queries and release the fake lock. The tool transcript did not show a separate shell exit-code line; no stronger process-exit claim is made.
+
+This verifies the mock cases in the checked-in unit test, not MySQL behavior, live data, a schema actually installed in production or a complete release. `scripts/bodyCinemaPhaseAMigration.test.ts` was not run: it requires a native database URL at import and installs a global database-reset hook, and all databases are forbidden for this task. No application, server, database or external provider was contacted.

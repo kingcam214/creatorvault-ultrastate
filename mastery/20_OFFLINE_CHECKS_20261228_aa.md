@@ -1,0 +1,3 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Reproduce local console pipeline status handling
+
+At 2026-12-28 21:59 UTC, an isolated Node `child_process.execSync` invoked a synthetic shell command that exits 37, piped through `tail -8`, mirroring the pipeline structure in `tools/king-console/server.js:300`. `execSync` returned successfully because the shell used the final command's exit status. This confirms the structural risk that the console can record a failed build as successful; it does not prove any particular real build failed or that this console was used in production. No project build, server, network, database or provider was used.

@@ -1,0 +1,14 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Shared lessons from historical verification and trailer proof
+
+# Why past green results could mislead
+
+These are specific historical evidence limitations, not proof that every product feature fails or that any security incident occurred. Nothing here checks the current site.
+
+1. A May 5 QA report gave 43 PASS and zero FAIL, but the suite explicitly counted an API HTTP 404 as reachable and classified two missing clone procedures as warnings (`qa/layer1-api/api-smoke.test.js:30-35,147-183`; `qa/artifacts/reports/layer1-results.json:17-21,93-105`). A route response or empty channel listing was not a paid creator journey. The suite also creates records and may call provider-facing features, so do not rerun it on production under a read-only authorization.
+2. A May 8 infrastructure report recorded public HTTPS 200 while its own command skipped certificate enforcement and logged TLS verification result 20 (`testing/reality-bot/reports/reality-report.json:316-330`). Its summary did not include that caveat. The browser's marketing text is not proof of the advertised creator functions.
+3. The local King Console's build check pipes to `tail` without preserving the build command's exit status (`tools/king-console/server.js:294-310`). A synthetic failure was reported successful in the same pipeline structure ([result](./20_OFFLINE_CHECKS_20261228_aa.md)). Profile instructions are fed to an auto-approval CLI and are not a filesystem security boundary (`server.js:213-247`).
+4. Two May 8 controlled-trailer proof directories list the same output hash and contain byte-identical contact-sheet and thumbnail images. The first report fails overall and marks a contact-sheet step passed even though the detail contains a parser error; the second is green, but its PM2 check says only at least one process is online. See [first report records](./18_READ_RECORDS_20261228_ik.md), [second](./18_READ_RECORDS_20261228_il.md), and [binary identities](./18_READ_RECORDS_20261228_ij.md). These are not independent proof of two different creator outcomes.
+
+# Preserve the practical distinction
+
+A file, green check, provider configuration, homepage or release identifier can be genuine evidence of the narrow thing observed without proving the promised outcome. A separate owner-accepted trace should connect the specific source and version through a successful creator action to the saved/usable result, then through actual payment, access and payout where those claims are made. This is an evidence standard, not authorization to change controls or access production. Related context: [quality learning bridge](./101_QUALITY_LEARNING_BRIDGE_20261228.md), [release learning bridge](./105_RELEASE_LEARNING_BRIDGE_20261228.md), [shared learning navigation](./24_SHARED_LEARNING_NAVIGATION_20261228.md).

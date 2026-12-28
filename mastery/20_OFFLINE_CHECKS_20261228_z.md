@@ -1,0 +1,3 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Isolated workflow-permission parser test evidence
+
+At 2026-12-28 21:57 UTC, Vitest 2.1.9 ran a temporary copy of `scripts/githubWorkflowPermissionPreflight.test.ts`: **18 tests passed, exit 0**. A seccomp network guard denied socket creation and connection, and the environment was cleared. The test passes a fake executor and synthetic GitHub responses, including a synthetic 403 and intentional 409. No real GET or PUT was sent; actual account permission, branch protection and deployment status remain unverified. The script's real PUT probe was not executed.
