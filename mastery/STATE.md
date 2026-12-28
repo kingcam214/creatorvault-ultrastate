@@ -6,266 +6,122 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **200**; PARTIAL **0**; UNREAD **2,556**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 200 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
-- READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
-  - `docs/READ_FIRST.md` — 2,744 bytes.
-  - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
-  - `client/src/pages/FanSubscribe.tsx` — 1,754 bytes.
-  - `server/routers/stripeCheckout.ts` — 4,815 bytes.
-  - `server/services/stripeCreatorPayouts.ts` — 13,205 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_b.md](./18_READ_RECORDS_20261228_b.md):
-  - `server/services/stripeCreatorPayoutEvents.ts` — 11,484 bytes.
-  - `server/services/stripeVaultxPpvSettlement.ts` — 5,103 bytes.
-  - `server/_core/stripeWebhook.ts` — 13,153 bytes.
-  - `server/routers/payouts.ts` — 4,118 bytes.
-  - `server/_core/stripe.ts` — 202 bytes.
-  - `server/services/stripeCommerceFulfillment.ts` — 14,223 bytes.
-  - `server/services/payoutService.ts` — 12,946 bytes.
-  - `drizzle/schema-stripe-payouts.ts` — 3,571 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_c.md](./18_READ_RECORDS_20261228_c.md):
-  - `server/services/commerceFulfillmentRules.ts` — 2,763 bytes.
-  - `server/services/stripeConnectAccounts.ts` — 1,886 bytes.
-  - `server/routers/stripeIntegration.ts` — 1,916 bytes.
-  - `server/routers/subscriptions.ts` — 2,630 bytes.
-  - `server/services/stripeVaultLive.ts` — 2,940 bytes.
-  - `server/services/stripeVaultLiveRevenue.ts` — 2,760 bytes.
-  - `server/services/stripeCommerceFulfillment.test.ts` — 2,490 bytes.
-  - `server/services/stripeCreatorPayouts.test.ts` — 2,928 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_d.md](./18_READ_RECORDS_20261228_d.md):
-  - `server/services/subscriptionManagement.ts` — 5,157 bytes.
-  - `server/routers/manualPayment.ts` — 1,565 bytes.
-  - `server/routers/checkoutBot.ts` — 2,621 bytes.
-  - `server/routers/emmaPaymentsRouter.ts` — 1,689 bytes.
-  - `server/routers/bodyCinemaAttestationRouter.ts` — 1,018 bytes.
-  - `server/services/bodyCinemaCreatorAttestationService.ts` — 12,635 bytes.
-  - `server/services/bodyCinemaRenderBoundary.ts` — 1,639 bytes.
-  - `server/services/bodyCinemaGovernedJobClassifier.ts` — 1,461 bytes.
-  - `server/routers/bodyCinemaAttestationRouter.test.ts` — 2,763 bytes.
-  - `server/services/manualPayRevenue.ts` — 6,468 bytes.
-  - `server/services/checkoutBot.ts` — 11,623 bytes.
-  - `server/_core/trpc.ts` — 1,214 bytes.
-  - `server/routers/vaultLive.ts` — 10,712 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_e.md](./18_READ_RECORDS_20261228_e.md):
-  - `server/db-vaultlive.ts` — 14,401 bytes.
-  - `server/_core/authorizationPolicy.ts` — 549 bytes.
-  - `server/services/bodyCinemaAttestationCli.ts` — 4,202 bytes.
-  - `server/services/bodyCinemaSourceTrace.ts` — 10,097 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_f.md](./18_READ_RECORDS_20261228_f.md):
-  - `server/_core/index.ts` — 27,683 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_g.md](./18_READ_RECORDS_20261228_g.md):
-  - `server/routers/videoUploadRouter.ts` — 39,172 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_h.md](./18_READ_RECORDS_20261228_h.md):
-  - `server/routers/vaultxRouter.ts` — 322,825 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_i.md](./18_READ_RECORDS_20261228_i.md):
-  - `server/services/creationDirector.ts` — 35,625 bytes.
-  - `server/routers/creationDirectorRouter.ts` — 10,994 bytes.
-  - `server/routers/bodyCinemaRouter.ts` — 31,991 bytes.
-  - `server/routers/bodyCinemaCandidateLifecycleRouter.ts` — 11,385 bytes.
-  - `server/routers/bodyCinemaCandidatePlayback.ts` — 6,745 bytes.
-  - `server/services/bodyCinemaHdRenderEngine.ts` — 36,094 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_j.md](./18_READ_RECORDS_20261228_j.md):
-  - `server/services/bodyCinemaCandidateLifecycle.ts` — 128,520 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_k.md](./18_READ_RECORDS_20261228_k.md):
-  - `server/services/bodyCinemaHdBlueprint.ts` — 3,619 bytes.
-  - `server/services/bodyCinemaSourceMapService.ts` — 40,714 bytes.
-  - `server/services/bodyCinemaEditBlueprintService.ts` — 32,551 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_l.md](./18_READ_RECORDS_20261228_l.md):
-  - `server/services/bodyCinemaEvidenceService.ts` — 43,945 bytes.
-  - `server/services/bodyCinemaAssemblyRecipe.ts` — 3,950 bytes.
-  - `server/services/bodyCinemaExistingMediaProofService.ts` — 43,637 bytes.
-  - `server/services/bodyCinemaOutputReviewService.ts` — 20,209 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_m.md](./18_READ_RECORDS_20261228_m.md):
-  - `server/services/bodyCinemaVerifiedSourceAttestationService.ts` — 10,799 bytes.
-  - `server/services/bodyCinemaGoldStandardService.ts` — 7,928 bytes.
-  - `server/services/bodyCinemaProviderRouter.ts` — 23,630 bytes.
-  - `server/services/bodyCinemaAIStack.ts` — 14,854 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_n.md](./18_READ_RECORDS_20261228_n.md):
-  - `server/services/governedPolloService.ts` — 273,517 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_o.md](./18_READ_RECORDS_20261228_o.md):
-  - `server/routers/governedPolloRouter.ts` — 49,481 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_p.md](./18_READ_RECORDS_20261228_p.md):
-  - `server/services/governedPolloService.test.ts` — 18,398 bytes.
-  - `server/services/bodyCinemaProviderResiliencePolicy.ts` — 3,570 bytes.
-  - `server/services/bodyCinemaProviderResilienceService.ts` — 16,986 bytes.
-  - `server/services/bodyCinemaProviderResilienceService.test.ts` — 3,880 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_q.md](./18_READ_RECORDS_20261228_q.md):
-  - `server/services/polloCapabilityRegistryService.ts` — 48,587 bytes.
-  - `server/services/polloCapabilityRegistryService.test.ts` — 5,678 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_r.md](./18_READ_RECORDS_20261228_r.md):
-  - `server/services/creationModelRegistry.ts` — 41,876 bytes.
-  - `server/services/creationModelSelection.ts` — 5,721 bytes.
-  - `server/services/creationModelRegistry.test.ts` — 5,078 bytes.
-  - `server/services/creationProjectService.ts` — 20,891 bytes.
-  - `server/routers/creationProjectsRouter.ts` — 4,018 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_s.md](./18_READ_RECORDS_20261228_s.md):
-  - `server/services/realRenderEngine.ts` — 28,384 bytes.
-  - `server/routers/mediaAssets.ts` — 26,696 bytes.
-  - `server/routers/realEditorRouter.ts` — 10,038 bytes.
-  - `server/routers/trailerRouter.ts` — 19,876 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_t.md](./18_READ_RECORDS_20261228_t.md):
-  - `server/services/trailerEngine.ts` — 29,987 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_u.md](./18_READ_RECORDS_20261228_u.md):
-  - `server/services/audioIntelligenceService.ts` — 29,200 bytes.
-  - `server/services/audioTimelinePlanner.ts` — 9,368 bytes.
-  - `server/services/audioIntelligenceService.test.ts` — 1,651 bytes.
-  - `server/services/audioTimelinePlanner.test.ts` — 2,484 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_v.md](./18_READ_RECORDS_20261228_v.md):
-  - `server/routers/audioIntelligenceRouter.ts` — 3,108 bytes.
-  - `package.json` — 7,057 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_w.md](./18_READ_RECORDS_20261228_w.md):
-  - `server/routers/captionStageRouter.ts` — 38,182 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_x.md](./18_READ_RECORDS_20261228_x.md):
-  - `server/remotion/remotionRenderService.ts` — 42,837 bytes.
-  - `shared/captionEngineIntelligence.ts` — 10,373 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_y.md](./18_READ_RECORDS_20261228_y.md):
-  - `scripts/test-caption-engine-intelligence.ts` — 1,337 bytes.
-  - `shared/captionEngine.ts` — 22,204 bytes.
-  - `shared/captionEnginePresentation.ts` — 4,867 bytes.
-  - `shared/captionEngineQuality.ts` — 7,585 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_z.md](./18_READ_RECORDS_20261228_z.md):
-  - `scripts/test-caption-engine-presentation.ts` — 1,400 bytes.
-  - `scripts/test-caption-engine-quality.ts` — 1,497 bytes.
-  - `server/routers/smartCaptions.ts` — 10,181 bytes.
-  - `client/src/pages/CaptionStage.tsx` — 37,656 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aa.md](./18_READ_RECORDS_20261228_aa.md):
-  - `server/routers.ts` — 49,709 bytes.
-  - `server/services/cloneCaptionGenerator.ts` — 4,381 bytes.
-  - `scripts/render-caption-engine-supreme-proof.ts` — 2,081 bytes.
-  - `scripts/verify-caption-stage-render.ts` — 2,101 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ab.md](./18_READ_RECORDS_20261228_ab.md):
-  - `server/routers/marketplace.ts` — 14,788 bytes.
-  - `server/routers/storefrontRouter.ts` — 1,949 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ac.md](./18_READ_RECORDS_20261228_ac.md):
-  - `server/routers/vaultPay.ts` — 3,323 bytes.
-  - `server/routers/marketplace/cryptoPayouts.ts` — 876 bytes.
-  - `server/services/vaultPay.ts` — 9,936 bytes.
-  - `server/routers/vaultMarketRouter.ts` — 1,361 bytes.
-  - `server/routers/vaultmarket.ts` — 1,489 bytes.
-  - `server/routers/crossVerticalMarketplace.ts` — 1,746 bytes.
-  - `server/services/marketplace/marketplace.ts` — 10,965 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ad.md](./18_READ_RECORDS_20261228_ad.md):
-  - `server/routers/vaultPassRouter.ts` — 1,383 bytes.
-  - `server/routers/vaultLiveEnhanced.ts` — 1,413 bytes.
-  - `server/routers/vaultDropRouter.ts` — 1,379 bytes.
-  - `server/routers/vaultliveProRouter.ts` — 1,652 bytes.
-  - `server/routers/vaultxAcquisitionOperatorRouter.ts` — 6,657 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ae.md](./18_READ_RECORDS_20261228_ae.md):
-  - `server/services/vaultxAutonomousAcquisitionOperator.ts` — 51,335 bytes.
-  - `tsconfig.json` — 743 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_af.md](./18_READ_RECORDS_20261228_af.md):
-  - `server/routers/recruiterCommissions.ts` — 1,342 bytes.
-  - `server/services/recruiterCommissions.ts` — 3,551 bytes.
-  - `server/routers/mercedesAcquisitionAgent.ts` — 1,956 bytes.
-  - `server/routers/recruitmentWeaponRouter.ts` — 2,110 bytes.
-  - `server/routers/recruiterOSRouter.ts` — 15,640 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_ag.md](./18_READ_RECORDS_20261228_ag.md):
-  - `server/routers/creatorOutreachRouter.ts` — 37,990 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_ah.md](./18_READ_RECORDS_20261228_ah.md):
-  - `server/routers/creatorWorkspace.ts` — 22,679 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_ai.md](./18_READ_RECORDS_20261228_ai.md):
-  - `server/services/localTrailerCut.ts` — 14,291 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aj.md](./18_READ_RECORDS_20261228_aj.md):
-  - `server/routers/creatorTools.ts` — 12,329 bytes.
-  - `server/services/creatorTools.ts` — 10,650 bytes.
-  - `server/routers/creatorVideoEditorRouter.ts` — 7,907 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ak.md](./18_READ_RECORDS_20261228_ak.md):
-  - `server/services/viralOptimizer.ts` — 1,593 bytes.
-  - `server/services/thumbnailGenerator.ts` — 1,774 bytes.
-  - `server/services/adOptimizer.ts` — 14,774 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_al.md](./18_READ_RECORDS_20261228_al.md):
-  - `server/services/kingcamAI.ts` — 29,851 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_am.md](./18_READ_RECORDS_20261228_am.md):
-  - `server/services/polloEmergencyFreeze.ts` — 1,880 bytes.
-  - `server/services/polloEmergencyFreeze.test.ts` — 2,712 bytes.
-- Additional READ override, documented in [18_READ_RECORDS_20261228_an.md](./18_READ_RECORDS_20261228_an.md):
-  - `server/services/creatorAnalytics.ts` — 19,020 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ao.md](./18_READ_RECORDS_20261228_ao.md):
-  - `server/routers/analytics.ts` — 3,127 bytes.
-  - `drizzle/schema-multiplatform.ts` — 14,658 bytes.
-  - `server/services/services/creatorAnalytics.ts` — 18,152 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ap.md](./18_READ_RECORDS_20261228_ap.md):
-  - `server/routers/vaultAnalyticsRouter.ts` — 1,384 bytes.
-  - `server/routers/flyerAnalyticsRouter.ts` — 733 bytes.
-  - `server/routers/marketplace/productAnalyticsAI.ts` — 1,173 bytes.
-  - `server/services/analyticsEditingService.ts` — 16,300 bytes.
-  - `server/services/podcastAnalytics.ts` — 11,698 bytes.
-  - `server/services/services/podcastAnalytics.ts` — 11,698 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aq.md](./18_READ_RECORDS_20261228_aq.md):
-  - `server/routers/podcasting.ts` — 14,605 bytes.
-  - `drizzle/schema-podcasting.ts` — 12,167 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ar.md](./18_READ_RECORDS_20261228_ar.md):
-  - `server/services/podcastDistribution.ts` — 9,739 bytes.
-  - `server/services/podcastManagement.ts` — 6,606 bytes.
-  - `server/services/podcastMonetization.ts` — 10,187 bytes.
-  - `server/services/audioProcessing.ts` — 8,780 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_as.md](./18_READ_RECORDS_20261228_as.md):
-  - `server/routers/podcastStudio.ts` — 2,627 bytes.
-  - `server/routers/podcastOSRouter.ts` — 1,990 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_at.md](./18_READ_RECORDS_20261228_at.md):
-  - `server/services/services/podcastDistribution.ts` — 9,739 bytes.
-  - `server/services/services/podcastManagement.ts` — 6,606 bytes.
-  - `server/services/services/podcastMonetization.ts` — 10,187 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_au.md](./18_READ_RECORDS_20261228_au.md):
-  - `server/routers/onboarding.ts` — 6,667 bytes.
-  - `server/routers/onboardingV2Router.ts` — 6,099 bytes.
-  - `server/routers/aiOnboardingAssistant.ts` — 1,748 bytes.
-  - `server/routers/aiOnboardingConcierge.ts` — 1,855 bytes.
-  - `server/routers/dancerOnboardingRouter.ts` — 1,694 bytes.
-  - `server/routers/memberOnboarding.ts` — 1,438 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_av.md](./18_READ_RECORDS_20261228_av.md):
-  - `server/routers/profileRouter.ts` — 7,922 bytes.
-  - `server/routers/platformPosting.ts` — 6,924 bytes.
-  - `server/services/platformPosting.ts` — 18,535 bytes.
-  - `server/services/services/platformPosting.ts` — 18,535 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aw.md](./18_READ_RECORDS_20261228_aw.md):
-  - `server/routers/creationProofRouter.ts` — 3,279 bytes.
-  - `server/routers/proofGate.ts` — 672 bytes.
-  - `server/routers/aiMonetizationHunter.ts` — 2,254 bytes.
-  - `server/routers/aiRevenueOptimizer.ts` — 2,348 bytes.
-  - `server/routers/aiRevenueTracker.ts` — 2,717 bytes.
-  - `server/routers/dailyRevenueEngineRouter.ts` — 18,357 bytes.
-  - `server/routers/revenueReportingRouter.ts` — 9,244 bytes.
-  - `server/routers/monetizationOptimizer.ts` — 2,089 bytes.
-  - `server/routers/botMonetization.ts` — 6,303 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ax.md](./18_READ_RECORDS_20261228_ax.md):
-  - `server/services/creationProofService.ts` — 15,849 bytes.
-  - `server/services/proofGate.ts` — 6,529 bytes.
-  - `server/services/services/proofGate.ts` — 6,529 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ay.md](./18_READ_RECORDS_20261228_ay.md):
-  - `server/proofGate.ts` — 10,214 bytes.
-  - `server/routers/ownerControl.ts` — 2,533 bytes.
-  - `server/services/systemRegistry.ts` — 10,986 bytes.
-  - `server/routers/commandHub.ts` — 3,496 bytes.
-  - `server/services/commandHub.ts` — 11,126 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_az.md](./18_READ_RECORDS_20261228_az.md):
-  - `server/routers/commandHubV2Router.ts` — 1,906 bytes.
-  - `server/services/services/commandHub.ts` — 11,126 bytes.
-  - `server/services/services/systemRegistry.ts` — 10,563 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ba.md](./18_READ_RECORDS_20261228_ba.md):
-  - `server/routers/telegram.ts` — 4,816 bytes.
-  - `server/routers/telegramBot.ts` — 1,643 bytes.
-  - `server/routers/whatsappBot.ts` — 1,688 bytes.
-  - `server/routers/telegramWebhookRouter.ts` — 878 bytes.
-  - `server/routers/socialLinkRouter.ts` — 979 bytes.
-  - `server/routers/socialMediaAudit.ts` — 2,219 bytes.
-  - `server/routers/socialMediaAutoPoster.ts` — 3,007 bytes.
-  - `server/routers/socialScraperRouter.ts` — 1,858 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bb.md](./18_READ_RECORDS_20261228_bb.md):
-  - `server/services/socialMediaAudit.ts` — 10,567 bytes.
-  - `server/services/services/socialMediaAudit.ts` — 10,567 bytes.
-  - `server/services/socialScraperService.ts` — 1,060 bytes.
-  - `server/services/services/socialScraperService.ts` — 1,060 bytes.
-  - `server/services/telegramAI.ts` — 5,298 bytes.
-  - `server/services/services/telegramAI.ts` — 5,298 bytes.
-  - `server/services/whatsappAI.ts` — 5,758 bytes.
-  - `server/services/services/whatsappAI.ts` — 5,758 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bc.md](./18_READ_RECORDS_20261228_bc.md):
-  - `server/routers/liveDemo.ts` — 7,900 bytes.
-  - `server/routers/presentationEmpireRouter.ts` — 30,484 bytes.
+- Total source paths: **2,756**; READ **300**; PARTIAL **0**; UNREAD **2,456**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 300 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bd.md](./18_READ_RECORDS_20261228_bd.md):
+  - `server/services/socialMediaScraper.ts` — 9,614 bytes.
+  - `server/services/services/socialMediaScraper.ts` — 9,614 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_be.md](./18_READ_RECORDS_20261228_be.md):
+  - `server/routers/adminRouter.ts` — 2,287 bytes.
+  - `server/routers/adultSalesBot.ts` — 2,496 bytes.
+  - `server/routers/adultVerification.ts` — 2,257 bytes.
+  - `server/services/adultVerification.ts` — 1,620 bytes.
+  - `server/routers/agentOrchestratorRouter.ts` — 1,691 bytes.
+  - `server/routers/agentTracker.ts` — 1,409 bytes.
+  - `server/routers/aiAffiliateOptimizer.ts` — 2,134 bytes.
+  - `server/routers/aiAudienceClone.ts` — 2,935 bytes.
+  - `server/routers/aiBot.ts` — 3,899 bytes.
+  - `server/routers/aiCloneArmy.ts` — 2,965 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bf.md](./18_READ_RECORDS_20261228_bf.md):
+  - `server/services/adultSalesBot.ts` — 22,054 bytes.
+  - `server/services/services/adultSalesBot.ts` — 21,187 bytes.
+  - `server/services/aiBot.ts` — 14,204 bytes.
+  - `server/services/services/aiBot.ts` — 14,204 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bg.md](./18_READ_RECORDS_20261228_bg.md):
+  - `server/routers/aiContentDirector.ts` — 1,863 bytes.
+  - `server/routers/aiContentImport.ts` — 2,004 bytes.
+  - `server/routers/aiDealCloser.ts` — 1,776 bytes.
+  - `server/routers/aiEmpireOrchestrator.ts` — 2,932 bytes.
+  - `server/routers/aiEngagementMultiplier.ts` — 2,291 bytes.
+  - `server/routers/aiPlatformDominator.ts` — 2,598 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bh.md](./18_READ_RECORDS_20261228_bh.md):
+  - `server/routers/aiScriptSurgeon.ts` — 2,691 bytes.
+  - `server/routers/aiTrendProphet.ts` — 2,072 bytes.
+  - `server/routers/aiVideoDirector.ts` — 1,316 bytes.
+  - `server/routers/animatedFlyerRouter.ts` — 2,159 bytes.
+  - `server/routers/apparelRouter.ts` — 3,387 bytes.
+  - `server/routers/appleQRouter.ts` — 1,236 bytes.
+  - `server/routers/artistMusic.ts` — 2,328 bytes.
+  - `server/routers/autoCreditRepairExecutor.ts` — 2,256 bytes.
+  - `server/routers/autoHousingFinder.ts` — 2,094 bytes.
+  - `server/routers/batchGeneration.ts` — 1,350 bytes.
+  - `server/routers/brandCoordination.ts` — 1,178 bytes.
+  - `server/routers/brandDNARouter.ts` — 1,542 bytes.
+  - `server/routers/brandDealEmailAutomation.ts` — 2,916 bytes.
+  - `server/routers/brandDealsRouter.ts` — 2,106 bytes.
+  - `server/routers/brandEngine.ts` — 2,092 bytes.
+  - `server/routers/brandExtraction.ts` — 1,493 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bi.md](./18_READ_RECORDS_20261228_bi.md):
+  - `server/routers/brollGenerator.ts` — 1,585 bytes.
+  - `server/routers/businessCardsRouter.ts` — 1,874 bytes.
+  - `server/routers/campaignRouter.ts` — 1,983 bytes.
+  - `server/routers/categoryCreator.ts` — 1,569 bytes.
+  - `server/routers/channelsRouter.ts` — 1,309 bytes.
+  - `server/routers/chicaCockpitRouter.ts` — 198 bytes.
+  - `server/routers/chicasEmpireRouter.ts` — 1,416 bytes.
+  - `server/routers/chuuchMembersRouter.ts` — 1,436 bytes.
+  - `server/routers/cloneLabRouter.ts` — 2,580 bytes.
+  - `server/routers/clonePassportRouter.ts` — 4,516 bytes.
+  - `server/routers/cloneSuccessSystem.ts` — 2,046 bytes.
+  - `server/routers/cloneToursRouter.ts` — 1,560 bytes.
+  - `server/routers/collabAI.ts` — 1,754 bytes.
+  - `server/routers/commentRouter.ts` — 2,291 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bj.md](./18_READ_RECORDS_20261228_bj.md):
+  - `server/services/clonePassportService.ts` — 13,288 bytes.
+  - `server/services/clonePassportService.test.ts` — 5,472 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bk.md](./18_READ_RECORDS_20261228_bk.md):
+  - `server/routers/competitorIntelRouter.ts` — 1,566 bytes.
+  - `server/routers/complianceRouter.ts` — 1,858 bytes.
+  - `server/routers/contentProtection.ts` — 969 bytes.
+  - `server/routers/contentRepurposing.ts` — 1,885 bytes.
+  - `server/routers/courseVideoRouter.ts` — 196 bytes.
+  - `server/routers/culturalRouter.ts` — 1,812 bytes.
+  - `server/routers/dayShiftDoctor.ts` — 2,883 bytes.
+  - `server/routers/demos.ts` — 1,468 bytes.
+  - `server/routers/designDepartment.ts` — 2,180 bytes.
+  - `server/routers/designDepartmentWeaponized.ts` — 1,732 bytes.
+  - `server/routers/designImagePilotRouter.ts` — 4,490 bytes.
+  - `server/routers/designerOSRouter.ts` — 1,599 bytes.
+  - `server/routers/devguardian-router.ts` — 618 bytes.
+  - `server/routers/dubbingAI.ts` — 1,453 bytes.
+  - `server/routers/economicProtection.ts` — 3,853 bytes.
+  - `server/routers/emmaCaseStudyRouter.ts` — 1,513 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bl.md](./18_READ_RECORDS_20261228_bl.md):
+  - `server/services/complianceVault.ts` — 28,371 bytes.
+  - `server/services/dayShiftDoctor.ts` — 9,676 bytes.
+  - `server/services/dayShiftDoctor.test.ts` — 4,523 bytes.
+  - `server/services/economic/fepl.ts` — 2,865 bytes.
+  - `server/services/economic/omegaFailsafe.ts` — 6,956 bytes.
+  - `server/services/economic/zeroBillingProtection.ts` — 4,027 bytes.
+  - `server/services/services/dayShiftDoctor.ts` — 9,676 bytes.
+  - `server/services/services/dayShiftDoctor.test.ts` — 4,523 bytes.
+  - `server/services/services/economic/fepl.ts` — 2,865 bytes.
+  - `server/services/services/economic/omegaFailsafe.ts` — 6,956 bytes.
+  - `server/services/services/economic/zeroBillingProtection.ts` — 4,027 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bm.md](./18_READ_RECORDS_20261228_bm.md):
+  - `server/routers/emmaContentRouter.ts` — 1,756 bytes.
+  - `server/routers/emmaDashboardRouter.ts` — 1,634 bytes.
+  - `server/routers/emmaLeadsRouter.ts` — 1,934 bytes.
+  - `server/routers/emmaNetwork.ts` — 3,799 bytes.
+  - `server/routers/emmaOsRouter.ts` — 1,330 bytes.
+  - `server/routers/emmaVoiceRouter.ts` — 1,191 bytes.
+  - `server/routers/empireAgents.ts` — 8,771 bytes.
+  - `server/routers/empireBrain.ts` — 1,450 bytes.
+  - `server/routers/empireBrainIntegrationRouter.ts` — 965 bytes.
+  - `server/routers/empireState.ts` — 991 bytes.
+  - `server/routers/empireWeeklyBriefRouter.ts` — 1,113 bytes.
+  - `server/routers/eventBus.ts` — 853 bytes.
+  - `server/routers/exploreRouter.ts` — 1,285 bytes.
+  - `server/routers/flyerBatchExportRouter.ts` — 725 bytes.
+  - `server/routers/flyerComposerRouter.ts` — 1,197 bytes.
+  - `server/routers/flyerGeneratorEnhanced.ts` — 1,347 bytes.
+  - `server/routers/followRouter.ts` — 2,525 bytes.
+  - `server/routers/gemEngineRouter.ts` — 192 bytes.
+  - `server/routers/godModeRouter.ts` — 5,312 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/presentationEmpireRouter.ts`.
-- Next: `server/services/socialMediaScraper.ts`.
+- Last file completed: `server/routers/godModeRouter.ts`.
+- Next: `server/services/socialSpineService.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
@@ -276,7 +132,7 @@ Main was reconfirmed at the source SHA. The latest pre-existing mastery branch w
 
 The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
 
-The pinned root manifest and lockfile were installed successfully outside the repo with lifecycle scripts disabled. TypeScript 5.9.3 compiler API reported **zero diagnostics** for 981 configured root files using a memory-only source view, no emit, incremental disabled, network sockets blocked, and both tracked repository symlinks omitted; an independent path count matched. This is not a direct CLI invocation and excludes the tests and other paths specified by `tsconfig.json`. Two reviewed mocked/pure Vitest suites passed eight tests with network sockets blocked; three caption assertion scripts also passed with temporary local import adaptations. A third, original pure Vitest suite had three passes and **one assertion failure** caused by a rejection-reason mismatch; see [20_OFFLINE_CHECKS_20261228_b.md](./20_OFFLINE_CHECKS_20261228_b.md). See [20_OFFLINE_CHECKS_20261228_a.md](./20_OFFLINE_CHECKS_20261228_a.md) for earlier checks, failures, environment and limitations; the comprehensive test/import safety review remains. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
+The pinned root manifest and lockfile were installed successfully outside the repo with lifecycle scripts disabled. TypeScript 5.9.3 compiler API reported **zero diagnostics** for 981 configured root files using a memory-only source view, no emit, incremental disabled, network sockets blocked, and both tracked repository symlinks omitted; an independent path count matched. This is not a direct CLI invocation and excludes the tests and other paths specified by `tsconfig.json`. Two reviewed mocked/pure Vitest suites passed eight tests with network sockets blocked; three caption assertion scripts also passed with temporary local import adaptations. A third, original pure Vitest suite had three passes and **one assertion failure** caused by a rejection-reason mismatch; see [20_OFFLINE_CHECKS_20261228_b.md](./20_OFFLINE_CHECKS_20261228_b.md). A further mock-only Clone Passport suite passed four tests, while a fake-client probe showed the installed Drizzle adapter ignores separately supplied raw-SQL parameters; no MySQL was contacted ([20_OFFLINE_CHECKS_20261228_c.md](./20_OFFLINE_CHECKS_20261228_c.md)). Two identical DayShift suites passed 11 original cases each; four additional synthetic diagnostics demonstrated calculation and protection defects ([20_OFFLINE_CHECKS_20261228_d.md](./20_OFFLINE_CHECKS_20261228_d.md)). See [20_OFFLINE_CHECKS_20261228_a.md](./20_OFFLINE_CHECKS_20261228_a.md) for earlier checks and limitations; the comprehensive test/import safety review remains. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. `DB_PASSWORD` at `server/services/adultSalesBot.ts:394` has a credential-shaped fallback; validity unknown and its value was not printed or recorded. Future screening must also identify literal fallbacks following sensitive environment-variable references.
 
 ## Resume protocol
 
