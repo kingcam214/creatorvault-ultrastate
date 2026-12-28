@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **132**; PARTIAL **0**; UNREAD **2,624**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 132 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **152**; PARTIAL **0**; UNREAD **2,604**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 152 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -180,9 +180,35 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/polloEmergencyFreeze.test.ts` — 2,712 bytes.
 - Additional READ override, documented in [18_READ_RECORDS_20261228_an.md](./18_READ_RECORDS_20261228_an.md):
   - `server/services/creatorAnalytics.ts` — 19,020 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ao.md](./18_READ_RECORDS_20261228_ao.md):
+  - `server/routers/analytics.ts` — 3,127 bytes.
+  - `drizzle/schema-multiplatform.ts` — 14,658 bytes.
+  - `server/services/services/creatorAnalytics.ts` — 18,152 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ap.md](./18_READ_RECORDS_20261228_ap.md):
+  - `server/routers/vaultAnalyticsRouter.ts` — 1,384 bytes.
+  - `server/routers/flyerAnalyticsRouter.ts` — 733 bytes.
+  - `server/routers/marketplace/productAnalyticsAI.ts` — 1,173 bytes.
+  - `server/services/analyticsEditingService.ts` — 16,300 bytes.
+  - `server/services/podcastAnalytics.ts` — 11,698 bytes.
+  - `server/services/services/podcastAnalytics.ts` — 11,698 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aq.md](./18_READ_RECORDS_20261228_aq.md):
+  - `server/routers/podcasting.ts` — 14,605 bytes.
+  - `drizzle/schema-podcasting.ts` — 12,167 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ar.md](./18_READ_RECORDS_20261228_ar.md):
+  - `server/services/podcastDistribution.ts` — 9,739 bytes.
+  - `server/services/podcastManagement.ts` — 6,606 bytes.
+  - `server/services/podcastMonetization.ts` — 10,187 bytes.
+  - `server/services/audioProcessing.ts` — 8,780 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_as.md](./18_READ_RECORDS_20261228_as.md):
+  - `server/routers/podcastStudio.ts` — 2,627 bytes.
+  - `server/routers/podcastOSRouter.ts` — 1,990 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_at.md](./18_READ_RECORDS_20261228_at.md):
+  - `server/services/services/podcastDistribution.ts` — 9,739 bytes.
+  - `server/services/services/podcastManagement.ts` — 6,606 bytes.
+  - `server/services/services/podcastMonetization.ts` — 10,187 bytes.
 - PARTIAL: none.
-- Last file completed: `server/services/creatorAnalytics.ts`.
-- Next: `server/routers/analytics.ts`.
+- Last file completed: `server/services/services/podcastMonetization.ts`.
+- Next: `server/routers/onboarding.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
@@ -193,7 +219,7 @@ Main was reconfirmed at the source SHA. The latest pre-existing mastery branch w
 
 The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
 
-The pinned root manifest and lockfile were installed successfully outside the repo with lifecycle scripts disabled. TypeScript 5.9.3 compiler API reported **zero diagnostics** for 981 configured root files using a memory-only source view, no emit, incremental disabled, network sockets blocked, and both tracked repository symlinks omitted; an independent path count matched. This is not a direct CLI invocation and excludes the tests and other paths specified by `tsconfig.json`. Two reviewed mocked/pure Vitest suites passed eight tests with network sockets blocked; three caption assertion scripts also passed with temporary local import adaptations. See [20_OFFLINE_CHECKS_20261228_a.md](./20_OFFLINE_CHECKS_20261228_a.md) for failures, environment and limitations; the comprehensive test/import safety review remains. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
+The pinned root manifest and lockfile were installed successfully outside the repo with lifecycle scripts disabled. TypeScript 5.9.3 compiler API reported **zero diagnostics** for 981 configured root files using a memory-only source view, no emit, incremental disabled, network sockets blocked, and both tracked repository symlinks omitted; an independent path count matched. This is not a direct CLI invocation and excludes the tests and other paths specified by `tsconfig.json`. Two reviewed mocked/pure Vitest suites passed eight tests with network sockets blocked; three caption assertion scripts also passed with temporary local import adaptations. A third, original pure Vitest suite had three passes and **one assertion failure** caused by a rejection-reason mismatch; see [20_OFFLINE_CHECKS_20261228_b.md](./20_OFFLINE_CHECKS_20261228_b.md). See [20_OFFLINE_CHECKS_20261228_a.md](./20_OFFLINE_CHECKS_20261228_a.md) for earlier checks, failures, environment and limitations; the comprehensive test/import safety review remains. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
 
 ## Resume protocol
 
