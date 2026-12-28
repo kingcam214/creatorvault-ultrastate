@@ -1,0 +1,188 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Source READ-path and size overrides 401–551
+
+# Source paths 401–551 fully read
+
+These paths override the UNREAD default in STATE; each links to its substantive full-file record.
+
+- Additional READ override, documented individually in [18_READ_RECORDS_20261228_ca.md](./18_READ_RECORDS_20261228_ca.md):
+  - `server/services/telegramMoneyLoop.ts` — 21,315 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cb.md](./18_READ_RECORDS_20261228_cb.md):
+  - `server/routers/telegramCampaignRouter.ts` — 14,253 bytes.
+  - `server/routers/telegramFunnelRouter.ts` — 54,753 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cc.md](./18_READ_RECORDS_20261228_cc.md):
+  - `server/services/telegramCampaign.ts` — 24,400 bytes.
+  - `server/routers/telegramHubRouter.ts` — 14,728 bytes.
+  - `server/services/telegramBuyerReactivation.ts` — 11,354 bytes.
+  - `server/services/telegramVipUpsell.ts` — 13,134 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cd.md](./18_READ_RECORDS_20261228_cd.md):
+  - `server/services/telegramConnectRoute.ts` — 12,486 bytes.
+  - `server/services/telegramStartHandler.ts` — 17,790 bytes.
+  - `server/services/telegramDailyDropEngine.ts` — 13,306 bytes.
+  - `server/services/telegramOutboundFirewall.ts` — 10,196 bytes.
+- Additional READ override, documented individually in [18_READ_RECORDS_20261228_ce.md](./18_READ_RECORDS_20261228_ce.md):
+  - `server/telegram-webhook.ts` — 29,445 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cf.md](./18_READ_RECORDS_20261228_cf.md):
+  - `server/challengePaymentHook.ts` — 5,698 bytes.
+  - `server/telegram.ts` — 7,901 bytes.
+- Additional READ override, documented individually in [18_READ_RECORDS_20261228_cg.md](./18_READ_RECORDS_20261228_cg.md):
+  - `server/routers/challengeAutomationRouter.ts` — 107,881 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ch.md](./18_READ_RECORDS_20261228_ch.md):
+  - `server/services/agentActionReceipts.ts` — 5,848 bytes.
+  - `server/routers/agentExecutorRouter.ts` — 37,723 bytes.
+  - `server/routers/agentTelemetryRouter.ts` — 14,071 bytes.
+  - `server/services/agentActionReceipts.test.ts` — 3,428 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ci.md](./18_READ_RECORDS_20261228_ci.md):
+  - `server/routers/aiEmpireRouter.ts` — 9,479 bytes.
+  - `server/routers/cloneEmpireRouter.ts` — 20,441 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cj.md](./18_READ_RECORDS_20261228_cj.md):
+  - `server/routers/distributionRouter.ts` — 29,864 bytes.
+  - `server/routers/contentCommandRouter.ts` — 28,770 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ck.md](./18_READ_RECORDS_20261228_ck.md):
+  - `server/routers/messageRouter.ts` — 22,294 bytes.
+  - `server/routers/aiChatterRouter.ts` — 15,124 bytes.
+  - `server/routers/marketplaceAI.ts` — 6,407 bytes.
+  - `server/routers/teaserEngineRouter.ts` — 16,947 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cl.md](./18_READ_RECORDS_20261228_cl.md):
+  - `server/routers/activationWarRoomRouter.ts` — 52,527 bytes.
+  - `server/routers/chicaFunnelRouter.ts` — 12,737 bytes.
+  - `server/routers/aderlyRouter.ts` — 10,235 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cm.md](./18_READ_RECORDS_20261228_cm.md):
+  - `server/routers/cloneCommandRouter.ts` — 23,288 bytes.
+  - `server/routers/cloneTrainingLabRouter.ts` — 16,302 bytes.
+  - `server/routers/automatedDirectorRouter.ts` — 20,099 bytes.
+  - `server/routers/cloneEngineRouter.ts` — 57,808 bytes.
+  - `server/routers/videoEnhanceRouter.ts` — 82,606 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cn.md](./18_READ_RECORDS_20261228_cn.md):
+  - `server/routers/bodyCinemaNonBodyBaseline.test.ts` — 3,168 bytes.
+  - `server/routers/kingcamBrainRouter.ts` — 6,328 bytes.
+  - `server/routers/kingcamCloneRouter.ts` — 6,683 bytes.
+  - `server/routers/presentationBuilderRouter.ts` — 6,901 bytes.
+  - `server/routers/campaignVisualRouter.ts` — 9,350 bytes.
+  - `server/routers/kingcamScriptWriterRouter.ts` — 10,713 bytes.
+  - `server/routers/polloRouter.ts` — 10,799 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_co.md](./18_READ_RECORDS_20261228_co.md):
+  - `server/routers/kingcamAIRouter.ts` — 16,839 bytes.
+  - `server/routers/kingcamCloneOperatingSystemRouter.ts` — 20,305 bytes.
+  - `server/routers/kingWorld3DRouter.ts` — 22,243 bytes.
+  - `server/routers/signatureTransformEngine.ts` — 25,649 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cp.md](./18_READ_RECORDS_20261228_cp.md):
+  - `server/routers/challengeAutomationRouter.ts.bak.ai_agent_cash_hotfix_20260515043929` — 94,399 bytes.
+  - `server/routers/challengeAutomationRouter.ts.bak.timeout_patch_20260515050043` — 94,509 bytes.
+  - `server/services/bodyCinemaVaceWorkerContract.ts` — 5,838 bytes.
+  - `server/services/bodyCinemaVaceWorkerContract.test.ts` — 1,758 bytes.
+  - `server/services/bodyCinemaTopazPrecisionPolicy.ts` — 3,968 bytes.
+  - `server/services/bodyCinemaTopazPrecisionPolicy.test.ts` — 2,004 bytes.
+  - `server/services/bodyCinemaMotionProof.test.ts` — 2,352 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cq.md](./18_READ_RECORDS_20261228_cq.md):
+  - `server/services/bodyCinemaReliability.ts` — 3,255 bytes.
+  - `server/services/bodyCinemaReliability.test.ts` — 5,607 bytes.
+  - `server/services/bodyCinemaLifecycleBoundaries.test.ts` — 3,661 bytes.
+  - `server/services/topazProductionActivationService.test.ts` — 1,061 bytes.
+  - `server/services/digitalOceanVaceAutomationService.test.ts` — 1,189 bytes.
+  - `server/services/vaceWorkerConnectionService.test.ts` — 1,410 bytes.
+  - `server/services/digitalOceanVaceProvisioningService.test.ts` — 1,445 bytes.
+  - `server/services/digitalOceanVaceWorkerProvisioner.test.ts` — 1,476 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cr.md](./18_READ_RECORDS_20261228_cr.md):
+  - `server/services/topazProductionActivationService.ts` — 4,000 bytes.
+  - `server/services/digitalOceanVaceAutomationService.ts` — 3,933 bytes.
+  - `server/services/digitalOceanVaceProvisioningService.ts` — 4,049 bytes.
+  - `server/services/vaceWorkerConnectionService.ts` — 4,994 bytes.
+  - `server/services/vaceWorkerHealthService.ts` — 2,520 bytes.
+  - `server/services/wanAnimateProofWorkerConnectionService.ts` — 5,027 bytes.
+  - `server/services/kingcamPerformerWorkerConnectionService.ts` — 5,378 bytes.
+  - `server/services/digitalOceanVaceWorkerProvisioner.ts` — 7,374 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cs.md](./18_READ_RECORDS_20261228_cs.md):
+  - `server/services/wanAnimate2ProofService.ts` — 4,873 bytes.
+  - `server/services/mediaSession.ts` — 1,248 bytes.
+  - `server/services/services/mediaSession.ts` — 1,248 bytes.
+  - `server/services/culturalVoiceService.ts` — 1,451 bytes.
+  - `server/services/services/culturalVoiceService.ts` — 1,451 bytes.
+  - `server/services/contentProtection.ts` — 1,463 bytes.
+  - `server/services/services/contentProtection.ts` — 1,463 bytes.
+  - `server/services/safetyFeatures.ts` — 1,821 bytes.
+  - `server/services/services/safetyFeatures.ts` — 1,821 bytes.
+  - `server/services/services/adultVerification.ts` — 1,620 bytes.
+  - `server/services/cloneTrainingLab.ts` — 2,209 bytes.
+  - `server/services/personaContinuityWorker.ts` — 2,323 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ct.md](./18_READ_RECORDS_20261228_ct.md):
+  - `server/services/emmaNetworkHierarchy.ts` — 2,206 bytes.
+  - `server/services/services/emmaNetworkHierarchy.ts` — 2,206 bytes.
+  - `server/services/slangExxchange.ts` — 2,942 bytes.
+  - `server/services/services/slangExxchange.ts` — 2,942 bytes.
+  - `server/services/postScheduler.ts` — 4,209 bytes.
+  - `server/services/platformPosting.test.ts` — 2,987 bytes.
+  - `server/services/services/platformPosting.test.ts` — 2,987 bytes.
+  - `server/services/creationModelSelection.test.ts` — 2,957 bytes.
+  - `server/services/localTrailerCut.test.ts` — 2,883 bytes.
+  - `server/services/bodyCinemaEvidence.test.ts` — 4,924 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cu.md](./18_READ_RECORDS_20261228_cu.md):
+  - `server/_core/env.js` — 76 bytes.
+  - `server/_core/types/cookie.d.ts` — 137 bytes.
+  - `server/_core/socketio.ts` — 417 bytes.
+  - `server/_core/authenticationRoutes.ts` — 516 bytes.
+  - `server/_core/context.ts` — 658 bytes.
+  - `server/_core/systemRouter.ts` — 709 bytes.
+  - `server/_core/startup.ts` — 811 bytes.
+  - `server/_core/env.ts` — 1,000 bytes.
+  - `server/_core/cookies.ts` — 1,299 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cv.md](./18_READ_RECORDS_20261228_cv.md):
+  - `server/challengeRevenueIntegrity.ts` — 4,154 bytes.
+  - `server/db/bootstrap.ts` — 8,522 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cw.md](./18_READ_RECORDS_20261228_cw.md):
+  - `server/_core/oauth.ts` — 1,756 bytes.
+  - `server/_core/emailAuthRoutes.ts` — 2,860 bytes.
+  - `server/_core/localAuth.ts` — 3,359 bytes.
+  - `server/_core/types/manusTypes.ts` — 1,327 bytes.
+  - `server/_core/vite.ts` — 1,897 bytes.
+  - `server/_core/dataApi.ts` — 1,899 bytes.
+  - `server/_core/sdk.ts` — 8,566 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cx.md](./18_READ_RECORDS_20261228_cx.md):
+  - `server/_core/securityTestSetup.ts` — 1,995 bytes.
+  - `server/_core/authenticationRoutes.security.test.ts` — 6,443 bytes.
+  - `server/_core/resourceAuthorization.security.test.ts` — 6,490 bytes.
+  - `server/_core/authorization.security.test.ts` — 13,120 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cy.md](./18_READ_RECORDS_20261228_cy.md):
+  - `server/_core/notification.ts` — 3,139 bytes.
+  - `server/_core/imageGeneration.ts` — 2,271 bytes.
+  - `server/_core/voiceTranscription.ts` — 8,107 bytes.
+  - `server/_core/realGPT.ts` — 6,645 bytes.
+  - `server/_core/brandUniverse.ts` — 5,858 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cz.md](./18_READ_RECORDS_20261228_cz.md):
+  - `server/_core/oauth-platforms.ts` — 7,843 bytes.
+  - `server/_core/tts.ts` — 11,848 bytes.
+  - `server/_core/osClient.ts` — 6,184 bytes.
+  - `server/_core/map.ts` — 9,151 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_da.md](./18_READ_RECORDS_20261228_da.md):
+  - `server/_core/llm.ts` — 19,597 bytes.
+  - `server/_core/index.ts.bak_prelogin` — 3,521 bytes.
+  - `server/_core/stripeWebhook.ts.bak.failed_payment_grace_20260509013532` — 29,015 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_db.md](./18_READ_RECORDS_20261228_db.md):
+  - `server/services/bodyCinemaAttestationForgeryGuard.test.ts` — 3,223 bytes.
+  - `server/services/bodyCinemaAttestationGate.test.ts` — 8,441 bytes.
+  - `server/services/bodyCinemaHdBlueprint.test.ts` — 5,380 bytes.
+  - `server/services/bodyCinemaSourceTrace.test.ts` — 6,037 bytes.
+  - `server/services/bodyCinemaSourceTrace.native.test.ts` — 5,698 bytes.
+  - `shared/bodyCinemaHd.ts` — 4,878 bytes.
+  - `shared/bodyCinemaCandidateLifecycle.ts` — 13,496 bytes.
+  - `shared/bodyCinemaBodyDirection.ts` — 59,557 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dc.md](./18_READ_RECORDS_20261228_dc.md):
+  - `server/services/creatorVaultOvernightRevenue.ts` — 29,607 bytes.
+  - `server/services/paymentRouter.ts` — 21,525 bytes.
+  - `server/services/contentProtectionService.ts` — 9,136 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dd.md](./18_READ_RECORDS_20261228_dd.md):
+  - `server/services/contentScheduler.ts` — 12,334 bytes.
+  - `server/services/distributionEngineService.ts` — 14,176 bytes.
+  - `server/services/monetizationBundleService.ts` — 21,745 bytes.
+  - `server/services/vaultxAiPipelineService.ts` — 10,284 bytes.
+  - `server/services/vaultxArtifactSpineService.ts` — 30,568 bytes.
+  - `server/services/teaseEngineService.ts` — 21,681 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_de.md](./18_READ_RECORDS_20261228_de.md):
+  - `server/services/services/recruiterCommissions.ts` — 3,551 bytes.
+  - `server/services/services/stripeVaultLive.ts` — 3,940 bytes.
+  - `server/services/services/payoutService.ts` — 4,775 bytes.
+  - `server/services/services/subscriptionManagement.ts` — 4,834 bytes.
+  - `server/services/services/manualPayRevenue.ts` — 6,468 bytes.
+  - `server/services/services/vaultPay.ts` — 9,936 bytes.
+  - `server/services/services/contentScheduler.ts` — 12,334 bytes.
+  - `server/services/vaultPay.test.ts` — 6,615 bytes.
+  - `server/services/services/vaultPay.test.ts` — 6,615 bytes.

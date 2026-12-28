@@ -6,134 +6,72 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **500**; PARTIAL **0**; UNREAD **2,256**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 500 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **600**; PARTIAL **0**; UNREAD **2,156**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 600 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
-- Additional READ override, documented individually in [18_READ_RECORDS_20261228_ca.md](./18_READ_RECORDS_20261228_ca.md):
-  - `server/services/telegramMoneyLoop.ts` — 21,315 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cb.md](./18_READ_RECORDS_20261228_cb.md):
-  - `server/routers/telegramCampaignRouter.ts` — 14,253 bytes.
-  - `server/routers/telegramFunnelRouter.ts` — 54,753 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cc.md](./18_READ_RECORDS_20261228_cc.md):
-  - `server/services/telegramCampaign.ts` — 24,400 bytes.
-  - `server/routers/telegramHubRouter.ts` — 14,728 bytes.
-  - `server/services/telegramBuyerReactivation.ts` — 11,354 bytes.
-  - `server/services/telegramVipUpsell.ts` — 13,134 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cd.md](./18_READ_RECORDS_20261228_cd.md):
-  - `server/services/telegramConnectRoute.ts` — 12,486 bytes.
-  - `server/services/telegramStartHandler.ts` — 17,790 bytes.
-  - `server/services/telegramDailyDropEngine.ts` — 13,306 bytes.
-  - `server/services/telegramOutboundFirewall.ts` — 10,196 bytes.
-- Additional READ override, documented individually in [18_READ_RECORDS_20261228_ce.md](./18_READ_RECORDS_20261228_ce.md):
-  - `server/telegram-webhook.ts` — 29,445 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cf.md](./18_READ_RECORDS_20261228_cf.md):
-  - `server/challengePaymentHook.ts` — 5,698 bytes.
-  - `server/telegram.ts` — 7,901 bytes.
-- Additional READ override, documented individually in [18_READ_RECORDS_20261228_cg.md](./18_READ_RECORDS_20261228_cg.md):
-  - `server/routers/challengeAutomationRouter.ts` — 107,881 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ch.md](./18_READ_RECORDS_20261228_ch.md):
-  - `server/services/agentActionReceipts.ts` — 5,848 bytes.
-  - `server/routers/agentExecutorRouter.ts` — 37,723 bytes.
-  - `server/routers/agentTelemetryRouter.ts` — 14,071 bytes.
-  - `server/services/agentActionReceipts.test.ts` — 3,428 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ci.md](./18_READ_RECORDS_20261228_ci.md):
-  - `server/routers/aiEmpireRouter.ts` — 9,479 bytes.
-  - `server/routers/cloneEmpireRouter.ts` — 20,441 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cj.md](./18_READ_RECORDS_20261228_cj.md):
-  - `server/routers/distributionRouter.ts` — 29,864 bytes.
-  - `server/routers/contentCommandRouter.ts` — 28,770 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ck.md](./18_READ_RECORDS_20261228_ck.md):
-  - `server/routers/messageRouter.ts` — 22,294 bytes.
-  - `server/routers/aiChatterRouter.ts` — 15,124 bytes.
-  - `server/routers/marketplaceAI.ts` — 6,407 bytes.
-  - `server/routers/teaserEngineRouter.ts` — 16,947 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cl.md](./18_READ_RECORDS_20261228_cl.md):
-  - `server/routers/activationWarRoomRouter.ts` — 52,527 bytes.
-  - `server/routers/chicaFunnelRouter.ts` — 12,737 bytes.
-  - `server/routers/aderlyRouter.ts` — 10,235 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cm.md](./18_READ_RECORDS_20261228_cm.md):
-  - `server/routers/cloneCommandRouter.ts` — 23,288 bytes.
-  - `server/routers/cloneTrainingLabRouter.ts` — 16,302 bytes.
-  - `server/routers/automatedDirectorRouter.ts` — 20,099 bytes.
-  - `server/routers/cloneEngineRouter.ts` — 57,808 bytes.
-  - `server/routers/videoEnhanceRouter.ts` — 82,606 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cn.md](./18_READ_RECORDS_20261228_cn.md):
-  - `server/routers/bodyCinemaNonBodyBaseline.test.ts` — 3,168 bytes.
-  - `server/routers/kingcamBrainRouter.ts` — 6,328 bytes.
-  - `server/routers/kingcamCloneRouter.ts` — 6,683 bytes.
-  - `server/routers/presentationBuilderRouter.ts` — 6,901 bytes.
-  - `server/routers/campaignVisualRouter.ts` — 9,350 bytes.
-  - `server/routers/kingcamScriptWriterRouter.ts` — 10,713 bytes.
-  - `server/routers/polloRouter.ts` — 10,799 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_co.md](./18_READ_RECORDS_20261228_co.md):
-  - `server/routers/kingcamAIRouter.ts` — 16,839 bytes.
-  - `server/routers/kingcamCloneOperatingSystemRouter.ts` — 20,305 bytes.
-  - `server/routers/kingWorld3DRouter.ts` — 22,243 bytes.
-  - `server/routers/signatureTransformEngine.ts` — 25,649 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cp.md](./18_READ_RECORDS_20261228_cp.md):
-  - `server/routers/challengeAutomationRouter.ts.bak.ai_agent_cash_hotfix_20260515043929` — 94,399 bytes.
-  - `server/routers/challengeAutomationRouter.ts.bak.timeout_patch_20260515050043` — 94,509 bytes.
-  - `server/services/bodyCinemaVaceWorkerContract.ts` — 5,838 bytes.
-  - `server/services/bodyCinemaVaceWorkerContract.test.ts` — 1,758 bytes.
-  - `server/services/bodyCinemaTopazPrecisionPolicy.ts` — 3,968 bytes.
-  - `server/services/bodyCinemaTopazPrecisionPolicy.test.ts` — 2,004 bytes.
-  - `server/services/bodyCinemaMotionProof.test.ts` — 2,352 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cq.md](./18_READ_RECORDS_20261228_cq.md):
-  - `server/services/bodyCinemaReliability.ts` — 3,255 bytes.
-  - `server/services/bodyCinemaReliability.test.ts` — 5,607 bytes.
-  - `server/services/bodyCinemaLifecycleBoundaries.test.ts` — 3,661 bytes.
-  - `server/services/topazProductionActivationService.test.ts` — 1,061 bytes.
-  - `server/services/digitalOceanVaceAutomationService.test.ts` — 1,189 bytes.
-  - `server/services/vaceWorkerConnectionService.test.ts` — 1,410 bytes.
-  - `server/services/digitalOceanVaceProvisioningService.test.ts` — 1,445 bytes.
-  - `server/services/digitalOceanVaceWorkerProvisioner.test.ts` — 1,476 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cr.md](./18_READ_RECORDS_20261228_cr.md):
-  - `server/services/topazProductionActivationService.ts` — 4,000 bytes.
-  - `server/services/digitalOceanVaceAutomationService.ts` — 3,933 bytes.
-  - `server/services/digitalOceanVaceProvisioningService.ts` — 4,049 bytes.
-  - `server/services/vaceWorkerConnectionService.ts` — 4,994 bytes.
-  - `server/services/vaceWorkerHealthService.ts` — 2,520 bytes.
-  - `server/services/wanAnimateProofWorkerConnectionService.ts` — 5,027 bytes.
-  - `server/services/kingcamPerformerWorkerConnectionService.ts` — 5,378 bytes.
-  - `server/services/digitalOceanVaceWorkerProvisioner.ts` — 7,374 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cs.md](./18_READ_RECORDS_20261228_cs.md):
-  - `server/services/wanAnimate2ProofService.ts` — 4,873 bytes.
-  - `server/services/mediaSession.ts` — 1,248 bytes.
-  - `server/services/services/mediaSession.ts` — 1,248 bytes.
-  - `server/services/culturalVoiceService.ts` — 1,451 bytes.
-  - `server/services/services/culturalVoiceService.ts` — 1,451 bytes.
-  - `server/services/contentProtection.ts` — 1,463 bytes.
-  - `server/services/services/contentProtection.ts` — 1,463 bytes.
-  - `server/services/safetyFeatures.ts` — 1,821 bytes.
-  - `server/services/services/safetyFeatures.ts` — 1,821 bytes.
-  - `server/services/services/adultVerification.ts` — 1,620 bytes.
-  - `server/services/cloneTrainingLab.ts` — 2,209 bytes.
-  - `server/services/personaContinuityWorker.ts` — 2,323 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ct.md](./18_READ_RECORDS_20261228_ct.md):
-  - `server/services/emmaNetworkHierarchy.ts` — 2,206 bytes.
-  - `server/services/services/emmaNetworkHierarchy.ts` — 2,206 bytes.
-  - `server/services/slangExxchange.ts` — 2,942 bytes.
-  - `server/services/services/slangExxchange.ts` — 2,942 bytes.
-  - `server/services/postScheduler.ts` — 4,209 bytes.
-  - `server/services/platformPosting.test.ts` — 2,987 bytes.
-  - `server/services/services/platformPosting.test.ts` — 2,987 bytes.
-  - `server/services/creationModelSelection.test.ts` — 2,957 bytes.
-  - `server/services/localTrailerCut.test.ts` — 2,883 bytes.
-  - `server/services/bodyCinemaEvidence.test.ts` — 4,924 bytes.
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_cu.md](./18_READ_RECORDS_20261228_cu.md):
-  - `server/_core/env.js` — 76 bytes.
-  - `server/_core/types/cookie.d.ts` — 137 bytes.
-  - `server/_core/socketio.ts` — 417 bytes.
-  - `server/_core/authenticationRoutes.ts` — 516 bytes.
-  - `server/_core/context.ts` — 658 bytes.
-  - `server/_core/systemRouter.ts` — 709 bytes.
-  - `server/_core/startup.ts` — 811 bytes.
-  - `server/_core/env.ts` — 1,000 bytes.
-  - `server/_core/cookies.ts` — 1,299 bytes.
+- READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_df.md](./18_READ_RECORDS_20261228_df.md):
+  - `server/services/personaContinuitySubmissionGuard.ts` — 7,025 bytes.
+  - `server/services/personaContinuityProviderContract.ts` — 8,425 bytes.
+  - `server/services/personaVideoProvider.ts` — 8,423 bytes.
+  - `server/services/personaVaultContracts.ts` — 8,815 bytes.
+  - `server/services/personaVaultService.ts` — 13,234 bytes.
+  - `server/services/governedKingcamIdentityService.ts` — 14,824 bytes.
+  - `server/services/kingcamFullBodyPerformerService.ts` — 7,126 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dg.md](./18_READ_RECORDS_20261228_dg.md):
+  - `server/services/cloneFrameExtractor.ts` — 4,555 bytes.
+  - `server/services/cloneDatasetBuilder.ts` — 7,347 bytes.
+  - `server/services/cloneAssetQualityScorer.ts` — 8,147 bytes.
+  - `server/services/cloneModelRegistry.ts` — 5,601 bytes.
+  - `server/services/cloneTrainingRunner.ts` — 11,846 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dh.md](./18_READ_RECORDS_20261228_dh.md):
+  - `server/services/videoChainMedia.ts` — 40,147 bytes.
+  - `server/services/videoChainedContinuity.ts` — 26,702 bytes.
+- Additional READ override, documented individually in [18_READ_RECORDS_20261228_di.md](./18_READ_RECORDS_20261228_di.md):
+  - `server/services/videoChainedContinuity.test.ts` — 55,460 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dj.md](./18_READ_RECORDS_20261228_dj.md):
+  - `server/services/qualityGate.ts` — 21,073 bytes.
+  - `server/services/kingcamMediaFactory.ts` — 13,841 bytes.
+  - `server/services/kingcamScriptGenerator.ts` — 12,822 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dk.md](./18_READ_RECORDS_20261228_dk.md):
+  - `server/services/kingcamSupremeSystemService.ts` — 13,503 bytes.
+  - `server/services/topazPrecisionVideoService.ts` — 8,344 bytes.
+  - `server/services/bodyCinemaEditPresets.ts` — 11,014 bytes.
+  - `server/services/trailerRetentionAnalyzer.ts` — 7,944 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dl.md](./18_READ_RECORDS_20261228_dl.md):
+  - `server/services/trailerAssemblyService.ts` — 9,337 bytes.
+  - `server/services/videoAssembly.ts` — 8,856 bytes.
+  - `server/services/services/videoAssembly.ts` — 8,856 bytes.
+  - `server/services/contentGenerationDemo.ts` — 6,076 bytes.
+  - `server/services/services/contentGenerationDemo.ts` — 6,076 bytes.
+  - `server/services/simulatedBots.ts` — 7,372 bytes.
+  - `server/services/services/simulatedBots.ts` — 7,372 bytes.
+  - `server/services/emmaNetwork.ts` — 6,473 bytes.
+  - `server/services/services/emmaNetwork.ts` — 6,473 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dm.md](./18_READ_RECORDS_20261228_dm.md):
+  - `server/services/services/king/killSwitch.ts` — 4,135 bytes.
+  - `server/services/services/kingcamDemoEngine.ts` — 4,725 bytes.
+  - `server/services/services/kingcamScriptGenerator.ts` — 5,760 bytes.
+  - `server/services/services/king/kingOverride.ts` — 6,325 bytes.
+  - `server/services/services/audioProcessing.ts` — 8,780 bytes.
+  - `server/services/services/creatorTools.ts` — 8,013 bytes.
+  - `server/services/services/checkoutBot.ts` — 11,086 bytes.
+  - `server/services/services/marketplace/marketplace.ts` — 10,965 bytes.
+  - `server/services/tts_elevenlabs.ts` — 7,410 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dn.md](./18_READ_RECORDS_20261228_dn.md):
+  - `CREATORVAULT_MASTER_LEARNING_LOG.md` — 14,832 bytes.
+  - `CREATORVAULT_MASTER_UNDERSTANDING.md` — 12,793 bytes.
+  - `CREATORVAULT_EXECUTION_CONSTITUTION.md` — 12,284 bytes.
+  - `KINGCAM_EXECUTION_TRUTH_LEDGER.md` — 2,488 bytes.
+  - `CODEBASE_AUDIT_REPORT.md` — 9,254 bytes.
+  - `MISSING_IMPLEMENTATIONS_AUDIT.md` — 7,393 bytes.
+  - `ORPHANED_SERVICES_AUDIT.md` — 7,080 bytes.
+  - `OWNER_HANDOFF.md` — 21,539 bytes.
+  - `LEARNING_LOG.md` — 116,627 bytes.
 - PARTIAL: none.
-- Last file completed: `server/_core/cookies.ts`.
-- Next: record the already opened `server/challengeRevenueIntegrity.ts` and examine its related money-integrity paths.
+- Last file completed: `LEARNING_LOG.md`.
+- Next: `CREATORVAULT_BIBLE.md`, then `docs/CREATORVAULT_BIBLE.md` and other shared-understanding documents, then remaining priority services.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
@@ -148,11 +86,17 @@ Another `DATABASE_URL` fallback of unknown validity is at `server/services/wanAn
 
 The scheduled-post service has another credential-shaped `DATABASE_URL` fallback of unknown validity at `server/services/postScheduler.ts:14`; its value was withheld and not used. Its unchecked conditional claim permits a source-level duplicate-send race, and non-Telegram posts can be marked published without a send; runtime and any actual duplicate remain unverified ([18_READ_RECORDS_20261228_ct.md](./18_READ_RECORDS_20261228_ct.md)).
 
-Startup calls the schema bootstrap and a challenge-revenue integrity check and swallows their errors ([18_READ_RECORDS_20261228_cu.md](./18_READ_RECORDS_20261228_cu.md)). The integrity module has been opened but is not yet individually recorded or counted; its current source must not be confused with proof of historical or live changes.
+The overnight revenue service has another credential-shaped `DATABASE_URL` fallback of unknown validity at `server/services/creatorVaultOvernightRevenue.ts:6`, withheld and unused. Its inventory lookup is not creator-scoped and may select unrelated media for outbound delivery if reached; an enabled timer and a paid webhook are separate paths. False-success and idempotency risks are documented in [18_READ_RECORDS_20261228_dc.md](./18_READ_RECORDS_20261228_dc.md); actual exposure or delivery is not established. A different payment router simulates a successful charge instead of contacting a gateway, and the content-protection service's claimed fingerprint and watermark properties exceed what its source implements; runtime reachability remains unverified.
+
+The VaultX source has paths that label raw video as censored or fall back to the original URL on preview failure; the shown legacy teaser and distribution routes reject requests, and other exposure is unverified. A separate mounted tip-unlock procedure returns both versions without verifying a tip in that service. Several local shell commands interpolate URLs. See [18_READ_RECORDS_20261228_dd.md](./18_READ_RECORDS_20261228_dd.md); this is source evidence, not proof of actual exposure, access or abuse.
+
+Nested retained payment services contain contradictory commission assumptions and invalid relative imports; they must not be mistaken for the active primary copies. Two identical VaultPay test suites passed all 24 cases while accepting a zero-rate tax bug. Two additional synthetic checks failed, showing the modeled zero rate replaced by 5% ([18_READ_RECORDS_20261228_de.md](./18_READ_RECORDS_20261228_de.md), [20_OFFLINE_CHECKS_20261228_l.md](./20_OFFLINE_CHECKS_20261228_l.md)). Neither the tests nor source prove real payments or tax outcomes.
+
+Startup calls an opt-in schema bootstrap and a challenge-revenue integrity check and swallows their errors ([18_READ_RECORDS_20261228_cu.md](./18_READ_RECORDS_20261228_cu.md), [18_READ_RECORDS_20261228_cv.md](./18_READ_RECORDS_20261228_cv.md)). That integrity source conditionally deletes challenge-ledger rows and resets active counters, and existed unchanged in the discussed `721fb16` source; artifact activation and rollback each may reload the app. See the bounded [risk trace](./19_MONEY_PATH_AND_RISKS_20261228_c.md). No actual deletion or loss has been shown. `DATABASE_URL` fallback at `server/challengeRevenueIntegrity.ts:31` is credential-shaped or of unknown validity; it was redacted and not used.
 
 Paid direct-message confirmation has a source-level repeat-credit/accounting risk and a gross-versus-net split contradiction; see [19_MONEY_PATH_AND_RISKS_20261228_b.md](./19_MONEY_PATH_AND_RISKS_20261228_b.md). No actual repeat credit, charge, payout or production exposure was demonstrated.
 
-Two retained challenge-router backups show an older mechanism capable in source of adding repeated report totals or manual amounts to challenge revenue, while current source refuses agent-estimate credit; this is a historical source contrast, not proof of a past or current inflated ledger. Both backup files are now fully read; the independently reconciled `server/routers/` tree has no remaining unread paths.
+Two retained challenge-router backups show an older mechanism capable in source of adding repeated report totals or manual amounts to challenge revenue, while current source refuses agent-estimate credit; this is a historical source contrast, not proof of a past or current inflated ledger. Both backup files are now fully read. Independent reconciliation shows all **288** tracked `server/routers/` paths and all **37** tracked `server/_core/` paths in the full-read ledger, including backups.
 
 Main was reconfirmed at the source SHA. The latest pre-existing mastery branch was `mastery-pack-20261228-0123` at `6795d77ade1a7e147eda9f631bd6ff940970bd52`, with no `mastery/STATE.md`. This work is based on that branch, not on `main`. The prior pack and its conclusions remain historical; their existence does not satisfy the present READ definition.
 
@@ -164,6 +108,16 @@ The isolated VACE contract and Topaz policy suites passed seven pure cases with 
 
 The isolated reliability helper suite passed 31 cases with network blocked ([20_OFFLINE_CHECKS_20261228_h.md](./20_OFFLINE_CHECKS_20261228_h.md)); this does not prove a real upload, checkout or database operation. During source review, a historical password comparison at `server/services/digitalOceanVaceWorkerProvisioner.test.ts:12` was inadvertently displayed by the initial heuristic redactor; it was not used or copied into the pack, and the tool transcript cannot be treated as erased. The redactor was strengthened for literal containment comparisons and embedded assignments before continuing.
 
+An isolated synthetic JOSE probe rejected an empty signing key with `DataError`; it did not import the app or read deployed configuration ([20_OFFLINE_CHECKS_20261228_i.md](./20_OFFLINE_CHECKS_20261228_i.md)). The session verifier's nonempty-name/app-ID requirements and the Forge API setting-name mismatch are recorded in [18_READ_RECORDS_20261228_cw.md](./18_READ_RECORDS_20261228_cw.md), with production impact unverified.
+
+The original pure model-selection suite passed two cases with sockets denied. Three security suites were read but not run because they create loopback listeners and/or have broad unreviewed import graphs; their sensitive-looking fixtures were not staged ([20_OFFLINE_CHECKS_20261228_j.md](./20_OFFLINE_CHECKS_20261228_j.md)).
+
+Four new socket-blocked synthetic quality-gate diagnostics passed by demonstrating cadence and visual-check limitations, not successful messaging or image quality ([20_OFFLINE_CHECKS_20261228_m.md](./20_OFFLINE_CHECKS_20261228_m.md)). The original continuity suite was read but not run because its global fixture starts an HTTP listener and its optional integration requires MySQL; see [18_READ_RECORDS_20261228_di.md](./18_READ_RECORDS_20261228_di.md).
+
+A local synthetic FFmpeg check failed on the trailer assembler's combined copy-and-filter arguments, with no nonempty output; source reachability and production effects remain unverified ([20_OFFLINE_CHECKS_20261228_n.md](./20_OFFLINE_CHECKS_20261228_n.md)).
+
+Nine requested learning, handoff and historical-audit documents are now fully recorded in [18_READ_RECORDS_20261228_dn.md](./18_READ_RECORDS_20261228_dn.md). They expose repeated evidence-versus-claim and historical-router contradictions. During the `OWNER_HANDOFF.md` read, an old sandbox claim link at lines 309 and 446 (credential-shaped, validity unknown) and explicitly example/placeholder-shaped bot tokens at lines 65, 77 and 267 appeared inadvertently in tool output. Values were not used or copied into this pack; the transcript cannot be treated as erased. The redactor was strengthened before subsequent reads. No provider was contacted.
+
 ## Resume protocol
 
-Continue in the owner's priority order: money path, VaultX/upload/Body Cinema/checkout; then routers/services/core and the remaining tree, then full GitHub records. Use only GitHub and the package registry as authorized; never access production, any database or provider, start the app, use repository credentials, or follow symlinks. Secret-bearing material may be recorded only by key/type/location and placeholder-or-credential-shaped classification; never emit or retain values. For archives use metadata and entry listings without disk extraction. New files go only under `mastery/`; only `STATE.md` may be updated. Each Markdown file must begin with source commit, date and purpose and stay below 25,000 characters. Push this same branch at every 100 fully read files and whenever stopping. Completion is forbidden until every condition of the owner's gate is met.
+Prioritize the owner's newly requested existing learning logs and shared-understanding documents, then continue money path, VaultX/upload/Body Cinema/checkout; routers/services/core and the remaining tree, then full GitHub records. Use only GitHub and the package registry as authorized; never access production, any database or provider, start the app, use repository credentials, or follow symlinks. Secret-bearing material may be recorded only by key/type/location and placeholder-or-credential-shaped classification; never emit or retain values. For archives use metadata and entry listings without disk extraction. New files go only under `mastery/`; only `STATE.md` may be updated. Each Markdown file must begin with source commit, date and purpose and stay below 25,000 characters. Push this same branch at every 100 fully read files and whenever stopping. Completion is forbidden until every condition of the owner's gate is met.

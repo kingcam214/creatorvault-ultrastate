@@ -1,0 +1,5 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Socket-blocked quality-gate diagnostics
+
+Four newly written synthetic Vitest assertions ran against a screened copy of `server/services/qualityGate.ts` in the isolated lockfile-installed temporary workspace. Linux seccomp denied network socket creation, connect and bind; only local process socket pairs were permitted. No app, server, database, Telegram, or other provider was used.
+
+**4 passed:** four distinct same-time synthetic broadcasts were accepted when no recipient key was supplied; a supplied key blocked an immediate second broadcast for the four-hour cadence; a fresh instance forgot earlier messages; and an arbitrary nonexistent local URL path passed visual checking when optional metadata was absent. Passing means the tests successfully demonstrated these behaviors, not that the behaviors are safe, that any message was sent, or that an image exists. The first, third and fourth observations expose limits in `qualityGate.ts:137-139,221-230,243-249,253-272`; real call-site conditions and deployment behavior remain unverified.
