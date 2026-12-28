@@ -1,0 +1,13 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: V2 command hub and nested owner-control service reads
+
+# `server/routers/commandHubV2Router.ts`
+
+**READ: 53 lines, 1,906 bytes. Status REAL AI request wiring; SIMULATED command execution/history, model output UNVERIFIED.** Mounted as `commandHubV2` (`server/routers.ts:82,856`) with protected calls. `executeCommand` sends an instruction and arbitrary caller context to an external model then returns text, command, time and user ID (`:8-33`): it does not execute actions or save a command, despite `executedAt` and the method name. The command catalog is a static list, and history is always empty (`:36-50`). No provider was contacted or credential value read.
+
+# `server/services/services/commandHub.ts`
+
+**READ: 442 lines, 11,126 bytes. Status REAL attempted DB writes, SIMULATED message-sending and random scoring; runtime UNVERIFIED.** Exact Git blob `88cc7be6d7bd13d93d5cdf5b029117a0db7ecc96` matches `server/services/commandHub.ts`. It records successful-looking Telegram and WhatsApp events without any actual send (`:220-328`), generates random viral scores (`:334-371`), and derives history from bot events rather than all commands (`:408-441`). The mounted command router imports the parent service (`server/routers/commandHub.ts:7-16`); the nested copy is excluded from TypeScript roots by `tsconfig.json:3` and its relative imports point to different paths (`:14-24`). It must not be presumed safe to delete.
+
+# `server/services/services/systemRegistry.ts`
+
+**READ: 401 lines, 10,563 bytes. Status SIMULATED deployment, channel and link entries mixed with REAL intended DB bot operations; runtime use UNVERIFIED.** Unlike the newer parent service, this distinct nested source hard-codes a historical preview deployment as active and fabricates its latest health-check time (`:80-101`), displays an always-active AI bot (`:144-157`), marks listed channels active (`:165-209`) and returns a hard-coded deployment link (`:215-229`). It sets broadcast-enabled true for DB-backed Telegram/WhatsApp entries (`:107-136`), yet its toggle method only writes an event (`:323-337`). Compare the parent `server/services/systemRegistry.ts:99-115,139-159,165-220,314-328`, which reads release metadata, derives broadcast state from events, and returns empty channels/links. These contradictory versions illustrate why status text is not independent proof. The nested file's relative imports differ (`:17-24`) and it is excluded by `tsconfig.json:3`; the mounted owner router imports the parent (`server/routers/ownerControl.ts:10-21`). Other uses and deletion safety are unverified.

@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **162**; PARTIAL **0**; UNREAD **2,594**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 162 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **200**; PARTIAL **0**; UNREAD **2,556**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 200 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -218,9 +218,54 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/routers/platformPosting.ts` — 6,924 bytes.
   - `server/services/platformPosting.ts` — 18,535 bytes.
   - `server/services/services/platformPosting.ts` — 18,535 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aw.md](./18_READ_RECORDS_20261228_aw.md):
+  - `server/routers/creationProofRouter.ts` — 3,279 bytes.
+  - `server/routers/proofGate.ts` — 672 bytes.
+  - `server/routers/aiMonetizationHunter.ts` — 2,254 bytes.
+  - `server/routers/aiRevenueOptimizer.ts` — 2,348 bytes.
+  - `server/routers/aiRevenueTracker.ts` — 2,717 bytes.
+  - `server/routers/dailyRevenueEngineRouter.ts` — 18,357 bytes.
+  - `server/routers/revenueReportingRouter.ts` — 9,244 bytes.
+  - `server/routers/monetizationOptimizer.ts` — 2,089 bytes.
+  - `server/routers/botMonetization.ts` — 6,303 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ax.md](./18_READ_RECORDS_20261228_ax.md):
+  - `server/services/creationProofService.ts` — 15,849 bytes.
+  - `server/services/proofGate.ts` — 6,529 bytes.
+  - `server/services/services/proofGate.ts` — 6,529 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ay.md](./18_READ_RECORDS_20261228_ay.md):
+  - `server/proofGate.ts` — 10,214 bytes.
+  - `server/routers/ownerControl.ts` — 2,533 bytes.
+  - `server/services/systemRegistry.ts` — 10,986 bytes.
+  - `server/routers/commandHub.ts` — 3,496 bytes.
+  - `server/services/commandHub.ts` — 11,126 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_az.md](./18_READ_RECORDS_20261228_az.md):
+  - `server/routers/commandHubV2Router.ts` — 1,906 bytes.
+  - `server/services/services/commandHub.ts` — 11,126 bytes.
+  - `server/services/services/systemRegistry.ts` — 10,563 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ba.md](./18_READ_RECORDS_20261228_ba.md):
+  - `server/routers/telegram.ts` — 4,816 bytes.
+  - `server/routers/telegramBot.ts` — 1,643 bytes.
+  - `server/routers/whatsappBot.ts` — 1,688 bytes.
+  - `server/routers/telegramWebhookRouter.ts` — 878 bytes.
+  - `server/routers/socialLinkRouter.ts` — 979 bytes.
+  - `server/routers/socialMediaAudit.ts` — 2,219 bytes.
+  - `server/routers/socialMediaAutoPoster.ts` — 3,007 bytes.
+  - `server/routers/socialScraperRouter.ts` — 1,858 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bb.md](./18_READ_RECORDS_20261228_bb.md):
+  - `server/services/socialMediaAudit.ts` — 10,567 bytes.
+  - `server/services/services/socialMediaAudit.ts` — 10,567 bytes.
+  - `server/services/socialScraperService.ts` — 1,060 bytes.
+  - `server/services/services/socialScraperService.ts` — 1,060 bytes.
+  - `server/services/telegramAI.ts` — 5,298 bytes.
+  - `server/services/services/telegramAI.ts` — 5,298 bytes.
+  - `server/services/whatsappAI.ts` — 5,758 bytes.
+  - `server/services/services/whatsappAI.ts` — 5,758 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_bc.md](./18_READ_RECORDS_20261228_bc.md):
+  - `server/routers/liveDemo.ts` — 7,900 bytes.
+  - `server/routers/presentationEmpireRouter.ts` — 30,484 bytes.
 - PARTIAL: none.
-- Last file completed: `server/services/services/platformPosting.ts`.
-- Next: `server/routers/creationProofRouter.ts`.
+- Last file completed: `server/routers/presentationEmpireRouter.ts`.
+- Next: `server/services/socialMediaScraper.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
