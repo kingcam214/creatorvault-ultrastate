@@ -1,0 +1,36 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of remaining server migrations and Remotion components
+
+All findings concern the pinned source, not a production database or rendered output. SQL and rendering were not run.
+
+# `server/migrations/chica_funnel_migration.sql` — 6,300 bytes
+REAL SQL defines creator funnel, step and template tables with user/funnel foreign keys, status and locale fields (`:5-56`), and seeds Spanish and Haitian Creole cross-platform message sequences (`:58-94`). Although table creation uses `IF NOT EXISTS`, seed INSERTs are unconditional and no natural unique constraint is declared, so rerunning can add duplicates; template text is not proof that any message was sent. Applied schema, data, translation quality and deployment are UNVERIFIED.
+
+# `server/migrations/chica_funnel_v2_templates.sql` — 13,229 bytes
+REAL SQL removes the named generic Dominican template, inserts four creator-specific offer/funnel templates, updates hard-coded creator IDs 8001–8004, deletes existing steps for three IDs and recreates their steps (`:6-22,24-110,113-144`); it ends with inspection SELECTs. Unlike the first file's table creation and generic seeds, this migration would change existing template/step data if executed, and repeated inserts of the other named templates can duplicate them (`:28-67`). Scalar subqueries assume each chosen ID has one funnel (`:120-143`); missing or multiple rows may fail, and the file does not wrap the delete/reinsert sequence in an explicit transaction. None was executed; no claim is made that it ran in production or that its hard-coded identities are current. The URLs in its updates were withheld rather than copied.
+
+# `server/remotion/Root.tsx` — 8,048 bytes
+REAL Remotion entry registers flyer, Visual DNA, automated director, source-preserving master, KillaGraphics cover, episode and empire-map compositions with fixed default dimensions, frame counts and preview props (`:89-124`); used by render tooling, not proof of a rendered file. Preview props include example views and sample nodes (`:60-86`) and must not be treated as measured data. The Visual DNA square registration uses the portrait component (`:101`), whose base hardcodes portrait dimensions in `VisualDNAComposition.tsx:190-192`, so its internal width/height calculations do not match the square canvas. Fixed 300-frame source-master registration (`:112`) is a default, not proof every source's full duration is preserved by callers.
+
+# `server/remotion/VisualDNAComposition.tsx` — 5,864 bytes
+REAL React/Remotion frame composition animates grid, glow, scanline, title and accent colors in portrait, landscape, thumbnail, B-roll and title-card wrappers (`:14-208`); registered by `Root.tsx:99-105`. `showParticles` and `showGodRays` are declared (`:20-22`) but no particle or god-ray layer is drawn by this component; `showParticles` is destructured yet unused (`:34`), contrary to what the props might suggest. Each wrapper supplies fixed internal dimensions, including portrait for the square registration. No render or visual approval is proven.
+
+# `server/remotion/compositions/AutomatedDirectorComposition.tsx` — 16,371 bytes
+REAL composition lays supplied source video under animated hook/energy/CTA image overlays, text, brand badge, vignette and letterbox (`:27-48,297-500`), registered in `Root.tsx:107-109`. Source video is explicitly muted (`:391-395`). The `aiPacingApplied` flag controls a flash and badge (`:424-427,465-495`), while this component does not apply a playback-rate change or detect scenes; the caller may have done that before providing its input. The label `AI DIRECTED ... SCENES` is derived from supplied props, not proof of a real analysis; output and source-audio acceptance remain UNVERIFIED.
+
+# `server/remotion/compositions/EmpireMapSnapshotComposition.tsx` — 14,106 bytes
+REAL Remotion component paints a node graph with particle animation, caller-supplied names/metrics/revenue and job counts (`:43-61,183-411`), registered as a 12-second landscape composition. It labels itself `LIVE EMPIRE SNAPSHOT` (`:252-255`) without fetching or verifying live data. It draws up to six creator nodes and eight systems (`:209-219`), but total node count uses full supplied arrays (`:374-378`); the creator figure reports only displayed ring-one creators (`:389-392`). Preview default nodes in `Root.tsx:73-86` are illustrative, not evidence of current system activity.
+
+# `server/remotion/compositions/EpisodeTrailerComposition.tsx` — 13,505 bytes
+REAL Remotion title/episode promo displays supplied views, an estimated revenue prop, glow score, CTA and animation (`:40-50,165-379`), registered as 15 seconds. Its visual label says `REVENUE` (`:318-320`) although the input is named `estimatedRevenue` (`:47,191-194`); no receipt or revenue is verified here. Preview supplies example views (`Root.tsx:60-70`); rendered or publicly available video is UNVERIFIED.
+
+# `server/remotion/compositions/KillaGraphicsLivingMotionCover.tsx` — 8,328 bytes
+REAL layered React/Remotion animation selects background, subject, support, foreground and effect sources and overlays moving typography and bubbles (`:7-75`), registered for a default 20-second portrait composition. Each video layer is muted (`:9`) and missing layer URLs render nothing (`:8`); no ownership, licensing, source access or final output validation occurs inside this visual component. Source selection and acceptance require caller evidence; no render was run.
+
+# `server/remotion/compositions/MotionFlyerComposition.tsx` — 4,127 bytes
+REAL Remotion flyer/album-cover composition displays an optional muted supplied background video, gradients and animated artist/title/subtitle/CTA (`:18-73`), registered in portrait/square/landscape by `Root.tsx:92-97`. It does not use `baseImagePath`/`baseImageUrl` in the contract, and a missing background URL yields a styled dark background instead (`:32,45-55`). Its text is faded out by approximately 5.85 seconds (`:42,58-69`), although registry defaults are 10 seconds; whether that is intended depends on the actual render contract. No source or output was tested.
+
+# `server/remotion/compositions/SourcePreservingMasterComposition.tsx` — 1,509 bytes
+REAL narrow source-preserving component rejects an empty video URL and draws the provided source using `contain`, preserving audio by default (`:4-46`); `Root.tsx:111-112` registers it. It does not itself validate ownership, perform a render, store an MP4, verify full duration or enforce consent; the comment claiming durable assembly (`:13-18`) depends on the caller and renderer. Actual permission and saved output remain UNVERIFIED.
+
+# `server/remotion/types.ts` — 5,134 bytes
+REAL static types define render modes, motion presets, render/result fields including video, captions and layers, and a color/preset registry (`:6-99,101-191`); consumed by the Remotion root and compositions. Types alone do not validate source permissions, effect implementation, rendering or delivered output. In particular declared render contract fields are not necessarily used by each composition, as with base images in the flyer component above.

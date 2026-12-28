@@ -1,0 +1,33 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full-read records for server payment, databases, messaging, media and tests
+
+These are observations of REAL pinned source and SIMULATED or database-dependent tests, not current production evidence. No database, provider or application was contacted or started.
+
+# `server/stripe-webhook.ts` — 6,954 bytes
+An older SQLite `StripeWebhookHandler` creates a local `creatorvault.db` connection, takes already-parsed events, looks up a marketplace product, marks an order paid, inserts a payment and commission rows, optionally marks the order fulfilled, and logs events (`:6-17,20-170,205-229`). It performs no signature verification within this class, no transaction around the sequence, no visible event-id deduplication, and no check of session payment status before crediting; a caller may impose protections elsewhere, and reachability must be traced before claiming an exploit. Its 85%-of-gross creator plus 20%-of-gross recruiter calculation makes platform share negative when a recruiter exists (`:43-47`): for a 10,000-cent payment the computed amounts are 8,500, 2,000 and -500 cents. This contradicts the 10% comment on the remainder and differs from the fee-aware Connect pathway in `server/db.ts:422-575`. A fixed-string search for this class/import within server, scripts and workflows found no other caller; that limited search does not prove it is unreachable in every environment. No database, Stripe event or settlement was tested.
+
+# `server/db.ts` — 21,630 bytes
+Provides MySQL/Drizzle access, user, content, payment, analytics and other table helpers (`:1-420`), then fee-aware Stripe payout ledger and Persona Vault helpers (`:422-586`). `getDb` throws when not configured (`:32-42`), making subsequent `if (!db)` fallback branches in callers unreachable for that failure; the direct exported `db` may instead be null at import time (`:45-47`). Stripe creation locks/deduplicates charge records and validates selected immutable inputs (`:432-455`); leasing/finishing a transfer uses transactions and row locks (`:469-519`). Revenue records are restricted from manual payout availability and legacy balances are USD-only (`:521-557`); a transferred Connect record is not proof of a bank receipt. The implementation is distinct from the old SQLite handler's gross split, and no current database state was inspected.
+
+# `server/db.js` — 32,697 bytes
+An older generated-looking JavaScript counterpart contains helper boilerplate and user/Emma/waitlist/content/payment/video/analytics/template/brand routines (`:1-779`), mostly corresponding to earlier parts of `server/db.ts`. It returns null from `getDb` when unavailable (`:81-95`), unlike the current TS file's throw; it omits later Stripe payout helpers and the TS waitlist-count helper. It mixes ESM `export` syntax with CommonJS `exports` and `require` (`:38-40,76-79`) while the pinned package declares module type; its actual resolution/use remains UNVERIFIED and cannot be assumed equivalent to current TypeScript. No source was executed.
+
+# `server/whatsapp.ts` — 7,924 bytes
+An older SQLite singleton constructs its database at module import (`:34-42,278-279`), stores provider configuration, creates WhatsApp plus generic leads, updates fields, and logs a truncated inbound message (`:44-208,210-270`). Provider records contain `credentialsJson` as an input/storage field; no credential values are present or used here. The two lead inserts are separate without a visible transaction (`:100-140`), so an error between them may leave partial state; the handler returns failure on caught errors (`:267-270`). No signature verification is shown within this handler and no actual outgoing WhatsApp send is implemented here; callers/reachability and external verification are unproven.
+
+# `server/viralOptimizer.ts` — 13,895 bytes
+An older SQLite singleton computes rule-based content scores, saves analyses and four formulaic predicted metrics, generates recommendations and accepts later actual metric updates (`:38-165,168-408`). Predicted views/engagement/CTR/retention come from fixed multipliers (`:318-347`), not measured audience data; its hard-coded trend tags include a stale year (`:199-205,297-309`). The score's 'quality' and 'confidence' are heuristics, not verified performance; importing the singleton opens a local database (`:42-45,407-408`), so it was not run.
+
+# `server/swarmEngineRouter.ts` — 195 bytes
+Exports a single public ping returning a fixed `ok` and router name (`:1-5`). This REAL stub verifies only that the procedure responds if mounted; it is not an autonomous swarm implementation or execution proof. Mount/current deployment not established here.
+
+# `server/typescriptReleaseGate.test.ts` — 3,485 bytes
+Five mocked/pure-facing tests cover directive clearing, media preview shape, caption normalization, directive extraction and performer media owner-ID mapping (`:1-110`), but import several UI/router/service modules. They test small data contracts, not real rendering, playback or a deployed release. Not newly run because transitive module effects need isolation review; consult prior recorded test results separately rather than assuming pass.
+
+# `server/vaultlive.test.ts` — 8,011 bytes
+Tests database-backed stream lifecycle, viewers, tips, donations, analytics and 85/15 arithmetic using an assumed existing user (`:11-245`). Donation initially remains pending, and a separate helper explicitly changes its status (`:152-178`); assertions do not prove an external payment, real stream or payout. Not run because it creates and changes database rows; no streaming service/provider was touched.
+
+# `server/telegram-webhook.test.ts` — 5,015 bytes
+Creates test users/bots/events directly in the database, checks token format and simulates message/health/error records (`:11-181`), rather than sending a real webhook or message. Credential-related test fields/references `testBotToken` and `botToken` occur at `:13,28,35,54`, and `validToken` at `:43`: credential-shaped or unknown, values withheld and not used. Skipped because it writes to a database and includes such fixtures. A successful inserted event alone does not prove Telegram delivery or authenticated webhook handling.
+
+# `server/telegram.test.ts` — 765 bytes
+The test reads configured Telegram token state and calls the real provider `getMe` API (`:4-22`); the token-bearing URL expression at `:12` is credential-shaped or unknown and its value was not printed or used. Not run: live provider calls and use of credentials are forbidden. It would test bot identity, not message delivery or a paying creator outcome.

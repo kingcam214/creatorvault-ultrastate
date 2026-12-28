@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **1,400**; PARTIAL **0**; UNREAD **1,356**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,400 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **1,500**; PARTIAL **0**; UNREAD **1,256**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,500 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
 - READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
@@ -102,9 +102,12 @@ The owner requires full reading and a substantive per-file record before READ. T
 - READ overrides, source paths 1,344–1,371: [119_SOURCE_READ_INDEX_1344_1371.md](./119_SOURCE_READ_INDEX_1344_1371.md).
 - READ overrides, source paths 1,372–1,389: [120_SOURCE_READ_INDEX_1372_1389.md](./120_SOURCE_READ_INDEX_1372_1389.md).
 - READ overrides, source paths 1,390–1,400: [121_SOURCE_READ_INDEX_1390_1400.md](./121_SOURCE_READ_INDEX_1390_1400.md).
+- READ overrides, source paths 1,401–1,410: [122_SOURCE_READ_INDEX_1401_1410.md](./122_SOURCE_READ_INDEX_1401_1410.md).
+- READ overrides, source paths 1,411–1,421: [124_SOURCE_READ_INDEX_1411_1421.md](./124_SOURCE_READ_INDEX_1411_1421.md).
+- READ overrides, source paths 1,422–1,500: [125_SOURCE_READ_INDEX_1422_1500.md](./125_SOURCE_READ_INDEX_1422_1500.md).
 - PARTIAL: none.
-- Last file completed: `server/storage.ts`.
-- Next: `server/stripe-webhook.ts`, then the other unread server top-level files and remaining priority source paths and GitHub records.
+- Last file completed: `client/public/videos/creator-pages/ady-makeup-style-source.mp4`.
+- Next: `.github/workflows/deploy.yml` (already opened in full, still requires its individual record and index), then the other opened workflow/test/diagnostic scripts, remaining priority source paths and GitHub records.
 - `AGENTS.md` has now been individually read and recorded ([record](./18_READ_RECORDS_20261228_ih.md)).
 
 ## Reconciliation and boundaries
@@ -118,6 +121,8 @@ The central and alternate schema files have conflicting definitions of several t
 The current release controller's active invocation does not supply authentication proof, and emits authenticated checks as NOT_RUN ([release learning bridge](./105_RELEASE_LEARNING_BRIDGE_20261228.md)); release success is not login, upload, payment or payout proof. An old QA report counted HTTP 404 as a reachability PASS, and two controlled-trailer proof folders contain identical final video hashes and image bytes; the earlier report passed a contact-sheet check despite a parser error. A synthetic shell test confirmed the local King Console can mask a build failure ([verification learning bridge](./111_VERIFICATION_LEARNING_BRIDGE_20261228.md)). These are historical/source-scope observations, not claims about current production. The GitHub permission parser suite passed 18 mock-only tests ([result](./20_OFFLINE_CHECKS_20261228_z.md)); its actual PUT probe was not run.
 
 Additional historical standards and audits are connected in the new [learning bridge](./118_STANDARDS_AND_AUDIT_LEARNING_BRIDGE_20261228.md); their conflicting readiness, revenue-split and visual claims remain unresolved. An old security-integrity suite against the newer pinned workflow had 24 passing and three failing tests in isolation ([result](./20_OFFLINE_CHECKS_20261228_ab.md)); this does not establish a current release failure. A socket-blocked synthetic media-OS reproduction showed planned/not-rendered voice and unavailable clone statuses labelled complete, a blocked job selected by the scheduler, and a claimed rollback readiness with no manifest storage path ([result](./20_OFFLINE_CHECKS_20261228_ac.md), [individual source records](./18_READ_RECORDS_20261228_is.md)). These are local planning-output discrepancies, not proof of actual rendering, execution, data loss or current production impact.
+
+The [media-planning bridge](./123_MEDIA_PLANNING_LEARNING_BRIDGE_20261228.md) connects these observations to the actual trailer-project route, which returns a draft and explicitly disclaims rendered output. An older SQLite Stripe handler calculates a negative platform remainder for ordinary recruiter sales; its source reachability and production impact are unverified ([record](./18_READ_RECORDS_20261228_iu.md)). Server Remotion components and funnel SQL have been individually recorded, including muted source video, supplied-label limitations and non-idempotent or destructive SQL if executed ([record](./18_READ_RECORDS_20261228_iv.md)); none was run. Local metadata inspection found that two Body Cinema feature/hero images have identical bytes and `client/public/logo-black.png` is actually JPEG; neither establishes a live-site defect ([asset records](./18_READ_RECORDS_20261228_ix.md), [logo record](./18_READ_RECORDS_20261228_iy.md)).
 
 The prior local tally of 420 mistakenly counted five reread Telegram files twice; each had already been counted in the first-200 index. Their additional findings remain in [18_READ_RECORDS_20261228_cd.md](./18_READ_RECORDS_20261228_cd.md), but they are not new READ overrides. The corrected tally at that point was 415 unique paths. This correction does not alter the verified 400-file checkpoint.
 
