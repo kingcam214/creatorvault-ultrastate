@@ -1,0 +1,15 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full-file records for founder profile, retained thumbnail UI and adult category
+
+# Three full-file records
+
+## `client/src/pages/KingCamProfile.tsx` — 14,320 bytes, 94 lines
+
+**Status: REAL routed public founder presentation; media identity, playback and clone protections UNVERIFIED.** `/kingcam` mounts this page (`client/src/App.tsx:199,559`). It plays local hero and campaign/reel videos, displays five separately controlled audio chapters and offers owner/admin-specific navigation to creation and clone rooms (`:5-28,43-63,73-91`). The five distinct video/image paths exist under `client/public` in the source tree; the five `/uploads/content-vault/kingcam-voice-tour-v1/` audio references are not tracked at their `client/public` paths, but may be served from runtime uploads, which were not checked. The page's claims that the voice is real, accepted motion was used and the clone stays protected (`:80-91`) are copy, not independent proof of voice identity, acceptance, file access or backend security. The ID/role check controls links only, not backend authorization (`:26-28,62,76,91`). No asset was inspected or played.
+
+## `client/src/pages/ThumbnailGeneratorUI.tsx` — 15,437 bytes, 307 lines
+
+**Status: DEAD as the named current route; REAL text-concept calls but no image generation in this page.** Its import is commented and `/thumbnail-generator` redirects to `/king/content` (`client/src/App.tsx:257,503`). It selects creator mode, style, niche and mood, calls thumbnail concept and hook-text mutations and stores returned text in local state (`:26-71,102-242`). The mounted backend produces text from model calls, not a thumbnail image (`server/routers/thumbnailGenerator.ts:6-19`); the page's success handler inserts no `imageUrl` or `mainText`, while the image/download path depends on `item.imageUrl` (`ThumbnailGeneratorUI.tsx:38-42,267-295`). The visible result is therefore a styled placeholder and concept text rather than a generated downloadable thumbnail. Mood and entered hook are not passed to the concept request (`:30-34,58-65`), despite being editable controls. No model or image provider was called.
+
+## `client/src/pages/greatest-show/AdultContent.tsx` — 15,688 bytes, 366 lines
+
+**Status: DEAD as the named route; SIMULATED creator roster and local self-declared age prompt.** `/greatest-show/adult` redirects home (`client/src/App.tsx:163,550`). Five fixed creator entries are expressly labeled mock, with fixed engagement, followers, prices and image references (`:6-76`). The age button only changes in-memory React state (`:7,92-130`), not an independent age verification; this observation does not dispute the owner's consent attestation or establish another gate's behavior. The static page advertises $60/month and links to `/greatest-show/subscribe`, which redirects home (`:155-200,348-361`; `App.tsx:552`). Claims of secure billing and subscriber access (`:307-345`) are not evidence of real checkout, protection, consent, or delivery. No image, account or payment was examined.
