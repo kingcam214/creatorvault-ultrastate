@@ -1,0 +1,13 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Partial reading notes for the large VaultX router, lines 1051–2100
+
+# `server/routers/vaultxRouter.ts` — PARTIAL, not a complete file record
+
+Opened lines 1051–2100, following the earlier 1–1050. Continue at 2101 of 5,883. Never mark READ until the entire file and full individual understanding record are complete.
+
+The launch matrix identifies social provider setup and some external endpoints as pending, yet other workflow status fields are derived from presence of one API key (`:1051-1153`); a `ready` label is not end-to-end evidence. Creator profile setup, public profile eligibility and creator-owned content CRUD occur at `:1159-1400`. Profile visibility requires active creator and an active playable video with a non-Replicate URL (`:1218-1245`), possibly explaining why some existing creators are not publicly visible; actual rows/state remain unverified. Upload-content accepts a supplied media URL and saves access flags (`:1278-1320`).
+
+Messaging, subscriber listing, creator settings, DMCA report and geo-blocking paths follow (`:1405-1604,1636-1746`). `getConversation` also changes read timestamps during a query (`:1655-1659`). An automatic reply may call an outside model when configured, but was not invoked (`:1689-1742`).
+
+The watermark route always supplies a `drawtext` filter to `runFFmpeg` (`:1609-1634`), while `assertFFmpegTechnicalOnly` rejects `drawtext` (`:424-438`): this route is BROKEN-IN-SOURCE unless the relevant code changes; no live test was made. `unlockMessage` accepts any authenticated caller and a message ID, checks neither sender/recipient nor verified payment, then sets the message unlocked (`:1751-1760`). `confirmTip` lets a fan mark their own tip completed with an optional unverified payment-intent string and add 85% of the amount to the creator's aggregate; no already-completed check is present, so repeated calls may add the amount again (`:1784-1817`). Both are source risks, not claims about deployed exploitation.
+
+Custom requests are recorded and creator responses ownership-checked (`:1822-1884`); subscription creation is explicitly held (`:1889-1895`, helper `:918-923`). Revenue-package creation demands adult and consent booleans, creates package metadata, and records the indicated 85/15 fields (`:1900-1947`); these flags are not independent verification. Asset generation checks package ownership and reuses matching completed or in-flight jobs, or calls a legacy execution guard before a provider request (`:1950-2096`). None of these provider operations was invoked in this audit.

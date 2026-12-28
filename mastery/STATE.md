@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **39**; PARTIAL **0**; UNREAD **2,717**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the thirty-nine named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **40**; PARTIAL **1**; UNREAD **2,715**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the forty READ and one PARTIAL named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -53,8 +53,11 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/bodyCinemaSourceTrace.ts` — 10,097 bytes.
 - Additional READ override, documented in [18_READ_RECORDS_20261228_f.md](./18_READ_RECORDS_20261228_f.md):
   - `server/_core/index.ts` — 27,683 bytes.
-- Last file completed: `server/_core/index.ts`.
-- Next file: `server/routers/videoUploadRouter.ts`, read in full and write its own understanding record before changing its status.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_g.md](./18_READ_RECORDS_20261228_g.md):
+  - `server/routers/videoUploadRouter.ts` — 39,172 bytes.
+- PARTIAL: `server/routers/vaultxRouter.ts` — 322,825 bytes, lines 1–2100 of 5,883 opened; notes in [part a](./20_VAULTX_PARTIAL_NOTES_20261228_a.md) and [part b](./20_VAULTX_PARTIAL_NOTES_20261228_b.md).
+- Last file completed: `server/routers/videoUploadRouter.ts`.
+- Next: `server/routers/vaultxRouter.ts`, lines 2101–5883, then write its full individual record before marking READ.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries

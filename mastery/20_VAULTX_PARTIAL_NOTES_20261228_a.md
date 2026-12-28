@@ -1,0 +1,13 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Partial reading notes for the large VaultX router, lines 1–1050
+
+# `server/routers/vaultxRouter.ts` — PARTIAL, not a complete file record
+
+Opened and read lines 1–1050 of 5,883. Continue from line 1051; do not mark the file READ until all remaining lines are opened and an individual full-file purpose/status/connections/errors/contradictions record exists.
+
+- Imports connect creator/owner authorization, MySQL/Stripe, Body Cinema, quality gates, artifact persistence and governed jobs (`:1-74`). The file states all procedures are real MySQL with zero stubs (`:3-5`), but a legacy renderer is deliberately unconditional-throw/dead below (`:538-552`), so the absolute claim is inaccurate.
+- `ensureVaultxRevenuePackageSchema` creates a package table (`:100-135`); package ownership checks require creator or owner after fetching (`:241-253`). The raw SQL fallback's substitution is suspect because its replacement callback receives a string offset as its second argument, not a parameter index; a different fallback sends raw query without supplied params (`:257-282`). Actual fallback usage and effects are not established.
+- Publication of an accepted governed Body Cinema job checks creator ownership, readiness and quality score of 90 before recording paid VaultX content and a publication mapping (`:332-415`); several writes are separate, and runtime side effects require further tracing.
+- Technical-only FFmpeg filtering rejects creative filter operations (`:424-447`); the older creative Body Cinema render helper always throws before its long rendering body (`:538-599`). Thus instructions after its throw are not a real output path as written.
+- Source path resolution can use local paths or download a URL (`:492-518`); whether unsafe inputs can reach this helper is not yet established. Body Cinema decision objects use heuristics and defaults when source measurements are missing, rather than proving an actual render (`:664-835`).
+- `completeVaultxPpvPurchase` delegates to fee-aware settlement, then schedules attribution and Telegram upsell/connect follow-up; failures in that follow-up are logged and suppressed (`:838-915`). The audit did not call Telegram or any provider.
+- VaultX membership change helper throws a hold rather than granting subscriptions (`:918-923`). The capability matrix tests presence of configuration variables, while some displayed workflow statuses depend on individual provider-key presence (`:930-1049`); a configured key or label saying ready is not proof that a complete paid workflow works. No credential values were read or stored.
