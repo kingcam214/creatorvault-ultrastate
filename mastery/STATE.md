@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **13**; PARTIAL **0**; UNREAD **2,743**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the thirteen named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **39**; PARTIAL **0**; UNREAD **2,717**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the thirty-nine named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -23,8 +23,38 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/stripeCommerceFulfillment.ts` — 14,223 bytes.
   - `server/services/payoutService.ts` — 12,946 bytes.
   - `drizzle/schema-stripe-payouts.ts` — 3,571 bytes.
-- Last file completed: `drizzle/schema-stripe-payouts.ts`.
-- Next file: `server/services/commerceFulfillmentRules.ts`, read in full and write its own understanding record before changing its status.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_c.md](./18_READ_RECORDS_20261228_c.md):
+  - `server/services/commerceFulfillmentRules.ts` — 2,763 bytes.
+  - `server/services/stripeConnectAccounts.ts` — 1,886 bytes.
+  - `server/routers/stripeIntegration.ts` — 1,916 bytes.
+  - `server/routers/subscriptions.ts` — 2,630 bytes.
+  - `server/services/stripeVaultLive.ts` — 2,940 bytes.
+  - `server/services/stripeVaultLiveRevenue.ts` — 2,760 bytes.
+  - `server/services/stripeCommerceFulfillment.test.ts` — 2,490 bytes.
+  - `server/services/stripeCreatorPayouts.test.ts` — 2,928 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_d.md](./18_READ_RECORDS_20261228_d.md):
+  - `server/services/subscriptionManagement.ts` — 5,157 bytes.
+  - `server/routers/manualPayment.ts` — 1,565 bytes.
+  - `server/routers/checkoutBot.ts` — 2,621 bytes.
+  - `server/routers/emmaPaymentsRouter.ts` — 1,689 bytes.
+  - `server/routers/bodyCinemaAttestationRouter.ts` — 1,018 bytes.
+  - `server/services/bodyCinemaCreatorAttestationService.ts` — 12,635 bytes.
+  - `server/services/bodyCinemaRenderBoundary.ts` — 1,639 bytes.
+  - `server/services/bodyCinemaGovernedJobClassifier.ts` — 1,461 bytes.
+  - `server/routers/bodyCinemaAttestationRouter.test.ts` — 2,763 bytes.
+  - `server/services/manualPayRevenue.ts` — 6,468 bytes.
+  - `server/services/checkoutBot.ts` — 11,623 bytes.
+  - `server/_core/trpc.ts` — 1,214 bytes.
+  - `server/routers/vaultLive.ts` — 10,712 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_e.md](./18_READ_RECORDS_20261228_e.md):
+  - `server/db-vaultlive.ts` — 14,401 bytes.
+  - `server/_core/authorizationPolicy.ts` — 549 bytes.
+  - `server/services/bodyCinemaAttestationCli.ts` — 4,202 bytes.
+  - `server/services/bodyCinemaSourceTrace.ts` — 10,097 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_f.md](./18_READ_RECORDS_20261228_f.md):
+  - `server/_core/index.ts` — 27,683 bytes.
+- Last file completed: `server/_core/index.ts`.
+- Next file: `server/routers/videoUploadRouter.ts`, read in full and write its own understanding record before changing its status.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
