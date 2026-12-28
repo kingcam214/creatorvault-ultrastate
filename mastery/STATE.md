@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **65**; PARTIAL **0**; UNREAD **2,691**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the sixty-five READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **72**; PARTIAL **0**; UNREAD **2,684**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the seventy-two READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -89,9 +89,18 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/bodyCinemaProviderResiliencePolicy.ts` — 3,570 bytes.
   - `server/services/bodyCinemaProviderResilienceService.ts` — 16,986 bytes.
   - `server/services/bodyCinemaProviderResilienceService.test.ts` — 3,880 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_q.md](./18_READ_RECORDS_20261228_q.md):
+  - `server/services/polloCapabilityRegistryService.ts` — 48,587 bytes.
+  - `server/services/polloCapabilityRegistryService.test.ts` — 5,678 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_r.md](./18_READ_RECORDS_20261228_r.md):
+  - `server/services/creationModelRegistry.ts` — 41,876 bytes.
+  - `server/services/creationModelSelection.ts` — 5,721 bytes.
+  - `server/services/creationModelRegistry.test.ts` — 5,078 bytes.
+  - `server/services/creationProjectService.ts` — 20,891 bytes.
+  - `server/routers/creationProjectsRouter.ts` — 4,018 bytes.
 - PARTIAL: none.
-- Last file completed: `server/services/bodyCinemaProviderResilienceService.test.ts`.
-- Next: `server/services/polloCapabilityRegistryService.ts`.
+- Last file completed: `server/routers/creationProjectsRouter.ts`.
+- Next: `server/services/realRenderEngine.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
