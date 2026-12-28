@@ -1,0 +1,21 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Complete recruiter commission, recruiter operations and acquisition-agent reads
+
+# `server/routers/recruiterCommissions.ts`
+
+**READ: 18 lines, 1,342 bytes. Status UNVERIFIED mount, REAL database queries and SIMULATED payout/referral responses.** The import in the main router is commented out ([server/routers.ts:298](../server/routers.ts#L298)); no mount of this export was found there, though other possible entry points are not ruled out. Protected queries filter commission rows to the caller and calculate totals only from the first 20 or 100 rows (`:5-14`). `requestPayout` merely echoes a pending request, with no storage or payment; referrals always return an empty list (`:16-17`). This differs from the real commission recording service below and does not establish a paid recruiter.
+
+# `server/services/recruiterCommissions.ts`
+
+**READ: 124 lines, 3,551 bytes. Status REAL calculation and database statements; production use and payouts UNVERIFIED.** A pure function splits gross as 70% creator, 25% platform, 2% recruiter, 3% ambassador and an additional 5% Emma for Dominican cases (`:1-4,27-41`). The Dominican percentages sum to 105%, unlike the non-Dominican 100% and the separately defined fee-adjusted creator payout. Offline arithmetic on 10,000 cents gave 10,500 cents of allocations; there is no corresponding deduction in this function. It records commissions, lists unpaid, marks supplied IDs paid, and sums a recruiter's records (`:47-124`); marking paid is a database update, not proof of transfer or receipt. ID values are joined into raw SQL (`:94-105`); callers and their runtime validation remain to be inspected before asserting exploitability. No database was used.
+
+# `server/routers/mercedesAcquisitionAgent.ts`
+
+**READ: 30 lines, 1,956 bytes. Status REAL generic text-provider requests; business research and valuation UNVERIFIED.** Mounted as `mercedesAgent` ([server/routers.ts:912](../server/routers.ts#L912)). Three protected procedures send user-supplied inputs to a text model for acquisition-target ideas, valuation narrative and a pitch (`:5-28`). There is no demonstrated research source, verified valuation data, deal execution or saving here. The `OPENAI_API_KEY` environment variable is referenced (`:4`); no value or provider was accessed.
+
+# `server/routers/recruitmentWeaponRouter.ts`
+
+**READ: 60 lines, 2,110 bytes. Status REAL generic text-provider requests and bounded database query; actual recruitment and earnings UNVERIFIED.** Mounted as `recruitmentWeapon` ([server/routers.ts:881](../server/routers.ts#L881)). Generates messages or funnel text from user input (`:10-29,43-59`); does not deliver it. `getRecruitmentStats` limits commission records to 20 and calls their count `recruits` (`:32-40`), which is not a distinct-creator count or a full earnings total. The `OPENAI_API_KEY` variable is referenced (`:7`); no value or provider was accessed.
+
+# `server/routers/recruiterOSRouter.ts`
+
+**READ: 324 lines, 15,640 bytes. Status REAL database-backed recruiting queue and heuristic text; account linkage, provider readiness and deployment UNVERIFIED.** Mounted as `recruiterOS` ([server/routers.ts:1083](../server/routers.ts#L1083)). It normalizes handles, scores entered signals, builds an onboarding link and templated audit/trailer/outreach, and upserts `recruiterCreatorProfiles` (`:12-147,180-256`); batch ingest, global queue/dashboard and status update use `protectedProcedure` (`:259-323`). No per-recruiter or owner scope is shown in those query/update filters. The displayed `linked_and_live`, `payment_ready` and `readyForPublicCreatorClaim` values derive from manually stored status fields (`:149-175`), not a shown verified join to a live creator account or payment provider. Dashboard totals and text are not proof of real earnings or delivery. Onboarding-link signing uses `JWT_SECRET` and a hard-coded fallback if missing (`:103-111`); the fallback is a placeholder-shaped literal, not a proven active credential. Screening missed this fallback and displayed its value in one local read; no value is copied into this record, and the scanner must catch environment-variable fallbacks before later source reads. No provider or database was accessed.

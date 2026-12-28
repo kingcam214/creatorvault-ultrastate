@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **100**; PARTIAL **0**; UNREAD **2,656**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the one hundred READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **120**; PARTIAL **0**; UNREAD **2,636**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 120 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -136,9 +136,34 @@ The owner requires full reading and a substantive per-file record before READ. T
 - Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ab.md](./18_READ_RECORDS_20261228_ab.md):
   - `server/routers/marketplace.ts` — 14,788 bytes.
   - `server/routers/storefrontRouter.ts` — 1,949 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ac.md](./18_READ_RECORDS_20261228_ac.md):
+  - `server/routers/vaultPay.ts` — 3,323 bytes.
+  - `server/routers/marketplace/cryptoPayouts.ts` — 876 bytes.
+  - `server/services/vaultPay.ts` — 9,936 bytes.
+  - `server/routers/vaultMarketRouter.ts` — 1,361 bytes.
+  - `server/routers/vaultmarket.ts` — 1,489 bytes.
+  - `server/routers/crossVerticalMarketplace.ts` — 1,746 bytes.
+  - `server/services/marketplace/marketplace.ts` — 10,965 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ad.md](./18_READ_RECORDS_20261228_ad.md):
+  - `server/routers/vaultPassRouter.ts` — 1,383 bytes.
+  - `server/routers/vaultLiveEnhanced.ts` — 1,413 bytes.
+  - `server/routers/vaultDropRouter.ts` — 1,379 bytes.
+  - `server/routers/vaultliveProRouter.ts` — 1,652 bytes.
+  - `server/routers/vaultxAcquisitionOperatorRouter.ts` — 6,657 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ae.md](./18_READ_RECORDS_20261228_ae.md):
+  - `server/services/vaultxAutonomousAcquisitionOperator.ts` — 51,335 bytes.
+  - `tsconfig.json` — 743 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_af.md](./18_READ_RECORDS_20261228_af.md):
+  - `server/routers/recruiterCommissions.ts` — 1,342 bytes.
+  - `server/services/recruiterCommissions.ts` — 3,551 bytes.
+  - `server/routers/mercedesAcquisitionAgent.ts` — 1,956 bytes.
+  - `server/routers/recruitmentWeaponRouter.ts` — 2,110 bytes.
+  - `server/routers/recruiterOSRouter.ts` — 15,640 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_ag.md](./18_READ_RECORDS_20261228_ag.md):
+  - `server/routers/creatorOutreachRouter.ts` — 37,990 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/storefrontRouter.ts`.
-- Next: `server/routers/vaultPay.ts`.
+- Last file completed: `server/routers/creatorOutreachRouter.ts`.
+- Next: `server/routers/creatorWorkspace.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
@@ -147,7 +172,9 @@ A fresh `git ls-tree -rlz` at the source commit was independently compared with 
 
 Main was reconfirmed at the source SHA. The latest pre-existing mastery branch was `mastery-pack-20261228-0123` at `6795d77ade1a7e147eda9f631bd6ff940970bd52`, with no `mastery/STATE.md`. This work is based on that branch, not on `main`. The prior pack and its conclusions remain historical; their existence does not satisfy the present READ definition.
 
-The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, isolated dependency install, type check, offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
+The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, type check, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
+
+The pinned root manifest and lockfile were installed successfully outside the repo at `/tmp/cv-lock-audit-20261228/project`, using pnpm 10.4.1, `--frozen-lockfile --ignore-scripts`, an isolated empty configuration/home/store, and the npm registry. No app or installation lifecycle script was run. Lockfile version 9, registry resolution metadata, absence of tracked `.npmrc`/pnpm hook and the manifest were inspected before installation; the complete lockfile has not yet been semantically READ. Three standalone caption scripts passed offline with only local import extensions adapted in scratch copies; these are not the full suite. The TypeScript configuration has been fully read; the requested check still needs safely staged, secret-sanitized source and complete test/import safety review. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
 
 ## Resume protocol
 
