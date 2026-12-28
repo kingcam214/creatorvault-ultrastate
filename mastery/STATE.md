@@ -6,13 +6,13 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **1,534**; PARTIAL **0**; UNREAD **1,222**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,534 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **1,541**; PARTIAL **0**; UNREAD **1,215**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,541 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - The complete [source-read index navigation through 1,523](./132_SOURCE_READ_NAVIGATION_1_1523.md) links each numbered index and its per-file records.
-- Further completed reads: [1,524–1,527](./134_SOURCE_READ_INDEX_1524_1527.md), [1,528–1,529](./135_SOURCE_READ_INDEX_1528_1529.md), [1,530–1,531](./136_SOURCE_READ_INDEX_1530_1531.md), [1,532](./137_SOURCE_READ_INDEX_1532_1532.md), [1,533](./138_SOURCE_READ_INDEX_1533_1533.md), and [1,534](./139_SOURCE_READ_INDEX_1534_1534.md).
+- Further completed reads: [1,524–1,527](./134_SOURCE_READ_INDEX_1524_1527.md), [1,528–1,529](./135_SOURCE_READ_INDEX_1528_1529.md), [1,530–1,531](./136_SOURCE_READ_INDEX_1530_1531.md), [1,532](./137_SOURCE_READ_INDEX_1532_1532.md), [1,533](./138_SOURCE_READ_INDEX_1533_1533.md), [1,534](./139_SOURCE_READ_INDEX_1534_1534.md), [1,535](./140_SOURCE_READ_INDEX_1535_1535.md), [1,536](./141_SOURCE_READ_INDEX_1536_1536.md), [1,537](./142_SOURCE_READ_INDEX_1537_1537.md), [1,538](./143_SOURCE_READ_INDEX_1538_1538.md), [1,539](./144_SOURCE_READ_INDEX_1539_1539.md), [1,540](./145_SOURCE_READ_INDEX_1540_1540.md), and [1,541](./146_SOURCE_READ_INDEX_1541_1541.md).
 - PARTIAL: none.
-- Last file completed: `drizzle/meta/0005_snapshot.json`.
-- Next: `drizzle/meta/0006_snapshot.json`, followed by the other historical Drizzle snapshots and remaining priority source paths, then full GitHub records.
+- Last file completed: `drizzle/meta/0012_snapshot.json`.
+- Next: `drizzle/meta/0013_snapshot.json`, followed by the other historical Drizzle snapshots and remaining priority source paths, then full GitHub records.
 - `AGENTS.md` has now been individually read and recorded ([record](./18_READ_RECORDS_20261228_ih.md)).
 
 ## Reconciliation and boundaries
@@ -32,6 +32,8 @@ The [media-planning bridge](./123_MEDIA_PLANNING_LEARNING_BRIDGE_20261228.md) co
 The [historic security runner and local proof harnesses](./18_READ_RECORDS_20261228_jc.md) have now been read: the older rotation runner is forward-only, and a local-video harness can label metadata readiness as playback and assert cleanup before its cleanup attempt. Neither harness was run because each starts a database and application. The [visual DNA standard and first schema snapshot](./18_READ_RECORDS_20261228_jd.md) have also been recorded; a historic local visual pass is not live production or completed-output proof, and a historical snapshot is not proof of the current deployed schema.
 
 Historical Drizzle snapshots [0001–0002](./18_READ_RECORDS_20261228_je.md), [0003](./18_READ_RECORDS_20261228_jf.md), [0004](./18_READ_RECORDS_20261228_jg.md), and [0005](./18_READ_RECORDS_20261228_jh.md) are now fully read. Among other historical details, marketplace and service Stripe session indexes are non-unique in these snapshots, and 0005 adds three nullable user payment-handle fields. These metadata do not establish current database constraints, deployed migrations, payments or payouts.
+
+Snapshots [0006](./18_READ_RECORDS_20261228_ji.md) through [0012](./18_READ_RECORDS_20261228_jo.md) add historical video, analysis, social, podcast and orchestration schemas. In 0012 the three analysis ID fields remain but their foreign keys are removed compared with 0011; no actual orphaned data or current database state has been established. Read the linked individual records for the intervening snapshots and limits; schema fields and status names do not prove rendered output, publication, revenue or payment.
 
 The current payout approval path can generate its own reference and mark a payout completed without itself verifying a provider transfer; the outbound proof helper's digest omits nested message fields, reproduced on synthetic inputs with sockets blocked. The firewall checks proof-ID shape rather than loading the proof artifact ([shared bridge](./130_PROOF_AND_PAYOUT_LEARNING_BRIDGE_20261228.md), [isolated check](./20_OFFLINE_CHECKS_20261228_ae.md)). These are source/test limitations, not proven unpaid creators or actual misdirected sends. A historical JavaScript acquisition patch fails a syntax-only Node check; its separate Python counterpart was not run ([records](./18_READ_RECORDS_20261228_ja.md)).
 
