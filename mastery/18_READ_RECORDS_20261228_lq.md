@@ -1,0 +1,22 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full-read historical VaultX paid-funnel router and evidence limits
+
+# `backups/vaultx_paid_funnel_20260508T234133Z/server/routers/vaultxRouter.ts` — 199,390 bytes
+
+**UNVERIFIED historical router, with REAL database-writing code and SIMULATED or PLANNED parts.** All 3,628 lines were opened in ten screened, bounded chunks. This backup combines creator accounts, fan messages, subscriptions, tips, pay-per-view content, discovery, analytics, Telegram outreach and media-production operations. It connects authenticated and public tRPC procedures to raw MySQL tables and rendering/AI helpers; it is not evidence that this historical copy was deployed or called. Its opening claims all procedures use real MySQL and there are no stubs or mocks (`:1-4`), which conflicts with the examples below.
+
+## Payment, access and accounting
+
+- `unlockMessage` authenticates but selects by message ID and unlocks without a message ownership check or payment-provider confirmation in this handler; it expressly says a payment intent would be created in production (`:652-660`).
+- `confirmTip` accepts an optional caller-provided payment-intent ID, sets the fan's tip completed and adds creator revenue; the handler does not verify the payment or guard completed status/replay (`:703-717`). `createTipIntent` inserts a pending tip but returns a null client secret (`:1860-1867`). These statements do not establish an actual charge, lost money or live exploit.
+- `createSubscription` upserts active access with an optional Stripe subscription ID but no provider verification in the handler (`:790-826`); `subscribeToCreator` likewise inserts an active row without a provider charge (`:1841-1857`).
+- `purchasePpv` accepts an optional payment-intent ID and writes a completed purchase plus counts and revenue without checking provider payment in this handler (`:860-883`). A later callback can send an upsell through Telegram (`:887-948`); neither path was executed.
+- The public discovery query selects an active video's `uncensored_url` as `latest_video_url` and returns the creator rows (`:1105-1148`): a potential historical exposure if the route was reachable and the value was sensitive, not proof of actual exposure. `getFanFeed` conditionally reads `row.uncensored_url` although its query does not select that column (`:971-996`).
+- Admin platform revenue sums every returned numeric field, including creator and subscriber counts, before applying 15%; decimal strings are dropped by its numeric filter (`:1603-1616`). The result is not a dependable fee calculation. The header states an 85%/15% split (`:4`); historical transaction-schema comments give a 70%/30% split, but whether the contexts are comparable is unverified.
+
+## Other completion claims and query behavior
+
+- `sendMassMessage` creates messages but always reports `recipientCount: 0` (`:362-409`). Analysis and body-region detection use fixed synthetic fallback output if parsing fails (`:2498-2519,3251-3274`). Platform export records `queued:` pseudo-URLs rather than performing the render (`:3032-3078`); highlight-reel assembly saves a composition and `remotion:` marker rather than a rendered file (`:3496-3551`). Publishing selects enhanced/source output, computes but does not use its censored URL, and claims publication after database writes (`:3094-3134`). These are source-level distinctions, not proof that any specific operation ran.
+- The `rawQuery` fallback passes the replacement callback's character offset as a `params` index and interpolates values directly (`:28-40`); `rawExec`'s fallback ignores the supplied parameters (`:43-54`). These are potential correctness/security defects only if the fallback is reached. Several rendering operations accept inputs/URLs, use shell or FFmpeg, and write under a fixed historical upload directory (`:26,65-80,1271-1494`); none was run and actual effects were not tested.
+- Sensitive contexts were classified in memory without retaining or using values. `bot_token` is a field context at `:1884`. `REPLICATE_API_TOKEN` falls back to an empty value at `:2544,2728,2819,3214,3312`; `POLLO_API_KEY` does so at `:2729,3423,3457`. These observations do not establish actual configuration, validity or provider use.
+
+No production site, database, payment provider, messaging provider, rendering service or live media was accessed during this audit.

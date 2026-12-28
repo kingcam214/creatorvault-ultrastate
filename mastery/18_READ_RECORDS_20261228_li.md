@@ -1,0 +1,15 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Four full-read records for the retained war-room and revenue router compositions
+
+The war-room composition was read in full in screened numbered chunks; each daily-revenue path was individually opened in full and compared byte-for-byte. These are historical snapshots, not proof of the current deployed router.
+
+# `backups/activation-war-room-20260509T123718Z/server/routers.ts` — 44,375 bytes
+**UNVERIFIED historical API composition; some handlers SIMULATED.** It imports and mounts a broad set of routers, including conversion, daily revenue, payment and VaultX (`:18-265,770-1010`); registration does not prove handler effectiveness or live use. The built-in `auth.signup` handler returns success/username without creating an account in that handler (`:307-317`). Waitlist signup writes to a DB helper, but its `join` position is random (`:396-423`); `university.getCourses` returns an empty array (`:696-701`). `payments.create` records a pending payment and does not charge a provider (`:644-663`). Public `emma.create` accepts a caller-supplied user ID (`:483-495`), a source-level authorization concern whose impact depends on other layers. `content.upload` delegates storage and inserts a pending record (`:440-463`), not playback or privacy proof. Startup checks log missing procedure names without stopping here (`:1015-1030`). No database/provider was contacted.
+
+# `backups/daily-revenue-engine-20260509T090155Z/server/routers.ts` — 44,375 bytes
+**UNVERIFIED historical API composition; some handlers SIMULATED.** Identical to the war-room snapshot. Conversion and daily-revenue routers mount at `:1001-1005`; checkout, payout and VaultX routers at `:867,894,926`. The built-in signup returns success without an account write in the handler (`:307-317`), and pending payment creation does not charge a provider (`:644-663`). The public Emma mutation accepts a supplied user ID (`:483-495`); exposure is not established.
+
+# `backups/daily-revenue-engine-20260509T090311Z/server/routers.ts` — 44,375 bytes
+**UNVERIFIED historical API composition; some handlers SIMULATED.** Identical to the war-room snapshot. It mounts revenue, checkout, payout and VaultX modules (`:867,894,926,1001-1006`); this alone does not prove a money journey. The sign-up response has no account write in its handler (`:307-317`), waitlist position is generated randomly (`:414-423`), and course list returns empty (`:696-701`). No production or DB state inferred.
+
+# `backups/daily-revenue-engine-20260509T090437Z/server/routers.ts` — 44,375 bytes
+**UNVERIFIED historical API composition; some handlers SIMULATED.** Identical to the war-room snapshot. It connects many named routers (`:770-1010`), while its own pending-payment create (`:644-663`) is not a charge and its own signup returns success without an account write (`:307-317`). Its five-name boot guard logs missing routes (`:1015-1030`) rather than proving end-to-end functionality. Historical deployment and actual outcomes are unknown.
