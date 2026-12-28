@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **152**; PARTIAL **0**; UNREAD **2,604**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 152 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **162**; PARTIAL **0**; UNREAD **2,594**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 162 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -206,9 +206,21 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/services/podcastDistribution.ts` — 9,739 bytes.
   - `server/services/services/podcastManagement.ts` — 6,606 bytes.
   - `server/services/services/podcastMonetization.ts` — 10,187 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_au.md](./18_READ_RECORDS_20261228_au.md):
+  - `server/routers/onboarding.ts` — 6,667 bytes.
+  - `server/routers/onboardingV2Router.ts` — 6,099 bytes.
+  - `server/routers/aiOnboardingAssistant.ts` — 1,748 bytes.
+  - `server/routers/aiOnboardingConcierge.ts` — 1,855 bytes.
+  - `server/routers/dancerOnboardingRouter.ts` — 1,694 bytes.
+  - `server/routers/memberOnboarding.ts` — 1,438 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_av.md](./18_READ_RECORDS_20261228_av.md):
+  - `server/routers/profileRouter.ts` — 7,922 bytes.
+  - `server/routers/platformPosting.ts` — 6,924 bytes.
+  - `server/services/platformPosting.ts` — 18,535 bytes.
+  - `server/services/services/platformPosting.ts` — 18,535 bytes.
 - PARTIAL: none.
-- Last file completed: `server/services/services/podcastMonetization.ts`.
-- Next: `server/routers/onboarding.ts`.
+- Last file completed: `server/services/services/platformPosting.ts`.
+- Next: `server/routers/creationProofRouter.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
