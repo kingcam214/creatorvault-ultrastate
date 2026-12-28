@@ -1,0 +1,115 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Enumerate every pinned tracked path with byte size and honest read status
+
+# Coverage manifest — pinned tree
+
+**FACT:** `2756` tracked blobs; `READ=1`, `PARTIAL=2421`, `UNREAD=334`. READ means entirely read; PARTIAL includes machine-scanned text and targeted extracts, not semantic reading; UNREAD includes 323 binary and 11 oversized files. Some source files have been read more than the minimum status states; conservative status avoids inventing a full read. The whole Platform Map was not read end-to-end.
+
+## Every tracked path
+
+Part 18 of 18.
+
+- **PARTIAL** | 4784 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/asset-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 438 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/final-probe.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 16415 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/pm2-status-after-render.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1047 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/render-summary.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4065 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/scene-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 946 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/source-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2332 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/timeline.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3591 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/validation-ffprobe.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6159 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/validation-report.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4219 bytes | `testing/controlled-trailer-proof/20260508T042750Z/reports/validation-report.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 588 bytes | `testing/controlled-trailer-proof/20260508T043042Z/concat.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 44166 bytes | `testing/controlled-trailer-proof/20260508T043042Z/creatorvault-controlled-grounded-trailer-contact-sheet.jpg` | binary; no semantic review
+- **UNREAD** | 135349 bytes | `testing/controlled-trailer-proof/20260508T043042Z/creatorvault-controlled-grounded-trailer-thumb.jpg` | binary; no semantic review
+- **PARTIAL** | 4814 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/asset-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 438 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/final-probe.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 16428 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/pm2-status-after-render.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1047 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/render-summary.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4065 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/scene-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1084 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/source-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2332 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/timeline.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3591 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/validation-ffprobe.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6109 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/validation-report.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4168 bytes | `testing/controlled-trailer-proof/20260508T043042Z/reports/validation-report.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1093 bytes | `testing/reality-bot/README.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3377 bytes | `testing/reality-bot/checks/browserCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2360 bytes | `testing/reality-bot/checks/buildCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2183 bytes | `testing/reality-bot/checks/dbCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1894 bytes | `testing/reality-bot/checks/gitCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1678 bytes | `testing/reality-bot/checks/httpCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1629 bytes | `testing/reality-bot/checks/nginxCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1791 bytes | `testing/reality-bot/checks/pm2Check.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3746 bytes | `testing/reality-bot/checks/routerCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2012 bytes | `testing/reality-bot/checks/systemCheck.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3422 bytes | `testing/reality-bot/checks/utils.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7873 bytes | `testing/reality-bot/index.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1617 bytes | `testing/reality-bot/reports/browser-proof.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 38733 bytes | `testing/reality-bot/reports/reality-report.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2734 bytes | `testing/reality-bot/reports/reality-report.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2237 bytes | `testing/reality-bot/reports/router-resolution-report.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 32879 bytes | `testing/reality-bot/reports/system-health.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 1097497 bytes | `testing/reality-bot/screenshots/homepage-2026-05-08T02-35-00-995Z.png` | binary; no semantic review
+- **PARTIAL** | 11824 bytes | `todo.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 323 bytes | `tools/king-console/.env.example` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 718 bytes | `tools/king-console/output/run-1776907041914.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 263 bytes | `tools/king-console/package.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 618 bytes | `tools/king-console/profiles/bugfix.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 729 bytes | `tools/king-console/profiles/deploy-fix.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 856 bytes | `tools/king-console/profiles/homepage.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 376 bytes | `tools/king-console/profiles/vaultx.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 422 bytes | `tools/king-console/profiles/verify.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17055 bytes | `tools/king-console/public/index.html` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17680 bytes | `tools/king-console/server.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2365 bytes | `tools/quality-engine/PROTOCOL.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5384 bytes | `tools/quality-engine/README.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3520 bytes | `tools/quality-engine/RUBRIC.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3042 bytes | `tools/quality-engine/TEMPLATES.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10034 bytes | `tools/quality-engine/VAULTX_AUDIT_2026-05-05.md` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 4004 bytes | `tools/quality-engine/audit_vaultx_analytics_1.png` | binary; no semantic review
+- **UNREAD** | 1686 bytes | `tools/quality-engine/audit_vaultx_analytics_1.webp` | binary; no semantic review
+- **UNREAD** | 30527 bytes | `tools/quality-engine/audit_vaultx_editor_1.png` | binary; no semantic review
+- **UNREAD** | 10916 bytes | `tools/quality-engine/audit_vaultx_editor_1.webp` | binary; no semantic review
+- **UNREAD** | 113259 bytes | `tools/quality-engine/audit_vaultx_editor_2_properties.png` | binary; no semantic review
+- **UNREAD** | 53152 bytes | `tools/quality-engine/audit_vaultx_editor_2_properties.webp` | binary; no semantic review
+- **UNREAD** | 105405 bytes | `tools/quality-engine/audit_vaultx_studio_1.png` | binary; no semantic review
+- **UNREAD** | 37486 bytes | `tools/quality-engine/audit_vaultx_studio_1.webp` | binary; no semantic review
+- **PARTIAL** | 4291 bytes | `tools/quality-engine/results.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10996 bytes | `tools/quality-engine/score.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 941 bytes | `ts-check.sh` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 743 bytes | `tsconfig.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 246 bytes | `update_yodeiris.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 200 bytes | `update_yodeiris_telegram.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 13 bytes | `uploads` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10081 bytes | `vaultlive-db-verification.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1545 bytes | `vite.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2394 bytes | `vitest.body-cinema-lifecycle.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 564 bytes | `vitest.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 901 bytes | `vitest.consolidated-release.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 389 bytes | `vitest.github-workflow-preflight.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 863 bytes | `vitest.persona-continuity.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 434 bytes | `vitest.security-release.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 427 bytes | `vitest.security.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1163 bytes | `vitest.stripe-payouts.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 667 bytes | `vitest.video-studio.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2079 bytes | `workers/kingcam-performer/Dockerfile` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14555 bytes | `workers/kingcam-performer/app/main.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 627 bytes | `workers/kingcam-performer/app/patch_wan_bf16.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2475 bytes | `workers/kingcam-performer/app/wan_animate_2_performer.yaml` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 105 bytes | `workers/kingcam-performer/requirements.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1639 bytes | `workers/vace/Dockerfile` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 15872 bytes | `workers/vace/app/main.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 77 bytes | `workers/vace/requirements.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1508 bytes | `workers/wan-proof/Dockerfile` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 11807 bytes | `workers/wan-proof/app/main.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 627 bytes | `workers/wan-proof/app/patch_wan_bf16.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2490 bytes | `workers/wan-proof/app/wan_animate_2_proof.yaml` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 91 bytes | `workers/wan-proof/requirements.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 606 bytes | `yodeiris_contentCalendar.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2195 bytes | `yodeiris_demo_script.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5369 bytes | `yodeiris_dry_run_result.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4010 bytes | `yodeiris_media_requirements.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 616 bytes | `yodeiris_monetizationRoadmap.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 646 bytes | `yodeiris_platformStrategy.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3517 bytes | `yodeiris_scene_plan.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 883 bytes | `yodeiris_vaultspace_bundle_001.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2084 bytes | `yodeiris_vaultx_pack.json` | static scan and/or bounded source excerpts; not full semantic read

@@ -1,0 +1,168 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Enumerate every pinned tracked path with byte size and honest read status
+
+# Coverage manifest — pinned tree
+
+**FACT:** `2756` tracked blobs; `READ=1`, `PARTIAL=2421`, `UNREAD=334`. READ means entirely read; PARTIAL includes machine-scanned text and targeted extracts, not semantic reading; UNREAD includes 323 binary and 11 oversized files. Some source files have been read more than the minimum status states; conservative status avoids inventing a full read. The whole Platform Map was not read end-to-end.
+
+## Every tracked path
+
+Part 9 of 18.
+
+- **PARTIAL** | 190051 bytes | `dist.prev/public/assets/vue-vine-CQOfvN7w.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 74648 bytes | `dist.prev/public/assets/vyper-CDx5xZoG.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 622336 bytes | `dist.prev/public/assets/wasm-CG6Dc4jp.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12007 bytes | `dist.prev/public/assets/wasm-MzD3tlZU.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2157 bytes | `dist.prev/public/assets/wenyan-BV7otONQ.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5144 bytes | `dist.prev/public/assets/wgsl-Dx-B1_4e.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 55885 bytes | `dist.prev/public/assets/wikitext-BhOHFoWU.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 21467 bytes | `dist.prev/public/assets/wit-5i3qLPDT.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 262391 bytes | `dist.prev/public/assets/wolfram-lXgVvXCa.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5384 bytes | `dist.prev/public/assets/xml-sdJ4AIDG.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1385 bytes | `dist.prev/public/assets/xsl-CtQFsRM5.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 39025 bytes | `dist.prev/public/assets/xychartDiagram-PRI3JC2R-T9aTqSlJ.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10506 bytes | `dist.prev/public/assets/yaml-Buea-lGh.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3912 bytes | `dist.prev/public/assets/zenscript-DVFEvuxE.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5340 bytes | `dist.prev/public/assets/zig-VOosw3JB.js` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 448 bytes | `dist.prev/public/favicon.ico` | binary; no semantic review
+- **UNREAD** | 65260 bytes | `dist.prev/public/images/clone-ambassador.webp` | binary; no semantic review
+- **UNREAD** | 1783071 bytes | `dist.prev/public/images/reel/reel-ai-portrait.png` | binary; no semantic review
+- **UNREAD** | 1957865 bytes | `dist.prev/public/images/reel/reel-apparel-drop.png` | binary; no semantic review
+- **UNREAD** | 1681790 bytes | `dist.prev/public/images/reel/reel-cinematic-trailer.png` | binary; no semantic review
+- **UNREAD** | 1729534 bytes | `dist.prev/public/images/reel/reel-creator-promo.png` | binary; no semantic review
+- **UNREAD** | 1522746 bytes | `dist.prev/public/images/reel/reel-music-video.png` | binary; no semantic review
+- **UNREAD** | 1501629 bytes | `dist.prev/public/images/reel/reel-podcast-clip.png` | binary; no semantic review
+- **UNREAD** | 1958092 bytes | `dist.prev/public/images/reel/reel-product-drop.png` | binary; no semantic review
+- **UNREAD** | 4150900 bytes | `dist.prev/public/images/vaultx/vaultx-business-presenter-hero.png` | binary; no semantic review
+- **UNREAD** | 1624406 bytes | `dist.prev/public/images/vaultx/vaultx-business-presenter-mobile.png` | binary; no semantic review
+- **PARTIAL** | 2003 bytes | `dist.prev/public/index.html` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 97211 bytes | `dist.prev/public/logo-black.png` | binary; no semantic review
+- **UNREAD** | 292594 bytes | `dist.prev/public/logo-white.png` | binary; no semantic review
+- **PARTIAL** | 206 bytes | `dist.prev/public/release.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1008 bytes | `dist.prev/public/uploads/vaultx/homepage-trailer/platform_native_pollo_kling3_2026-06-09T12-46-40-227Z.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1008 bytes | `dist.prev/public/uploads/vaultx/homepage-trailer/platform_native_pollo_kling3_latest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1801 bytes | `dist.prev/public/uploads/vaultx/homepage-trailer/vaultx_homepage_kingcam_trailer_provenance.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 82125 bytes | `dist.prev/public/videos/vaultx-cinematic-trailer-poster.png` | binary; no semantic review
+- **UNREAD** | 119315 bytes | `dist.prev/public/videos/vaultx-homepage-kingcam-trailer-poster.jpg` | binary; no semantic review
+- **PARTIAL** | 206 bytes | `dist.prev/release.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 40740050 bytes | `dist_public.tar.gz` | over 12 MB; no semantic review
+- **PARTIAL** | 5033400 bytes | `dist_temp/routers.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 278873 bytes | `dist_temp/services/monetizationBundleService.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 114452 bytes | `docs/CREATORVAULT_BIBLE.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 46240 bytes | `docs/CREATORVAULT_VISUAL_AND_DESIGN_DNA.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3119 bytes | `docs/LOCAL_PROMPT_BOX.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1187026 bytes | `docs/PLATFORM_MAP.md` | static scan and/or bounded source excerpts; not full semantic read
+- **READ** | 2744 bytes | `docs/READ_FIRST.md` | entire guide read
+- **PARTIAL** | 8722 bytes | `docs/ROUTINE_RELEASE.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4784 bytes | `docs/TikTok_Monetization_Bridge.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6718 bytes | `docs/evidence/visual-dna/README.md` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 264237 bytes | `docs/evidence/visual-dna/local-desktop-creator-video-studio-pre-upload-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 261691 bytes | `docs/evidence/visual-dna/local-desktop-creator-video-studio-selected-upload-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 375336 bytes | `docs/evidence/visual-dna/local-desktop-creator-video-studio-selected-upload-preview-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 154960 bytes | `docs/evidence/visual-dna/local-desktop-creator-workspace-direction-local-cut-unavailable-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 163507 bytes | `docs/evidence/visual-dna/local-desktop-creator-workspace-new-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 175712 bytes | `docs/evidence/visual-dna/local-desktop-creator-workspace-saved-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 687468 bytes | `docs/evidence/visual-dna/local-desktop-dashboard-pre-upload-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 122967 bytes | `docs/evidence/visual-dna/local-desktop-entry-gate-pre-acknowledgement-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 799653 bytes | `docs/evidence/visual-dna/local-desktop-home-pre-upload-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 946827 bytes | `docs/evidence/visual-dna/local-desktop-home-reduced-motion-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 715144 bytes | `docs/evidence/visual-dna/local-desktop-login-pre-upload-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 171599 bytes | `docs/evidence/visual-dna/local-desktop-trailer-maker-draft-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 145364 bytes | `docs/evidence/visual-dna/local-desktop-trailer-maker-source-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 90834 bytes | `docs/evidence/visual-dna/local-mobile-creator-video-studio-pre-upload-390x844.png` | binary; no semantic review
+- **UNREAD** | 90510 bytes | `docs/evidence/visual-dna/local-mobile-creator-video-studio-selected-upload-390x844.png` | binary; no semantic review
+- **UNREAD** | 138362 bytes | `docs/evidence/visual-dna/local-mobile-creator-video-studio-selected-upload-preview-390x844.png` | binary; no semantic review
+- **UNREAD** | 68116 bytes | `docs/evidence/visual-dna/local-mobile-creator-workspace-direction-local-cut-unavailable-390x844.png` | binary; no semantic review
+- **UNREAD** | 76086 bytes | `docs/evidence/visual-dna/local-mobile-creator-workspace-new-390x844.png` | binary; no semantic review
+- **UNREAD** | 76807 bytes | `docs/evidence/visual-dna/local-mobile-creator-workspace-saved-390x844.png` | binary; no semantic review
+- **UNREAD** | 254265 bytes | `docs/evidence/visual-dna/local-mobile-dashboard-pre-upload-390x844.png` | binary; no semantic review
+- **UNREAD** | 69151 bytes | `docs/evidence/visual-dna/local-mobile-entry-gate-pre-acknowledgement-390x844.png` | binary; no semantic review
+- **UNREAD** | 145755 bytes | `docs/evidence/visual-dna/local-mobile-home-mobile-navigation-open-390x844.png` | binary; no semantic review
+- **UNREAD** | 271754 bytes | `docs/evidence/visual-dna/local-mobile-home-pre-upload-390x844.png` | binary; no semantic review
+- **UNREAD** | 266078 bytes | `docs/evidence/visual-dna/local-mobile-login-pre-upload-390x844.png` | binary; no semantic review
+- **UNREAD** | 83991 bytes | `docs/evidence/visual-dna/local-mobile-trailer-maker-draft-390x844.png` | binary; no semantic review
+- **UNREAD** | 90705 bytes | `docs/evidence/visual-dna/local-mobile-trailer-maker-source-390x844.png` | binary; no semantic review
+- **UNREAD** | 394288 bytes | `docs/evidence/visual-dna/public-home-before-desktop-1440x1000.png` | binary; no semantic review
+- **UNREAD** | 129393 bytes | `docs/evidence/visual-dna/public-home-before-mobile-390x844.png` | binary; no semantic review
+- **PARTIAL** | 1032 bytes | `docs/evidence/visual-dna/public-home-before.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 39753 bytes | `docs/evidence/visual-dna/visual-dna-local-proof.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 353 bytes | `drizzle.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 483 bytes | `drizzle/0000_ancient_infant_terrible.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7969 bytes | `drizzle/0001_high_archangel.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9266 bytes | `drizzle/0002_slim_leopardon.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5766 bytes | `drizzle/0003_overconfident_nico_minoru.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2989 bytes | `drizzle/0004_mixed_odin.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 211 bytes | `drizzle/0005_aromatic_lethal_legion.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2803 bytes | `drizzle/0006_awesome_juggernaut.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 143 bytes | `drizzle/0007_calm_valkyrie.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2825 bytes | `drizzle/0008_minor_rick_jones.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9345 bytes | `drizzle/0009_loving_sleepwalker.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9886 bytes | `drizzle/0010_overrated_randall.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7404 bytes | `drizzle/0011_heavy_wrecker.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 385 bytes | `drizzle/0012_harsh_zombie.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 30 bytes | `drizzle/0013_conscious_namor.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 853 bytes | `drizzle/0014_chilly_barracuda.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 30 bytes | `drizzle/0015_brave_shotgun.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3604 bytes | `drizzle/0016_violet_the_professor.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1768 bytes | `drizzle/0017_creatorvault_recruiter_os.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6616 bytes | `drizzle/0018_creatorvault_conversion_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4598 bytes | `drizzle/0019_creatorvault_daily_revenue_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6424 bytes | `drizzle/0020_creatorvault_activation_war_room.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3366 bytes | `drizzle/0021_creatorvault_top5_activation_sprint.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 13457 bytes | `drizzle/0021_seed_top5_activation_sprint.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5426 bytes | `drizzle/0022_creatorvault_first_dollar_recovery.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24051 bytes | `drizzle/0022_seed_first_dollar_recovery.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1419 bytes | `drizzle/0023_vaultx_body_cinema_collection.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3616 bytes | `drizzle/0024_stripe_creator_net_payouts.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5306 bytes | `drizzle/0025_persona_vault_chained_continuity.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1959 bytes | `drizzle/0026_body_cinema_candidate_lifecycle.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 674 bytes | `drizzle/0027_body_cinema_plan_source_scope.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5519 bytes | `drizzle/0099_clone_engine_tables.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4469 bytes | `drizzle/9999_vaultx_autonomous_acquisition_operator.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2593 bytes | `drizzle/meta/0000_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 31685 bytes | `drizzle/meta/0001_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 60411 bytes | `drizzle/meta/0002_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 83777 bytes | `drizzle/meta/0003_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 95838 bytes | `drizzle/meta/0004_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 96439 bytes | `drizzle/meta/0005_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 104667 bytes | `drizzle/meta/0006_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 104677 bytes | `drizzle/meta/0007_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 116996 bytes | `drizzle/meta/0008_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 149535 bytes | `drizzle/meta/0009_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 183546 bytes | `drizzle/meta/0010_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 211169 bytes | `drizzle/meta/0011_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 209840 bytes | `drizzle/meta/0012_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 206082 bytes | `drizzle/meta/0013_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 209840 bytes | `drizzle/meta/0014_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 206082 bytes | `drizzle/meta/0015_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 217573 bytes | `drizzle/meta/0016_snapshot.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3158 bytes | `drizzle/meta/_journal.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 0 bytes | `drizzle/migrations/.gitkeep` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 27 bytes | `drizzle/relations.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14772 bytes | `drizzle/schema-gaming.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 16644 bytes | `drizzle/schema-multiplatform.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14658 bytes | `drizzle/schema-multiplatform.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 13296 bytes | `drizzle/schema-orchestrator.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 11005 bytes | `drizzle/schema-orchestrator.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8128 bytes | `drizzle/schema-persona-vaults.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 15689 bytes | `drizzle/schema-podcasting.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12167 bytes | `drizzle/schema-podcasting.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3571 bytes | `drizzle/schema-stripe-payouts.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4724 bytes | `drizzle/schema-vaultlive.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3587 bytes | `drizzle/schema-vaultlive.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 99989 bytes | `drizzle/schema.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 96996 bytes | `drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2624 bytes | `dry_run_job_creation.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 264 bytes | `ecosystem.config.cjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 473 bytes | `ecosystem.config.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2581 bytes | `export_top_creatorvault_prospects.cjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1802 bytes | `fix-marketplace-schema.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1090 bytes | `generate-adult-demo.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1145 bytes | `generate-dominican-demo.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 386 bytes | `get_user.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9208 bytes | `init-sqlite.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3663 bytes | `migrate-marketplace.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7857 bytes | `migrations/005_leslie_setup.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7860 bytes | `migrations/leslie_revenue_calc.py` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 140 bytes | `nixpacks.toml` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1651 bytes | `ops/ACQUISITION_EXECUTION_BLOCKER_SUMMARY_2026-05-20.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1475 bytes | `ops/DEPLOYMENT_ACCESS_LAW.md` | static scan and/or bounded source excerpts; not full semantic read

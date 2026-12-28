@@ -1,0 +1,170 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Selected risks plus location-only secret and configuration candidates
+
+# Error and candidate register
+
+**FACT:** Findings are bounded and source-only; severity is an audit prioritization, not a finding of actual production harm.
+
+Part 5 of 7.
+
+- blob `c49b67c3fd775703a96c48ece30b3913a607ff8a`, `server/routers.ts:336` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `c49b67c3fd775703a96c48ece30b3913a607ff8a`, `server/routers.ts:343` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `7de1c77c82b3592386e51078482c88cf47b1f25f`, `server/routers.ts:336` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `7de1c77c82b3592386e51078482c88cf47b1f25f`, `server/routers.ts:343` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `2e8e2b4f720ca6e6cf5e86d552404f8cfe4ba327`, `server/routers.ts:335` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `2e8e2b4f720ca6e6cf5e86d552404f8cfe4ba327`, `server/routers.ts:342` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `07ddc0718d2211445fe10a39bef07ca2f0a396ee`, `server/routers.ts:334` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `07ddc0718d2211445fe10a39bef07ca2f0a396ee`, `server/routers.ts:341` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `78445733b02b7ea256cff38765ad2a050639db46`, `server/routers.ts:333` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `78445733b02b7ea256cff38765ad2a050639db46`, `server/routers.ts:340` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `c0e0854cc9cd66e9928df771aef9073d109817b7`, `server/routers.ts:332` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `c0e0854cc9cd66e9928df771aef9073d109817b7`, `server/routers.ts:339` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `b5f54e11b4db86f4f4f17f50a1bcf00597409fba`, `server/routers.ts:331` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `b5f54e11b4db86f4f4f17f50a1bcf00597409fba`, `server/routers.ts:338` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `5567b588b5ae37a436c4c32e381dfe07be4cc49a`, `server/routers.ts:330` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `5567b588b5ae37a436c4c32e381dfe07be4cc49a`, `server/routers.ts:337` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `a231c8ec988b62439e1fffc115b30ccf9ce4f0fb`, `server/routers.ts:329` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `a231c8ec988b62439e1fffc115b30ccf9ce4f0fb`, `server/routers.ts:336` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `eac1c69bee5fa0a759d60f68e27889b180e7af4b`, `server/routers/polloRouter.ts:22` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `eac1c69bee5fa0a759d60f68e27889b180e7af4b`, `server/routers/polloRouter.ts:22` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `9a12e479a5c9138697fe49bf13c828cbeee777c7`, `server/routers.ts:326` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `d8a770e25c29b3cb25f3d832cc45aa814cd4f67d`, `server/routers.ts:325` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `b3f6ff8425745072f366c80752fe7e2eb2b63999`, `server/routers.ts:324` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `7c425b5f6a0675c1f9e3cb684f53c5127c488290`, `server/routers.ts:323` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `f530045cecb1b22606beadf0ceac24ee498bf567`, `server/routers.ts:322` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `75ac7eed535fd4a4fe860eb8ced89fe601ca7f6b`, `server/routers.ts:321` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `a3a43ccf8d1235410b937e7e2f22a32847a8ea87`, `server/routers.ts:318` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `92968a61a63470b6471dfb3a1250eda8d071cd12`, `server/routers.ts:317` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:53785` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:9828` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:16327` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:16337` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:16409` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:16409` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:16409` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:17820` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:22492` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:22503` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:22511` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:40114` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:53785` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `4ee71b620cebbeaf7554941c6b32730947e645fb`, `dist.prev/index.js:54643` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `0730d8406d94481148aa738413bb5f7a503b98c8`, `dist.prev/public/assets/charts-023wTgDv.js:39` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `dfe829aa7b87a08b3b204fbe2623f49b682daeea`, `dist.prev/public/assets/index-CFc3tnUN.js:9` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `dfe829aa7b87a08b3b204fbe2623f49b682daeea`, `dist.prev/public/assets/index-CFc3tnUN.js:33` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `1c5b2c418c2fa7a5bca855cbd32f6089c7a2a4c8`, `dist.prev/public/assets/index-DCYncW9G.js:9` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `1c5b2c418c2fa7a5bca855cbd32f6089c7a2a4c8`, `dist.prev/public/assets/index-DCYncW9G.js:33` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `3962afcd4d12fd1e1d1f89404467e3b8bc079405`, `server/routers.ts:317` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `19ba6c285ea7f6525927240f0b122136ca31ba8e`, `server/routers/standaloneAuth.ts:9` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `19ba6c285ea7f6525927240f0b122136ca31ba8e`, `server/routers/standaloneAuth.ts:19` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `076f1233b28a97b57bc44397e90179fd1b4b0e15`, `server/routers/standaloneAuth.ts:9` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `076f1233b28a97b57bc44397e90179fd1b4b0e15`, `server/routers/standaloneAuth.ts:15` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `0189c73a64eecef8cdb6eef925993f02aec08357`, `server/routers/profileRouter.ts:16` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `3ce04f9666bf3894a8f932df7bd435e357b1da6d`, `server/routers.ts:315` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `1a25b57be5471c563509a252fecdaa66637f026f`, `server/routers.ts:314` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `f2e33ea0616d1c122a5f68af885e96047322fbc2`, `server/routers.ts:310` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `5009cdb28d9f1f732be53e22ceaf9d1c9faf16d9`, `server/services/telegramVipUpsell.ts:26` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `80800307fe775995d0bbcb4ba1bc41499ce739f3`, `server/routers.ts:308` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `cb3299dc40273a105fc62cc8cc339f3fcbad28ed`, `server/routers.ts:306` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `0322394bfb2ef65535432305f974eb8c7b437464`, `server/routers.ts:305` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `d561afd371d4b07f4a5859941f484cdcf4f43a50`, `server/routers.ts:304` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `763705cf3fa694f1ddd0e0c6c37e4e6d7893e59b`, `server/routers/polloRouter.ts:22` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `763705cf3fa694f1ddd0e0c6c37e4e6d7893e59b`, `server/routers/polloRouter.ts:22` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `e70387ae4a2ae224924fce392cca8c0f06bcaaeb`, `server/routers.ts:303` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `70a3629cb62163bdbfa5c0336ea92f920e8a7e30`, `server/routers/polloRouter.ts:22` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `70a3629cb62163bdbfa5c0336ea92f920e8a7e30`, `server/routers/polloRouter.ts:22` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `ea83e8cf9958c6272b859f9ce7d80a011e51feb0`, `server/routers.ts:302` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `f5b0b96719d25abb7aadfab635ad185c69660831`, `server/routers.ts:300` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `23b75540fe548ee60e92704d95f5146dd30e4d27`, `.github/workflows/deploy.yml:22` — candidate `private_key_block`; validity UNKNOWN.
+- blob `ad878d7219dbe1a4c57297801fed0d581bfd35ce`, `server/routers.ts:297` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `d86f74044c17d788cf8293649439a807ab6a08ee`, `client/src/pages/Login.tsx:23` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `e8cdb96fc6fe0ec200aa78ecf4f8767da3598b8c`, `server/_core/localAuth.ts:33` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `76955347ffd84b55b1f2b2f91672f121c8508d26`, `LEARNING_LOG.md:97` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `76955347ffd84b55b1f2b2f91672f121c8508d26`, `LEARNING_LOG.md:97` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `76955347ffd84b55b1f2b2f91672f121c8508d26`, `LEARNING_LOG.md:119` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `76955347ffd84b55b1f2b2f91672f121c8508d26`, `LEARNING_LOG.md:145` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `361304855329457646aca7b53a934319265161ac`, `LEARNING_LOG.md:97` — candidate `literal_sensitive_assignment`; validity UNKNOWN.
+- blob `361304855329457646aca7b53a934319265161ac`, `LEARNING_LOG.md:97` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `361304855329457646aca7b53a934319265161ac`, `LEARNING_LOG.md:119` — candidate `password_prose_marker`; validity UNKNOWN.
+- blob `361304855329457646aca7b53a934319265161ac`, `LEARNING_LOG.md:145` — candidate `password_prose_marker`; validity UNKNOWN.
+
+## Environment key-name inventory
+
+**FACT:** Static `process.env`-style name/path matches only; presence of a name does not establish a configured value or a documentation mismatch. Values omitted.
+- `AGENT_OPENAI_MODEL`: `dist.old/index.js`, `dist.prev/index.js`, `server/routers/challengeAutomationRouter.ts`.
+- `AGENT_OPENAI_TIMEOUT_MS`: `dist.old/index.js`, `dist.prev/index.js`, `server/routers/challengeAutomationRouter.ts`.
+- `APP_URL`: `dist.old/index.js`, `dist.prev/index.js`, `dist_temp/routers.js`, `server/routers/captionStageRouter.ts`, `server/routers/signatureTransformEngine.ts`, `server/routers/smartCaptions.ts`, `server/routers/stripeCheckout.ts`, `server/routers/stripeIntegration.ts`, `server/routers/vaultxRouter.ts`, `server/routers/videoEnhanceRouter.ts`, `server/routers/videoStudioRouter.ts`, `server/routers/whatsappContentRouter.ts`, `server/services/abandonedCheckoutRecovery.ts`, `server/services/creatorVaultOvernightRevenue.ts`, `server/services/stripeVaultLive.ts`, `server/services/teaseEngineService.ts`, `server/services/telegramBuyerReactivation.ts`, `server/services/telegramDailyDropEngine.ts`.
+- `ARTIFACT_ROOT`: `.github/workflows/deploy.yml`.
+- `BASE_URL`: `dist.old/index.js`, `dist.prev/index.js`, `dist_temp/routers.js`, `dist_temp/services/monetizationBundleService.js`, `server/services/analyticsEditingService.ts`, `server/services/contentProtectionService.ts`, `server/services/distributionEngineService.ts`, `server/services/monetizationBundleService.ts`, `server/services/sceneEnhancementService.ts`.
+- `BODY_CINEMA_HD_RUN_FFMPEG_TESTS`: `server/services/bodyCinemaHdRenderEngine.test.ts`.
+- `BODY_CINEMA_HD_TEST_ARTIFACT_ROOT`: `server/services/bodyCinemaHdRenderEngine.test.ts`.
+- `BOT_USERNAME`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/creatorVaultOvernightRevenue.ts`.
+- `BUILT_IN_FORGE_API_URL`: `dist.old/index.js`, `dist.prev/index.js`, `dist_temp/routers.js`, `server/_core/env.ts`.
+- `CAPTION_PROOF_SOURCE_URL`: `scripts/verify-caption-stage-render.ts`.
+- `CAPTION_SUPREME_PROOF_DIR`: `scripts/render-caption-engine-supreme-proof.ts`.
+- `CASHLOOP_STRICT`: `backups/cashloop-invariant/cashloop-invariant-check.pre-v2.20260508T233227Z.mjs`, `scripts/cashloop-invariant-check.mjs`.
+- `CASHLOOP_VERIFY_STRIPE`: `backups/cashloop-invariant/cashloop-invariant-check.pre-v2.20260508T233227Z.mjs`, `scripts/cashloop-invariant-check.mjs`.
+- `CHECKOUT_LAUNCHED_AT`: `creatorvault_verify_3usd_payment.mjs`.
+- `CHECKOUT_SESSION_ID`: `creatorvault_verify_3usd_payment.mjs`.
+- `CLONE_LAB_STORAGE`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/cloneTrainingLab.ts`.
+- `CLONE_VIDEO_IMAGE_URL`: `server/routers/cloneEmpireRouter.ts`, `server/routers/cloneEngineRouter.ts`.
+- `CREATORVAULT_BODY_CINEMA_TEST_DATABASE_URL`: `scripts/bodyCinemaPhaseAMigration.test.ts`, `server/services/bodyCinemaCandidateLifecycle.test.ts`, `server/services/bodyCinemaHdLifecycle.test.ts`, `vitest.body-cinema-lifecycle.config.ts`.
+- `CREATORVAULT_BODY_CINEMA_TEST_STORAGE_ROOT`: `server/services/bodyCinemaCandidateLifecycle.test.ts`, `server/services/bodyCinemaCandidateLifecycle.ts`, `server/services/bodyCinemaHdLifecycle.test.ts`.
+- `CREATORVAULT_CAPTION_WORKER_TOKEN`: `server/routers/captionStageRouter.ts`.
+- `CREATORVAULT_CAPTION_WORKER_URL`: `server/routers/captionStageRouter.ts`.
+- `CREATORVAULT_COMMIT`: `.tmp_run_creatorvault_acquisition.ts`.
+- `CREATORVAULT_GOVERNED_MEDIA_AUTORUN`: `server/_core/index.ts`, `server/services/personaContinuityWorker.ts`.
+- `CREATORVAULT_GOVERNED_POLLO_EXECUTION_ENABLED`: `server/services/governedPolloService.test.ts`, `server/services/governedPolloService.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_LLM_FALLBACKS`: `server/_core/llm.ts`.
+- `CREATORVAULT_LLM_FALLBACK_API_KEY`: `server/_core/llm.ts`.
+- `CREATORVAULT_LLM_FALLBACK_BASE_URL`: `server/_core/llm.ts`.
+- `CREATORVAULT_LLM_FALLBACK_MODEL`: `server/_core/llm.ts`.
+- `CREATORVAULT_LOCAL_PROOF_HOST`: `scripts/cvVideo026LocalProofServer.ts`.
+- `CREATORVAULT_LOCAL_PROOF_HTTPS`: `scripts/cvVideo026LocalProofServer.ts`.
+- `CREATORVAULT_LOCAL_PROOF_MODE`: `scripts/cvVideo026LocalProofServer.ts`, `server/routers/videoUploadRouter.ts`, `server/services/bodyCinemaCandidateLifecycle.test.ts`, `server/services/bodyCinemaCandidateLifecycle.ts`, `server/services/bodyCinemaHdLifecycle.test.ts`.
+- `CREATORVAULT_LOCAL_PROOF_PORT`: `scripts/cvVideo026LocalProofServer.ts`.
+- `CREATORVAULT_LOCAL_PROOF_STORAGE_ROOT`: `scripts/cvVideo026LocalProofServer.ts`, `server/routers/videoUploadRouter.ts`, `server/services/bodyCinemaCandidateLifecycle.ts`.
+- `CREATORVAULT_MIGRATION_TEST_DATABASE_URL`: `scripts/consolidatedMigrations.test.ts`, `vitest.consolidated-release.config.ts`.
+- `CREATORVAULT_OUTBOUND_APPROVED`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/telegramOutboundFirewall.ts`, `server/services/vaultxAutonomousAcquisitionOperator.ts`.
+- `CREATORVAULT_OUTBOUND_PROOF_ID`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/telegramOutboundFirewall.ts`, `server/services/vaultxAutonomousAcquisitionOperator.ts`.
+- `CREATORVAULT_OUTBOUND_PUBLISH_AUTORUN`: `server/_core/index.ts`.
+- `CREATORVAULT_OUTBOUND_REVIEWER`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/telegramOutboundFirewall.ts`, `server/services/vaultxAutonomousAcquisitionOperator.ts`.
+- `CREATORVAULT_OUTREACH_EXECUTION_ENABLED`: `server/routers/creatorOutreachRouter.ts`.
+- `CREATORVAULT_OWNER_TELEGRAM_ID`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/creatorVaultOvernightRevenue.ts`, `server/services/telegramOutboundFirewall.ts`.
+- `CREATORVAULT_OWNER_USER_ID`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/creatorVaultOvernightRevenue.ts`.
+- `CREATORVAULT_PAYOUT_TEST_DATABASE_URL`: `server/services/stripeCreatorPayouts.integration.test.ts`, `vitest.stripe-payouts.config.ts`.
+- `CREATORVAULT_PERSONA_CHAIN_AUTORUN`: `server/services/personaContinuityWorker.ts`.
+- `CREATORVAULT_PERSONA_TEST_DATABASE_URL`: `server/services/videoChainedContinuity.test.ts`, `vitest.persona-continuity.config.ts`.
+- `CREATORVAULT_PERSONA_UPLOADS_ROOT`: `server/services/videoChainMedia.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_EMERGENCY_FREEZE`: `server/services/governedPolloService.test.ts`, `server/services/governedPolloService.ts`, `server/services/polloEmergencyFreeze.test.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_EXECUTION_MODE`: `scripts/governed-trailer-generation.ts`, `server/services/governedPolloService.test.ts`, `server/services/governedPolloService.ts`, `server/services/polloEmergencyFreeze.test.ts`, `server/services/polloEmergencyFreeze.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_GLOBAL_DAILY_CREDIT_CAP`: `server/services/governedPolloService.test.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_MAX_CONCURRENT_JOBS`: `server/services/governedPolloService.test.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_PER_REQUEST_CREDIT_CAP`: `server/services/governedPolloService.test.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_POLLO_PER_USER_DAILY_CREDIT_CAP`: `server/services/governedPolloService.test.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_PUBLIC_BASE_URL`: `server/services/videoChainMedia.ts`, `server/services/videoChainedContinuity.test.ts`.
+- `CREATORVAULT_PUBLIC_URL`: `dist.prev/index.js`, `server/routers/vaultxRouter.ts`, `server/services/systemRegistry.ts`.
+- `CREATORVAULT_RELEASE_BEFORE`: `scripts/consolidatedReleaseRunner.ts`, `scripts/securityReleaseIntegrity.ts`, `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_EVENT`: `scripts/consolidatedReleaseRunner.ts`, `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_FORCED`: `scripts/consolidatedReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_PARENT_PID`: `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_REF`: `scripts/consolidatedReleaseRunner.ts`, `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_REF_PROTECTED`: `scripts/consolidatedReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_SHA`: `scripts/consolidatedReleaseRunner.ts`, `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_RELEASE_WORKSPACE`: `scripts/consolidatedReleaseRunner.ts`, `scripts/securityReleaseRunner.ts`.
+- `CREATORVAULT_REVENUE_AUTORUN`: `server/_core/index.ts`.
+- `CREATORVAULT_RUNTIME_ENV_FILE`: `server/services/digitalOceanVaceAutomationService.ts`, `server/services/kingcamPerformerWorkerConnectionService.ts`, `server/services/topazProductionActivationService.ts`, `server/services/vaceWorkerConnectionService.ts`, `server/services/wanAnimateProofWorkerConnectionService.ts`.
+- `CREATORVAULT_VACE_WORKER_TOKEN`: `server/services/governedPolloService.ts`, `server/services/vaceWorkerHealthService.ts`.
+- `CREATORVAULT_VACE_WORKER_URL`: `server/services/governedPolloService.ts`, `server/services/vaceWorkerHealthService.ts`.
+- `CREATORVAULT_VAULTX_ACQUISITION_EXECUTION_ENABLED`: `server/routers/vaultxAcquisitionOperatorRouter.ts`, `server/services/vaultxAutonomousAcquisitionOperator.ts`.
+- `CREATORVAULT_VIDEO_DROP_MIN_GAP_MS`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/creatorVaultOvernightRevenue.ts`.
+- `CREATORVAULT_VIDEO_REVENUE_AUTORUN`: `dist.old/index.js`, `dist.prev/index.js`.
+- `CREATORVAULT_VIDEO_REVENUE_LOOP_MS`: `dist.old/index.js`, `dist.prev/index.js`, `server/services/creatorVaultOvernightRevenue.ts`.
+- `CV_APP_ID`: `qa/helpers/auth.js`.
+- `CV_BASE_URL`: `qa/helpers/auth.js`, `qa/playwright.config.js`.
+- `CV_BODY_ATTEST_TEST_SOCKET`: `server/services/bodyCinemaCreatorAttestation.mysql.test.ts`.
+- `CV_BODY_TRACE_NATIVE`: `server/services/bodyCinemaSourceTrace.native.test.ts`.
+- `CV_BODY_TRACE_NATIVE_GENERIC_ISOLATED`: `server/services/bodyCinemaSourceTrace.native.test.ts`.
+- `CV_JWT_SECRET`: `qa/helpers/auth.js`.
+- `CV_OPEN_ID`: `qa/helpers/auth.js`.
+- `CV_REVENUE_LOOP`: `dist.old/index.js`, `dist.prev/index.js`.
+- `CV_USER_NAME`: `qa/helpers/auth.js`.

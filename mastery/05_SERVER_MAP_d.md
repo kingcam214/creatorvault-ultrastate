@@ -1,0 +1,93 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Index regex-identified server router and service paths
+
+# Server map — candidate inventory
+
+**FACT:** Filename-based inventory found 284 non-test router source paths and 231 non-test service source paths at the pinned tree. This is not a parser-complete server map; other directories, generated code and dynamic registration can be missed. A filename suggests a topic, not a verified purpose or reachable RPC. See 03 and 11 for specifically traced evidence.
+
+Part 4 of 4.
+
+- **FACT — UNVERIFIED:** `server/services/services/king/killSwitch.ts`; filename suggests kill Switch. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/king/kingOverride.ts`; filename suggests king Override. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/kingcamAI.ts`; filename suggests kingcam AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/kingcamDemoEngine.ts`; filename suggests kingcam Demo Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/kingcamScriptGenerator.ts`; filename suggests kingcam Script Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/manualPayRevenue.ts`; filename suggests manual Pay Revenue. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/marketplace/marketplace.ts`; filename suggests marketplace. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/mediaSession.ts`; filename suggests media Session. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/payoutService.ts`; filename suggests payout Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/performanceFeedback.ts`; filename suggests performance Feedback. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/platformPosting.ts`; filename suggests platform Posting. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/podcastAnalytics.ts`; filename suggests podcast Analytics. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/podcastDistribution.ts`; filename suggests podcast Distribution. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/podcastManagement.ts`; filename suggests podcast Management. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/podcastMonetization.ts`; filename suggests podcast Monetization. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/proofGate.ts`; filename suggests proof Gate. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/recruiterCommissions.ts`; filename suggests recruiter Commissions. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/safetyFeatures.ts`; filename suggests safety Features. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/simulatedBots.ts`; filename suggests simulated Bots. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/slangExxchange.ts`; filename suggests slang Exxchange. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/socialMediaAudit.ts`; filename suggests social Media Audit. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/socialMediaScraper.ts`; filename suggests social Media Scraper. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/socialScraperService.ts`; filename suggests social Scraper Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/stripeVaultLive.ts`; filename suggests stripe Vault Live. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/subscriptionManagement.ts`; filename suggests subscription Management. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/systemRegistry.ts`; filename suggests system Registry. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/telegramAI.ts`; filename suggests telegram AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/thumbnailGenerator.ts`; filename suggests thumbnail Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/university/university.ts`; filename suggests university. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/vaultPay.ts`; filename suggests vault Pay. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/verticalConfig.ts`; filename suggests vertical Config. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/verticalPackService.ts`; filename suggests vertical Pack Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/videoAssembly.ts`; filename suggests video Assembly. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/videoStudio.ts`; filename suggests video Studio. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/viralOptimizer.ts`; filename suggests viral Optimizer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/whatsappAI.ts`; filename suggests whatsapp AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/simulatedBots.ts`; filename suggests simulated Bots. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/slangExxchange.ts`; filename suggests slang Exxchange. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/socialMediaAudit.ts`; filename suggests social Media Audit. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/socialMediaScraper.ts`; filename suggests social Media Scraper. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/socialScraperService.ts`; filename suggests social Scraper Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/socialSpineService.ts`; filename suggests social Spine Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeCommerceFulfillment.ts`; filename suggests stripe Commerce Fulfillment. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeConnectAccounts.ts`; filename suggests stripe Connect Accounts. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeCreatorPayoutEvents.ts`; filename suggests stripe Creator Payout Events. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeCreatorPayouts.ts`; filename suggests stripe Creator Payouts. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeVaultLive.ts`; filename suggests stripe Vault Live. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeVaultLiveRevenue.ts`; filename suggests stripe Vault Live Revenue. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/stripeVaultxPpvSettlement.ts`; filename suggests stripe Vaultx Ppv Settlement. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/subscriptionManagement.ts`; filename suggests subscription Management. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/systemRegistry.ts`; filename suggests system Registry. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/teaseEngineService.ts`; filename suggests tease Engine Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramAI.ts`; filename suggests telegram AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramBuyerReactivation.ts`; filename suggests telegram Buyer Reactivation. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramCampaign.ts`; filename suggests telegram Campaign. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramConnectRoute.ts`; filename suggests telegram Connect Route. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramDailyDropEngine.ts`; filename suggests telegram Daily Drop Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramMoneyLoop.ts`; filename suggests telegram Money Loop. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramOutboundFirewall.ts`; filename suggests telegram Outbound Firewall. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramStartHandler.ts`; filename suggests telegram Start Handler. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/telegramVipUpsell.ts`; filename suggests telegram Vip Upsell. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/thumbnailGenerator.ts`; filename suggests thumbnail Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/topazPrecisionVideoService.ts`; filename suggests topaz Precision Video Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/topazProductionActivationService.ts`; filename suggests topaz Production Activation Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/trailerAssemblyService.ts`; filename suggests trailer Assembly Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/trailerEngine.ts`; filename suggests trailer Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/trailerRetentionAnalyzer.ts`; filename suggests trailer Retention Analyzer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/tts_elevenlabs.ts`; filename suggests tts elevenlabs. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/university/university.ts`; filename suggests university. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaceWorkerConnectionService.ts`; filename suggests vace Worker Connection Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaceWorkerHealthService.ts`; filename suggests vace Worker Health Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaultPay.ts`; filename suggests vault Pay. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaultxAiPipelineService.ts`; filename suggests vaultx Ai Pipeline Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaultxArtifactSpineService.ts`; filename suggests vaultx Artifact Spine Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/vaultxAutonomousAcquisitionOperator.ts`; filename suggests vaultx Autonomous Acquisition Operator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/verticalConfig.ts`; filename suggests vertical Config. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/verticalPackService.ts`; filename suggests vertical Pack Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/videoAssembly.ts`; filename suggests video Assembly. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/videoChainMedia.ts`; filename suggests video Chain Media. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/videoChainedContinuity.ts`; filename suggests video Chained Continuity. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/videoStudio.ts`; filename suggests video Studio. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/viralOptimizer.ts`; filename suggests viral Optimizer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/wanAnimate2ProofService.ts`; filename suggests wan Animate2Proof Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/wanAnimateProofWorkerConnectionService.ts`; filename suggests wan Animate Proof Worker Connection Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/whatsappAI.ts`; filename suggests whatsapp AI. Purpose and runtime not individually reviewed.

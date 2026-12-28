@@ -1,0 +1,163 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Selected release failures and a main-history metadata index
+
+# Failure timeline — incomplete
+
+**FACT:** Main history metadata covers 1,349 reachable main commits; keyword tags are heuristic, not evidence that a commit caused or fixed an incident.
+
+Part 1 of 9.
+
+## Selected, actually inspected historical release evidence
+
+- **FACT:** 2026-12-23 17:15 UTC, run `51391872774`, main head `9d6f31606c8ca28a09bcbdf03bf2b63fd35a3bf0`, failed at Native Body Cinema Phase A lifecycle regressions. Root cause UNKNOWN.
+- **FACT:** 2026-12-24 02:44 UTC, run `51494117610`, main head `0a9e6aa73a737860c20242d663a443f4a300ed9c`, concluded success. Current deployment UNKNOWN.
+- **FACT:** 2026-12-26 00:02 UTC, run `51868065557`, main head `4b11712e9f8f0869ba157c1d9f758e484ec2137a`, failed in final deploy step with `INVALID_METADATA` / `supervisor`; exact trigger UNKNOWN.
+- **FACT:** 2026-12-27 01:33 UTC, run `52038618434`, operations branch commit `002dfc605a07be8a51f42169e41f49fd36f8e80d`, failed with zero jobs and no log exposed. A static check flags invalid job-level `runner.temp` usage; exact GitHub diagnostic UNKNOWN.
+
+**UNKNOWN:** The full chronological set of outages, failed deploy causes, rollbacks, lost work, reversals and repeated fixes. Metadata and message keyword tags are not incident verification.
+
+## Main commit index — metadata, not incident findings
+- **FACT:** `2026-12-25T18:20:16-06:00` | `419198296f5d4c0fb3b7e29baa245349d56b10ac` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-12-25T18:02:38-06:00` | `4b11712e9f8f0869ba157c1d9f758e484ec2137a` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-12-24T02:44:19+00:00` | `0a9e6aa73a737860c20242d663a443f4a300ed9c` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-12-23T13:57:53-06:00` | `428a8bd07744d71464b5879541baa62a41ee0ca6` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-12-23T11:15:24-06:00` | `9d6f31606c8ca28a09bcbdf03bf2b63fd35a3bf0` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-12-21T14:37:53+00:00` | `90ac0841fe02a65aecc96923b25226c79d3fa3a5` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-12-21T06:46:41-06:00` | `529e6daa67cff914ef5e8426d2c18ec0198b8190` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-12-03T02:28:18+00:00` | `176330d6f08625746d177fc6bb574972060b8b52` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-12-03T02:28:05+00:00` | `8f0b5850033845dc427f1d8169ac0697403acfd4` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-10-21T03:34:58+00:00` | `721fb16a7a096142c45c4116d7f4d1187ca5a50d` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-21T02:59:03+00:00` | `43197ff412d92324db03559b63eafc578d62dcbf` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-15T18:20:00+00:00` | `4a3b5609f7849f547af38541550658979dbec222` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-08T16:29:52+00:00` | `3a47ce4dc7178893e958ed491a136c9749242033` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-07T02:06:36+00:00` | `7077afd9260dcdd4368db4b7db8ffb6ddc05737c` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-06T12:12:55+00:00` | `03eb5aee88157aad39b30f1c913988ac671ed18f` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-10-05T22:00:41+00:00` | `84ac4b9b657f72669b9c638d79d616eb3eedfe3d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-05T16:15:30+00:00` | `532c3de5fb7bafcbeb47560697bcb8cbd95d8401` | message-keyword tags `incident,correction`; incident details UNREAD.
+- **FACT:** `2026-10-05T13:25:55+00:00` | `80748aa9e50b3196d3d8f796b63e855c6ded6c4e` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-05T04:47:34+00:00` | `320d5012d6555b9c576c2164cb0e6d5aff739b2b` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-05T04:03:09+00:00` | `afffb824a2eb8f111a55bf73db45eaaab49d0c94` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-04T06:57:38+00:00` | `552aee6aa27a79c717e96b60fefa72703deeb356` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-04T05:40:01+00:00` | `3cb144abdcc4c2025223df6c45c3b3aa3dd854e2` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-04T05:16:34+00:00` | `291d23f6e653a54dcf9a49a70ad2434a2b54115e` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T21:56:10+00:00` | `7b63a1e1f84c83a75b7ca135d23cadd4d58b1fcc` | message-keyword tags `incident`; incident details UNREAD.
+- **FACT:** `2026-10-03T21:51:59+00:00` | `cb624c55029c3b43a700ab147905c8ae8ac8162b` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T21:39:41+00:00` | `5a6e4b42f628656b2aa5436174ed15e21cf1af0b` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T21:28:04+00:00` | `186a840a08567e937af7b908173133fc66c1d3af` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T20:54:27+00:00` | `f440fc58b39e2aca0aca89812a0a89322af4dd81` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T20:38:17+00:00` | `06c7ea08020f301145414d941a478c3865252f83` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T19:52:18+00:00` | `e0ca4c14cf0f717e8180abd59c1bad8fc803d080` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-03T18:57:06+00:00` | `d9ef1fde42c4b9ba2f2f67440a3570709417fb7a` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-10-03T18:54:48+00:00` | `fa9a76576afd458c3dc542cbd156d8e2ee40e804` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-10-03T18:53:28+00:00` | `25fbed009394a3622f1a76a7efa95da6fe3ab912` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-10-03T15:00:20+00:00` | `3762e69c7bf5e59b3e6070085f2fbd4b3fb2c8da` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T14:48:36+00:00` | `985144d35c40d294cf5548c7ba5d0110cbd82910` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T14:36:50+00:00` | `ee6825566b41b369904c8a049913b72c01ca0840` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T14:24:46+00:00` | `00138844498c7f11b6d0dd008e5bce1315e66001` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T14:05:30+00:00` | `65349dc7cc7805301103052053d665ff0e4075d3` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T13:02:04+00:00` | `bada9255449aa394e9526dcd03da8b1b18e39d47` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T12:50:33+00:00` | `d49019e60eece395c0fe60b5c12bcfeaae5f32ac` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T12:36:07+00:00` | `695d03386191ae065618ff56091abae8d8d3c83a` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T12:18:47+00:00` | `966bb94f361cf87cd13d0aef5816be4c6fe59706` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-10-03T11:37:26+00:00` | `0d15c7d66d80c88fa446b3725833de25d0edd750` | message-keyword tags `release,correction`; incident details UNREAD.
+- **FACT:** `2026-10-02T18:34:56+00:00` | `be17b8462c926d5f5c9c57111e7e7f328e9e8f2c` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-02T17:52:02+00:00` | `d0bec580d387f962bb779663f873c9e642f57ae3` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-10-02T15:26:08+00:00` | `ccba8cd56f887d041311d4f37d3ec912fd57322d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-21T13:54:23+00:00` | `46d3021a1bd09222a61ff1390c9cfe8f82d06422` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-21T01:54:36+00:00` | `0619f18cde834017eb31cc0686061830f6023a94` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-21T00:46:26+00:00` | `480c3dce3ca9f6e03b4ba256b02df770ee046384` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T23:06:37+00:00` | `580bd61bc62d847e534b73f1e60616aa4800dc2c` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-20T22:50:47+00:00` | `323eac5f26218fe218ea79f01307e58385816707` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T22:16:39+00:00` | `db0fa3356e3bf00ab3ee4b76978d6e3925fc893d` | message-keyword tags `incident`; incident details UNREAD.
+- **FACT:** `2026-08-20T21:39:18+00:00` | `1538e0a9b6e0651f1add89d60a7e4274071aebd8` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T21:01:21+00:00` | `9dccd291f9829142084eb6541bb85675125c8efb` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T20:43:05+00:00` | `999e90f40dfecb78491ccdacb6a464c0510c15c5` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T20:40:00+00:00` | `816248459d38bd9b13d3f971e0edd81bbd3e3456` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T19:08:43+00:00` | `59438b062c54743a809ffbd3c0a1e1e58636770d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T18:40:15+00:00` | `59ce3ba7aa7087a6338efd421036681533d89ea7` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T18:07:59+00:00` | `e0c084117d362bd73e4949bc8cfc00b29c218a23` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T17:15:05+00:00` | `8c6c6f02dbb52a0d5205f1a6cb9b38c2198f6979` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T17:12:22+00:00` | `2bb37e93412273178658aa0bf32232ee275e624d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T16:41:59+00:00` | `b796bccce622ef99a8a5c28725626217727aa078` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T16:15:09+00:00` | `0581fe28ba87e65bd553b44a5c2206306ee889a8` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T15:11:16+00:00` | `f51deefc7ef1cc384f367ec4a74d35ba0b1e2d91` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T14:46:36+00:00` | `e32abdf4311240a7e5384f3e22b65ae2e4d3f200` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T14:11:19+00:00` | `ba3cc116b81f0ba2d54a7c3ed493bb56d8afa36e` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T12:42:39+00:00` | `32ff3bc104c02d49f6089ea62e0e57c43034a2f5` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-20T11:44:26+00:00` | `e3614e7a0b0afc616b4e0aad8db501336b832a75` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T17:02:08+00:00` | `4f78cd22ad6e16fcaeae95fa3bd9fce3b610f2cc` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T16:17:51+00:00` | `026528419f51cb1a57d131b68b2b8e170785e54e` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T16:09:29+00:00` | `428f800c33d4e82543249779fc2422ca554f1649` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T15:46:04+00:00` | `a66c130fea8076d5cca1ba033618855170ba0004` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T13:52:14+00:00` | `5d3bc91bb07a0f4ae01271bdfe2a877dfab7e2ee` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T13:16:03+00:00` | `eb1f7d5e3ce161188e1a94a1d24eed5eef628799` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T13:10:20+00:00` | `f3d11680d94a09478b6e4e52948ff07cff51459e` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T13:00:31+00:00` | `6652c06704783ecf4eb3791b871af3ec0fdfce66` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:51:10+00:00` | `f867c42ec76a1fabe15ae2673df4bdbadea85d32` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:44:02+00:00` | `49eaa1e21421e39d46e6f7842e0554230ad08b52` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:27:02+00:00` | `9b3cb974386f179dd025f7a722b9742ed6101b17` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:20:11+00:00` | `e7a7518e728023366f11f6bec3baf527a6137adf` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:11:51+00:00` | `ab951bcfb094c8945770710e84d52e53f1d8b9d9` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T12:02:13+00:00` | `3e06a893a4d4a5806eff198fb7e6a817ebc6089b` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T11:10:44+00:00` | `6c3c8aa1efb1ca2442b7851b34b8e10c8a628183` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T04:51:49+00:00` | `7624c44bf55ab6e78c367d977ecd65683d8e5867` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T02:45:49+00:00` | `0af1bdbc2ca507a17d2c236013c42156c354e80c` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T02:41:50+00:00` | `5add778d66428b0a51b99bb725d3dce6e3837c0d` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T01:07:22+00:00` | `ba602a42eacc0f790fd183ffad5492e30fc184f8` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T01:04:17+00:00` | `812601ff106f373193fd338c477acd798b077157` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:57:53+00:00` | `5d1d4ef9a6c80f1097f0e94c615c310d8d9afb8a` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:52:33+00:00` | `e72c8427c30e0a0524dc1d155fef04765e36a7d6` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:47:17+00:00` | `37d3ffc451e9278336bed83395c25c4228a2154a` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:36:00+00:00` | `a2d0bcc7975fe7de551c64f542289004b7f862c4` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:29:55+00:00` | `f3461c6d65cde0ff5fe53eb4df1eac83632fe32a` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:23:55+00:00` | `3de53a43f018df837407a3423b7a5e95929dae4e` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-19T00:19:50+00:00` | `fc53cec55ddca443d2db75db3fd9b112d139d85d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T22:34:25+00:00` | `76667139f085105343cf615687dbceee1c583228` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T22:31:43+00:00` | `8807ea9e5d89e3c1f730a96f6c20db96c7a00ae1` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T22:02:43+00:00` | `882932ddd8e6ab2446d1f69e96d360e3feff051c` | message-keyword tags `incident`; incident details UNREAD.
+- **FACT:** `2026-08-18T21:32:20+00:00` | `99e44a0a89844a3a1bab257846471eee4af33fad` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T21:24:56+00:00` | `06adb13bffae323cb6f732cf34215d2442d3ee9b` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T21:21:01+00:00` | `b30322b10996ee260268e15a39775e6c97c8b59a` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T21:14:48+00:00` | `97a57bbeda8f78139f581e33e628b0731b6c2c16` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:59:34+00:00` | `52722df6f7cd7d8efe47fc61f09b43000ff70354` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:53:58+00:00` | `4e758083e148b74f0f411281084fcc458a0f4692` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:51:47+00:00` | `14e1265d45e2b092de596e767364097ee3675cba` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:47:11+00:00` | `c9f096a7eb21a0cccba5502baf20aea88ebd591d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:41:55+00:00` | `9338987bcf6d24cbc851a62eec4154cd6267aab8` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:34:54+00:00` | `5dd73598a82cd1f2039e508c085961db7b581e79` | message-keyword tags `release`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:31:01+00:00` | `1a42eeb1f9c37378833a78ef8edf3a334a418f74` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:26:56+00:00` | `0ff06b2c12dbf6381d2ac58a2992cadd0ee3fb2d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:18:46+00:00` | `1f7dcc1d62e7d1f34e0411b89057ba4a47735d1d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:04:19+00:00` | `6a70fa25a412cae7e7c7fa181da9fa1e23639b54` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T20:00:20+00:00` | `cacf42426835cbacca60430335d7d5a6f44fa789` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T19:54:27+00:00` | `0dd6145e751f15171d5f51617f1f848d5079ce82` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T19:50:26+00:00` | `34440f777979a2875244c6674451ab1e3875fc63` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T19:27:07+00:00` | `5a7387fa6ea9ef4cd1ab19b618655089f6bd35b0` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:57:36+00:00` | `d5692c59a120a96bcc9e8bbdff945593f3b2e43d` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:50:10+00:00` | `17b2764709be27d2583589b1846bf8d2fce25392` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:43:04+00:00` | `017d8e9b82058db0d26f4ec9727cc1fe41dda408` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:38:03+00:00` | `8dd2c69b0287573865b4c93045fa6d5d4476678a` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:26:04+00:00` | `2782535973d240ecef074ad028303cfce1f3d1f3` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:19:08+00:00` | `7186b25cb8f5bf45c21f2c485037aed2e43ad0a7` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:05:44+00:00` | `b4a918edf5dfa2bc0881301fec3bf836a51a1830` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T18:02:05+00:00` | `6eb2467b0e556a6974e893dc57a9d4a66fdd17bd` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T17:16:54+00:00` | `174ebc1f3e6eead6f42a3a62ba7115bf9dc9d5d8` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T16:34:18+00:00` | `39191ee38271d3564bc2583390306189d8023375` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T16:31:04+00:00` | `197f72d1b35818bfb5317a480f57de2a70bca7be` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T16:21:11+00:00` | `9928862333590d7b9f32241239f5f06522ec714f` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T15:48:26+00:00` | `7c4d0a8577259b56dc8e2c5cd9f8817488f25714` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T15:41:32+00:00` | `a5d2210579bb8b078624bde7bbe164f9875fbdb5` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T15:18:34+00:00` | `e5eb28d609bfc224f2e8f629044a20fb5d8747cc` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T15:05:47+00:00` | `f86b0513083bac17890c1f41cbd6312129569f4e` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T14:50:45+00:00` | `a740a125df312176a5e8d0f321ac50cc00e557ed` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T14:46:07+00:00` | `25a5074ba00e15d72300d3f4c85dc2f75822165c` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T14:38:57+00:00` | `4bcdb84a1999f501cffccf9801762abe16fc720c` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T14:31:15+00:00` | `075d840f1aa780a6ae97e15686e861348254bd9f` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T14:26:30+00:00` | `2e3982f97844d73bc7e31c19ac27d76cc0a774cc` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:32:45+00:00` | `d8ffbde4ad8a4b08ce5740f537726d92f9892fc1` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:21:44+00:00` | `21cbc92899ae934ff6cef5fbe021e2134e9c90e5` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:17:57+00:00` | `07bf9ee9c578f80786ff3912ac46714421760350` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:12:06+00:00` | `a5eff452d233e0973a50e9834d0c7e5bb28c02de` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:07:00+00:00` | `53d0f826f58b941428c6d92c919a62eedaf9346d` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T13:00:24+00:00` | `63766396dbdfd5f787efdcd2ce203dc1d845ce24` | message-keyword tags `correction`; incident details UNREAD.
+- **FACT:** `2026-08-18T12:57:13+00:00` | `027a7b21a2aa66ad73a09ce0cbf6b41114f88396` | message-keyword tags `none`; incident details UNREAD.
+- **FACT:** `2026-08-18T12:52:53+00:00` | `b606397c862e9aa866f15b298071e3aff5258a3b` | message-keyword tags `none`; incident details UNREAD.

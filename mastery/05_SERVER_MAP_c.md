@@ -1,0 +1,144 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Index regex-identified server router and service paths
+
+# Server map — candidate inventory
+
+**FACT:** Filename-based inventory found 284 non-test router source paths and 231 non-test service source paths at the pinned tree. This is not a parser-complete server map; other directories, generated code and dynamic registration can be missed. A filename suggests a topic, not a verified purpose or reachable RPC. See 03 and 11 for specifically traced evidence.
+
+Part 3 of 4.
+
+- **FACT — UNVERIFIED:** `server/services/audioProcessing.ts`; filename suggests audio Processing. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/audioTimelinePlanner.ts`; filename suggests audio Timeline Planner. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/automatedDirectorService.ts`; filename suggests automated Director Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaAIStack.ts`; filename suggests body Cinema AIStack. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaAssemblyRecipe.ts`; filename suggests body Cinema Assembly Recipe. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaAttestationCli.ts`; filename suggests body Cinema Attestation Cli. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaCandidateLifecycle.ts`; filename suggests body Cinema Candidate Lifecycle. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaCreatorAttestationService.ts`; filename suggests body Cinema Creator Attestation Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaEditBlueprintService.ts`; filename suggests body Cinema Edit Blueprint Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaEditPresets.ts`; filename suggests body Cinema Edit Presets. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaEvidenceService.ts`; filename suggests body Cinema Evidence Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaExistingMediaProofService.ts`; filename suggests body Cinema Existing Media Proof Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaGoldStandardService.ts`; filename suggests body Cinema Gold Standard Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaGovernedJobClassifier.ts`; filename suggests body Cinema Governed Job Classifier. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaHdBlueprint.ts`; filename suggests body Cinema Hd Blueprint. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaHdRenderEngine.ts`; filename suggests body Cinema Hd Render Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaOutputReviewService.ts`; filename suggests body Cinema Output Review Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaPresets.ts`; filename suggests body Cinema Presets. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaProviderResiliencePolicy.ts`; filename suggests body Cinema Provider Resilience Policy. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaProviderResilienceService.ts`; filename suggests body Cinema Provider Resilience Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaProviderRouter.ts`; filename suggests body Cinema Provider Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaReliability.ts`; filename suggests body Cinema Reliability. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaRenderBoundary.ts`; filename suggests body Cinema Render Boundary. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaSourceMapService.ts`; filename suggests body Cinema Source Map Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaSourceTrace.ts`; filename suggests body Cinema Source Trace. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaTopazPrecisionPolicy.ts`; filename suggests body Cinema Topaz Precision Policy. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaVaceWorkerContract.ts`; filename suggests body Cinema Vace Worker Contract. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/bodyCinemaVerifiedSourceAttestationService.ts`; filename suggests body Cinema Verified Source Attestation Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/checkoutBot.ts`; filename suggests checkout Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cinematicPacingEngine.ts`; filename suggests cinematic Pacing Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneAssetQualityScorer.ts`; filename suggests clone Asset Quality Scorer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneCaptionGenerator.ts`; filename suggests clone Caption Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneDatasetBuilder.ts`; filename suggests clone Dataset Builder. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneFrameExtractor.ts`; filename suggests clone Frame Extractor. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneModelRegistry.ts`; filename suggests clone Model Registry. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/clonePassportService.ts`; filename suggests clone Passport Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneTrainingLab.ts`; filename suggests clone Training Lab. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/cloneTrainingRunner.ts`; filename suggests clone Training Runner. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/commandHub.ts`; filename suggests command Hub. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/commerceFulfillmentRules.ts`; filename suggests commerce Fulfillment Rules. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/complianceVault.ts`; filename suggests compliance Vault. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/contentGenerationDemo.ts`; filename suggests content Generation Demo. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/contentOrchestrator.ts`; filename suggests content Orchestrator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/contentProtection.ts`; filename suggests content Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/contentProtectionService.ts`; filename suggests content Protection Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/contentScheduler.ts`; filename suggests content Scheduler. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/coursesServices/coursesServices.ts`; filename suggests courses Services. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creationDirector.ts`; filename suggests creation Director. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creationModelRegistry.ts`; filename suggests creation Model Registry. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creationModelSelection.ts`; filename suggests creation Model Selection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creationProjectService.ts`; filename suggests creation Project Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creationProofService.ts`; filename suggests creation Proof Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creatorAnalytics.ts`; filename suggests creator Analytics. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creatorTools.ts`; filename suggests creator Tools. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/creatorVaultOvernightRevenue.ts`; filename suggests creator Vault Overnight Revenue. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/culturalVoiceService.ts`; filename suggests cultural Voice Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/dayShiftDoctor.ts`; filename suggests day Shift Doctor. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanKingcamPerformerWorkerProvisioner.ts`; filename suggests digital Ocean Kingcam Performer Worker Provisioner. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanKingcamRecoveryAuditService.ts`; filename suggests digital Ocean Kingcam Recovery Audit Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanVaceAutomationService.ts`; filename suggests digital Ocean Vace Automation Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanVaceProvisioningService.ts`; filename suggests digital Ocean Vace Provisioning Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanVaceWorkerProvisioner.ts`; filename suggests digital Ocean Vace Worker Provisioner. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/digitalOceanWanProofWorkerProvisioner.ts`; filename suggests digital Ocean Wan Proof Worker Provisioner. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/distributionEngineService.ts`; filename suggests distribution Engine Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/economic/fepl.ts`; filename suggests fepl. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/economic/omegaFailsafe.ts`; filename suggests omega Failsafe. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/economic/zeroBillingProtection.ts`; filename suggests zero Billing Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/emmaNetwork.ts`; filename suggests emma Network. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/emmaNetworkHierarchy.ts`; filename suggests emma Network Hierarchy. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/gaming/gaming.ts`; filename suggests gaming. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/governedKingcamIdentityService.ts`; filename suggests governed Kingcam Identity Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/governedPolloService.ts`; filename suggests governed Pollo Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/hollywoodReplacement.ts`; filename suggests hollywood Replacement. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/king/killSwitch.ts`; filename suggests kill Switch. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/king/kingOverride.ts`; filename suggests king Override. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamAI.ts`; filename suggests kingcam AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamCloneOperatingSystemService.ts`; filename suggests kingcam Clone Operating System Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamDemoEngine.ts`; filename suggests kingcam Demo Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamFullBodyPerformerService.ts`; filename suggests kingcam Full Body Performer Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamMediaFactory.ts`; filename suggests kingcam Media Factory. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamPerformerWorkerConnectionService.ts`; filename suggests kingcam Performer Worker Connection Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamScriptGenerator.ts`; filename suggests kingcam Script Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/kingcamSupremeSystemService.ts`; filename suggests kingcam Supreme System Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/localTrailerCut.ts`; filename suggests local Trailer Cut. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/manualPayRevenue.ts`; filename suggests manual Pay Revenue. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/marketplace/marketplace.ts`; filename suggests marketplace. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/mediaSession.ts`; filename suggests media Session. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/monetizationBundleService.ts`; filename suggests monetization Bundle Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/paymentRouter.ts`; filename suggests payment Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/payoutService.ts`; filename suggests payout Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/performanceFeedback.ts`; filename suggests performance Feedback. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaContinuityProviderContract.ts`; filename suggests persona Continuity Provider Contract. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaContinuitySubmissionGuard.ts`; filename suggests persona Continuity Submission Guard. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaContinuityWorker.ts`; filename suggests persona Continuity Worker. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaVaultContracts.ts`; filename suggests persona Vault Contracts. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaVaultService.ts`; filename suggests persona Vault Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/personaVideoProvider.ts`; filename suggests persona Video Provider. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/platformPosting.ts`; filename suggests platform Posting. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/podcastAnalytics.ts`; filename suggests podcast Analytics. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/podcastDistribution.ts`; filename suggests podcast Distribution. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/podcastManagement.ts`; filename suggests podcast Management. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/podcastMonetization.ts`; filename suggests podcast Monetization. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/polloCapabilityRegistryService.ts`; filename suggests pollo Capability Registry Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/polloEmergencyFreeze.ts`; filename suggests pollo Emergency Freeze. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/postScheduler.ts`; filename suggests post Scheduler. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/proofGate.ts`; filename suggests proof Gate. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/qualityGate.ts`; filename suggests quality Gate. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/realRenderEngine.ts`; filename suggests real Render Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/recruiterCommissions.ts`; filename suggests recruiter Commissions. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/renderGraph.ts`; filename suggests render Graph. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/safetyFeatures.ts`; filename suggests safety Features. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/sceneEnhancementService.ts`; filename suggests scene Enhancement Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/adOptimizer.ts`; filename suggests ad Optimizer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/adultSalesBot.ts`; filename suggests adult Sales Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/adultVerification.ts`; filename suggests adult Verification. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/aiBot.ts`; filename suggests ai Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/audioProcessing.ts`; filename suggests audio Processing. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/automatedDirectorService.ts`; filename suggests automated Director Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/checkoutBot.ts`; filename suggests checkout Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/commandHub.ts`; filename suggests command Hub. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/contentGenerationDemo.ts`; filename suggests content Generation Demo. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/contentOrchestrator.ts`; filename suggests content Orchestrator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/contentProtection.ts`; filename suggests content Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/contentScheduler.ts`; filename suggests content Scheduler. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/coursesServices/coursesServices.ts`; filename suggests courses Services. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/creatorAnalytics.ts`; filename suggests creator Analytics. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/creatorTools.ts`; filename suggests creator Tools. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/culturalVoiceService.ts`; filename suggests cultural Voice Service. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/dayShiftDoctor.ts`; filename suggests day Shift Doctor. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/economic/fepl.ts`; filename suggests fepl. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/economic/omegaFailsafe.ts`; filename suggests omega Failsafe. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/economic/zeroBillingProtection.ts`; filename suggests zero Billing Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/emmaNetwork.ts`; filename suggests emma Network. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/emmaNetworkHierarchy.ts`; filename suggests emma Network Hierarchy. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/gaming/gaming.ts`; filename suggests gaming. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/services/services/hollywoodReplacement.ts`; filename suggests hollywood Replacement. Purpose and runtime not individually reviewed.

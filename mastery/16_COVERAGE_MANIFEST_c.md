@@ -1,0 +1,167 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Enumerate every pinned tracked path with byte size and honest read status
+
+# Coverage manifest — pinned tree
+
+**FACT:** `2756` tracked blobs; `READ=1`, `PARTIAL=2421`, `UNREAD=334`. READ means entirely read; PARTIAL includes machine-scanned text and targeted extracts, not semantic reading; UNREAD includes 323 binary and 11 oversized files. Some source files have been read more than the minimum status states; conservative status avoids inventing a full read. The whole Platform Map was not read end-to-end.
+
+## Every tracked path
+
+Part 3 of 18.
+
+- **UNREAD** | 997621 bytes | `client/public/videos/creator-pages/ady-makeup-style-source.mp4` | binary; no semantic review
+- **UNREAD** | 9213168 bytes | `client/public/videos/creator-pages/ady-microlocs-source-h264.mp4` | binary; no semantic review
+- **UNREAD** | 1981661 bytes | `client/public/videos/creator-pages/ady-microlocs-source.mp4` | binary; no semantic review
+- **UNREAD** | 1773212 bytes | `client/public/videos/creator-pages/ady-personal-style-source.mp4` | binary; no semantic review
+- **UNREAD** | 2957991 bytes | `client/public/videos/creator-pages/biggest-b-abs-mirror-source.mp4` | binary; no semantic review
+- **UNREAD** | 10830848 bytes | `client/public/videos/creator-pages/biggest-b-dumbbell-core-source.mp4` | binary; no semantic review
+- **UNREAD** | 29222423 bytes | `client/public/videos/creator-pages/canisha-celebration-motion.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 23717952 bytes | `client/public/videos/creator-pages/canisha-live-stage.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 1492838 bytes | `client/public/videos/creator-pages/canisha-studio-teaser.mp4` | binary; no semantic review
+- **UNREAD** | 282488 bytes | `client/public/videos/creator-pages/delbania-salon-life.mp4` | binary; no semantic review
+- **UNREAD** | 14180123 bytes | `client/public/videos/creator-pages/diana-butterfly-balcony-source-h264.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 2212569 bytes | `client/public/videos/creator-pages/diana-city-style.mp4` | binary; no semantic review
+- **UNREAD** | 2480712 bytes | `client/public/videos/creator-pages/diana-porch-dance.mp4` | binary; no semantic review
+- **UNREAD** | 34164850 bytes | `client/public/videos/creator-pages/leslie-island-motion.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 7748364 bytes | `client/public/videos/creator-pages/leslie-nature-flow.mp4` | binary; no semantic review
+- **UNREAD** | 3169922 bytes | `client/public/videos/creator-pages/leslie-roses-lifestyle-source-h264.mp4` | binary; no semantic review
+- **UNREAD** | 1795925 bytes | `client/public/videos/creator-pages/leslie-roses-lifestyle-source.mp4` | binary; no semantic review
+- **UNREAD** | 3871714 bytes | `client/public/videos/creator-pages/leslie-social-presence-source-h264.mp4` | binary; no semantic review
+- **UNREAD** | 905192 bytes | `client/public/videos/creator-pages/leslie-social-presence-source.mp4` | binary; no semantic review
+- **UNREAD** | 1228886 bytes | `client/public/videos/creator-pages/leslie-studio-presence-source-h264.mp4` | binary; no semantic review
+- **UNREAD** | 768320 bytes | `client/public/videos/creator-pages/leslie-studio-presence-source.mp4` | binary; no semantic review
+- **UNREAD** | 18955352 bytes | `client/public/videos/creator-pages/leslie-travel-escape.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 6719385 bytes | `client/public/videos/creator-pages/maily-beauty-vlog.mp4` | binary; no semantic review
+- **UNREAD** | 413718 bytes | `client/public/videos/creator-pages/maily-close-social-source.mp4` | binary; no semantic review
+- **UNREAD** | 639503 bytes | `client/public/videos/creator-pages/maily-coastal-motion.mp4` | binary; no semantic review
+- **UNREAD** | 1798312 bytes | `client/public/videos/creator-pages/maily-event-unboxing-source.mp4` | binary; no semantic review
+- **UNREAD** | 29616240 bytes | `client/public/videos/creator-pages/maily-outdoor-routine-source-h264.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 7561311 bytes | `client/public/videos/creator-pages/maily-outdoor-routine-source.mp4` | binary; no semantic review
+- **UNREAD** | 22056001 bytes | `client/public/videos/creator-pages/maily-street-energy.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 9665211 bytes | `client/public/videos/creator-pages/maily-studio-beauty-source-h264.mp4` | binary; no semantic review
+- **UNREAD** | 2249716 bytes | `client/public/videos/creator-pages/maily-studio-beauty-source.mp4` | binary; no semantic review
+- **UNREAD** | 2200664 bytes | `client/public/videos/creator-pages/reshula-mirror-lifestyle.mp4` | binary; no semantic review
+- **UNREAD** | 21523339 bytes | `client/public/videos/creator-pages/reshula-solo-lifestyle-source-h264.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 6666448 bytes | `client/public/videos/creator-pages/reshula-solo-lifestyle-source.mp4` | binary; no semantic review
+- **UNREAD** | 11968969 bytes | `client/public/videos/kingcam-clone-1.mp4` | binary; no semantic review
+- **UNREAD** | 1666411 bytes | `client/public/videos/kingcam-clone-2.mp4` | binary; no semantic review
+- **UNREAD** | 10708544 bytes | `client/public/videos/kingcam-hero-cam.mp4` | binary; no semantic review
+- **UNREAD** | 3393200 bytes | `client/public/videos/kingcam-profile/kingcam-red-hat-reel.mp4` | binary; no semantic review
+- **UNREAD** | 1213364 bytes | `client/public/videos/owner-supplied/creator-spotlight-mirror.mp4` | binary; no semantic review
+- **UNREAD** | 4369209 bytes | `client/public/videos/owner-supplied/creator-spotlight-montage.mp4` | binary; no semantic review
+- **UNREAD** | 14671592 bytes | `client/public/videos/owner-supplied/reshula-tropical-motion-h264.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 17590411 bytes | `client/public/videos/owner-supplied/reshula-tropical-motion.mp4` | over 12 MB; no semantic review
+- **UNREAD** | 3843175 bytes | `client/public/videos/platform/challenge-bg.mp4` | binary; no semantic review
+- **UNREAD** | 5753525 bytes | `client/public/videos/platform/challenge-hero.mp4` | binary; no semantic review
+- **UNREAD** | 9351864 bytes | `client/public/videos/platform/clone-command-hero.mp4` | binary; no semantic review
+- **UNREAD** | 4887891 bytes | `client/public/videos/platform/dashboard-hero.mp4` | binary; no semantic review
+- **UNREAD** | 4703790 bytes | `client/public/videos/platform/marketplace-hero.mp4` | binary; no semantic review
+- **UNREAD** | 1593750 bytes | `client/public/videos/platform/vaultx-hero.mp4` | binary; no semantic review
+- **UNREAD** | 82125 bytes | `client/public/videos/vaultx-cinematic-trailer-poster.png` | binary; no semantic review
+- **UNREAD** | 2241191 bytes | `client/public/videos/vaultx-cinematic-trailer.mp4` | binary; no semantic review
+- **UNREAD** | 119315 bytes | `client/public/videos/vaultx-homepage-kingcam-trailer-poster.jpg` | binary; no semantic review
+- **UNREAD** | 11203486 bytes | `client/public/videos/vaultx-homepage-kingcam-trailer.mp4` | binary; no semantic review
+- **PARTIAL** | 87 bytes | `client/src/App.test-minimal.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 54807 bytes | `client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 39675 bytes | `client/src/App.tsx.bak_preimports` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 39693 bytes | `client/src/App.tsx.bak_preorphans` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 31792 bytes | `client/src/App.tsx.bak_prerestore` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2796 bytes | `client/src/_core/hooks/useAuth.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10901 bytes | `client/src/components/AIChatBox.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3807 bytes | `client/src/components/AgeGate.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7476 bytes | `client/src/components/AppHeader.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9960 bytes | `client/src/components/CreatorSourceVideoIntake.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17930 bytes | `client/src/components/DashboardLayout.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1628 bytes | `client/src/components/DashboardLayoutSkeleton.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 230 bytes | `client/src/components/DebugOverlay.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 263 bytes | `client/src/components/EmmaDilemmaCasePanel.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1375 bytes | `client/src/components/ErrorBoundary.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 263 bytes | `client/src/components/GettingStartedChecklist.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 18846 bytes | `client/src/components/KingCamPerformanceCapture.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 254 bytes | `client/src/components/KingCamTourWidget.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2482 bytes | `client/src/components/ManusDialog.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5259 bytes | `client/src/components/Map.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 26920 bytes | `client/src/components/MediaPicker.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8260 bytes | `client/src/components/MediaUpload.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 815 bytes | `client/src/components/StartTourButton.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 115 bytes | `client/src/components/TourEngine.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 22462 bytes | `client/src/components/TrailerDirectionPreview.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7872 bytes | `client/src/components/VisualCommandSurface.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 23269 bytes | `client/src/components/body-cinema/BodyCinemaHdReview.test.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 32041 bytes | `client/src/components/body-cinema/BodyCinemaHdReview.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 9566 bytes | `client/src/components/body-cinema/BodyDirectedDirector.test.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 65864 bytes | `client/src/components/body-cinema/BodyDirectedDirector.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 691 bytes | `client/src/components/feedback/EmptyState.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1380 bytes | `client/src/components/feedback/ErrorFallback.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 660 bytes | `client/src/components/feedback/LoadingSpinner.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 143 bytes | `client/src/components/feedback/index.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2048 bytes | `client/src/components/ui/accordion.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3866 bytes | `client/src/components/ui/alert-dialog.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1622 bytes | `client/src/components/ui/alert.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 269 bytes | `client/src/components/ui/aspect-ratio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1090 bytes | `client/src/components/ui/avatar.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1140 bytes | `client/src/components/ui/badge.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2371 bytes | `client/src/components/ui/breadcrumb.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2220 bytes | `client/src/components/ui/button-group.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2422 bytes | `client/src/components/ui/button.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7663 bytes | `client/src/components/ui/calendar.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1997 bytes | `client/src/components/ui/card.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5603 bytes | `client/src/components/ui/carousel.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10113 bytes | `client/src/components/ui/chart.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1218 bytes | `client/src/components/ui/checkbox.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 791 bytes | `client/src/components/ui/collapsible.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4838 bytes | `client/src/components/ui/command.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8284 bytes | `client/src/components/ui/context-menu.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6024 bytes | `client/src/components/ui/dialog.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4255 bytes | `client/src/components/ui/drawer.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8434 bytes | `client/src/components/ui/dropdown-menu.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2406 bytes | `client/src/components/ui/empty.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6057 bytes | `client/src/components/ui/field.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3801 bytes | `client/src/components/ui/form.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1525 bytes | `client/src/components/ui/hover-card.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5066 bytes | `client/src/components/ui/input-group.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2253 bytes | `client/src/components/ui/input-otp.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2728 bytes | `client/src/components/ui/input.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4513 bytes | `client/src/components/ui/item.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 866 bytes | `client/src/components/ui/kbd.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 602 bytes | `client/src/components/ui/label.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8405 bytes | `client/src/components/ui/menubar.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6680 bytes | `client/src/components/ui/navigation-menu.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2726 bytes | `client/src/components/ui/pagination.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1629 bytes | `client/src/components/ui/popover.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 731 bytes | `client/src/components/ui/progress.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1459 bytes | `client/src/components/ui/radio-group.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2023 bytes | `client/src/components/ui/resizable.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1637 bytes | `client/src/components/ui/scroll-area.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6297 bytes | `client/src/components/ui/select.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 690 bytes | `client/src/components/ui/separator.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4107 bytes | `client/src/components/ui/sheet.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 21947 bytes | `client/src/components/ui/sidebar.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 279 bytes | `client/src/components/ui/skeleton.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1988 bytes | `client/src/components/ui/slider.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 880 bytes | `client/src/components/ui/sonner.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 335 bytes | `client/src/components/ui/spinner.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1168 bytes | `client/src/components/ui/switch.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2859 bytes | `client/src/components/ui/table.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1963 bytes | `client/src/components/ui/tabs.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2613 bytes | `client/src/components/ui/textarea.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1936 bytes | `client/src/components/ui/toggle-group.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1563 bytes | `client/src/components/ui/toggle.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1886 bytes | `client/src/components/ui/tooltip.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6123 bytes | `client/src/components/vaultx/VaultXBrand.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10245 bytes | `client/src/components/video-studio/BrandOverlayTrack.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 21553 bytes | `client/src/components/video-studio/VideoStudioTimeline.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3961 bytes | `client/src/components/video-studio/__tests__/VideoStudioTimeline.test.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8231 bytes | `client/src/components/video-studio/audioBeatDetector.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1510 bytes | `client/src/components/video-studio/types.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1483 bytes | `client/src/components/videoeditor/ControlsPanel.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4679 bytes | `client/src/components/videoeditor/MediaPanel.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 26631 bytes | `client/src/components/videoeditor/Timeline.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4086 bytes | `client/src/components/videoeditor/VideoPreview.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 643 bytes | `client/src/const.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1188 bytes | `client/src/contexts/AuthContext.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12095 bytes | `client/src/contexts/CreatorModeContext.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 841 bytes | `client/src/contexts/GuidedModeContext.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1620 bytes | `client/src/contexts/ThemeContext.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 640 bytes | `client/src/hooks/use-toast.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2333 bytes | `client/src/hooks/useComposition.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 584 bytes | `client/src/hooks/useMobile.tsx` | static scan and/or bounded source excerpts; not full semantic read

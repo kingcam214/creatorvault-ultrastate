@@ -1,0 +1,204 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Index regex-identified page files and App route declarations
+
+# Client map — candidate inventory
+
+**FACT:** Regex found 326 page source files and 353 literal App route declarations. Counts include redirects and duplicate declarations; they do not measure separate products. Page topics are filename inferences; dynamic/indirect routing, reachability and production behavior are UNVERIFIED.
+
+Part 3 of 4.
+
+- **FACT — UNVERIFIED:** `client/src/pages/VideoStudioTimelinePage.tsx`; filename suggests Video Studio Timeline Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ViralOptimizerPage.tsx`; filename suggests Viral Optimizer Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VisualDna.test.ts`; filename suggests Visual Dna.test. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Waitlist.tsx`; filename suggests Waitlist. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/WhatsAppBotDashboard.tsx`; filename suggests Whats App Bot Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/WhatsAppContentGenerator.tsx`; filename suggests Whats App Content Generator. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/AderlyProfile.tsx`; filename suggests Aderly Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/AdultContent.tsx`; filename suggests Adult Content. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/CanishaProfile.tsx`; filename suggests Canisha Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/CreatorApplication.tsx`; filename suggests Creator Application. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/DelBaniaProfile.tsx`; filename suggests Del Bania Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/DianaProfile.tsx`; filename suggests Diana Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/EliteDancers.tsx`; filename suggests Elite Dancers. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/EmmaProfile.tsx`; filename suggests Emma Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/FanSubscription.tsx`; filename suggests Fan Subscription. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/FitnessGoddesses.tsx`; filename suggests Fitness Goddesses. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/LeslieProfile.tsx`; filename suggests Leslie Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/LifestyleGoddesses.tsx`; filename suggests Lifestyle Goddesses. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/LirysMissedRevenue.tsx`; filename suggests Lirys Missed Revenue. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/LirysProfile.tsx`; filename suggests Lirys Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/LuvRoxieProfile.tsx`; filename suggests Luv Roxie Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/MailyProfile.tsx`; filename suggests Maily Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/MarielkaProfile.tsx`; filename suggests Marielka Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/PoleArtists.tsx`; filename suggests Pole Artists. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/SubscribeSuccess.tsx`; filename suggests Subscribe Success. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/TheBiggestBProfile.tsx`; filename suggests The Biggest BProfile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/greatest-show/index.tsx`; filename suggests index. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/ChallengeStoryEngine.tsx`; filename suggests Challenge Story Engine. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/CloneCommand.tsx`; filename suggests Clone Command. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/CloneStudio.tsx`; filename suggests Clone Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/CloneTrainingLab.tsx`; filename suggests Clone Training Lab. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/KingCamGallery.tsx`; filename suggests King Cam Gallery. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/KingCamImport.tsx`; filename suggests King Cam Import. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/KingGemCenter.tsx`; filename suggests King Gem Center. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/LaunchCommandWrapper.tsx`; filename suggests Launch Command Wrapper. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/king/MediaVault.tsx`; filename suggests Media Vault. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/scripttovideo/ScriptDirectorPage.tsx`; filename suggests Script Director Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/tools/ViralOptimizer.tsx`; filename suggests Viral Optimizer. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/tools/ViralOptimizerV2.tsx`; filename suggests Viral Optimizer V2. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/videoeditor/VideoEditor.tsx`; filename suggests Video Editor. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/videoeditor/VideoEditorProjects.tsx`; filename suggests Video Editor Projects. Page purpose and mounting not individually verified.
+
+## Literal App route declarations
+
+- **FACT — UNVERIFIED:** `/` → component `Home` (`client/src/App.tsx:363`).
+- **FACT — UNVERIFIED:** `/__release` → component `ReleaseInfo` (`client/src/App.tsx:364`).
+- **FACT — UNVERIFIED:** `/login` → component `Login` (`client/src/App.tsx:365`).
+- **FACT — UNVERIFIED:** `/register` → redirect `/signup` (`client/src/App.tsx:366`).
+- **FACT — UNVERIFIED:** `/signup` → component `SignupPage` (`client/src/App.tsx:367`).
+- **FACT — UNVERIFIED:** `/waitlist` → component `Waitlist` (`client/src/App.tsx:368`).
+- **FACT — UNVERIFIED:** `/terms` → component `TermsPage` (`client/src/App.tsx:369`).
+- **FACT — UNVERIFIED:** `/privacy` → component `PrivacyPage` (`client/src/App.tsx:370`).
+- **FACT — UNVERIFIED:** `/dmca` → component `DmcaPage` (`client/src/App.tsx:371`).
+- **FACT — UNVERIFIED:** `/2257` → component `Statement2257Page` (`client/src/App.tsx:372`).
+- **FACT — UNVERIFIED:** `/dashboard` → component `CreatorHome` (`client/src/App.tsx:373`).
+- **FACT — UNVERIFIED:** `/operator` → component `OperatorDashboard` (`client/src/App.tsx:374`).
+- **FACT — UNVERIFIED:** `/flyer-generator` → redirect `/agents/motion-flyer-agent` (`client/src/App.tsx:375`).
+- **FACT — UNVERIFIED:** `/animated-flyer-studio` → redirect `/agents/motion-flyer-agent` (`client/src/App.tsx:376`).
+- **FACT — UNVERIFIED:** `/image-lab` → redirect `/king/content` (`client/src/App.tsx:377`).
+- **FACT — UNVERIFIED:** `/flyer-composer` → redirect `/agents/motion-flyer-agent` (`client/src/App.tsx:378`).
+- **FACT — UNVERIFIED:** `/flyer-design-studio` → redirect `/agents/motion-flyer-agent` (`client/src/App.tsx:379`).
+- **FACT — UNVERIFIED:** `/dayshift-doctor` → component `DayShiftDoctor` (`client/src/App.tsx:380`).
+- **FACT — UNVERIFIED:** `/nurse` → redirect `/dashboard` (`client/src/App.tsx:381`).
+- **FACT — UNVERIFIED:** `/design-department` → redirect `/king/content` (`client/src/App.tsx:382`).
+- **FACT — UNVERIFIED:** `/whatsapp-content` → component `WhatsAppContentGenerator` (`client/src/App.tsx:383`).
+- **FACT — UNVERIFIED:** `/king/whatsapp-bot` → component `WhatsAppBotDashboard` (`client/src/App.tsx:384`).
+- **FACT — UNVERIFIED:** `/studio-slots` → redirect `/creator/video-studio` (`client/src/App.tsx:385`).
+- **FACT — UNVERIFIED:** `/content-dashboard` → redirect `/king/media-vault` (`client/src/App.tsx:386`).
+- **FACT — UNVERIFIED:** `/monetization` → redirect `/creator/earnings` (`client/src/App.tsx:387`).
+- **FACT — UNVERIFIED:** `/lead-capture` → redirect `/dashboard` (`client/src/App.tsx:388`).
+- **FACT — UNVERIFIED:** `/analytics` → redirect `/dashboard` (`client/src/App.tsx:389`).
+- **FACT — UNVERIFIED:** `/marketplace` → component `Marketplace` (`client/src/App.tsx:390`).
+- **FACT — UNVERIFIED:** `/marketplace/create` → component `MarketplaceCreate` (`client/src/App.tsx:391`).
+- **FACT — UNVERIFIED:** `/marketplace/manage` → component `MarketplaceManage` (`client/src/App.tsx:392`).
+- **FACT — UNVERIFIED:** `/marketplace/analytics/:productId` → component `MarketplaceAnalytics` (`client/src/App.tsx:393`).
+- **FACT — UNVERIFIED:** `/marketplace/:productId` → component `MarketplaceProduct` (`client/src/App.tsx:394`).
+- **FACT — UNVERIFIED:** `/university` → component `University` (`client/src/App.tsx:395`).
+- **FACT — UNVERIFIED:** `/learn` → redirect `/` (`client/src/App.tsx:396`).
+- **FACT — UNVERIFIED:** `/king/script-writer` → component `KingCamScriptWriter` (`client/src/App.tsx:397`).
+- **FACT — UNVERIFIED:** `/king/engine` → redirect `/clone-empire-home` (`client/src/App.tsx:398`).
+- **FACT — UNVERIFIED:** `/emma-university` → redirect `/emma/network` (`client/src/App.tsx:399`).
+- **FACT — UNVERIFIED:** `/services` → component `Services` (`client/src/App.tsx:400`).
+- **FACT — UNVERIFIED:** `/creator/subscription-tiers` → component `CreatorSubscriptionTiers` (`client/src/App.tsx:401`).
+- **FACT — UNVERIFIED:** `/creator/:creatorId/protected-demo` → declaration only; action not extracted (`client/src/App.tsx:402`).
+- **FACT — UNVERIFIED:** `/my-subscriptions` → redirect `/creator/subscriptions` (`client/src/App.tsx:403`).
+- **FACT — UNVERIFIED:** `/creator` → redirect `/creator/video-studio` (`client/src/App.tsx:404`).
+- **FACT — UNVERIFIED:** `/creator/tools` → redirect `/creator/video-studio` (`client/src/App.tsx:405`).
+- **FACT — UNVERIFIED:** `/creator-tools` → redirect `/creator/video-studio` (`client/src/App.tsx:406`).
+- **FACT — UNVERIFIED:** `/creator/toolbox` → redirect `/creator/video-studio` (`client/src/App.tsx:407`).
+- **FACT — UNVERIFIED:** `/creator-toolbox` → redirect `/creator/video-studio` (`client/src/App.tsx:408`).
+- **FACT — UNVERIFIED:** `/creator/video-studio` → component `CreatorVideoStudio` (`client/src/App.tsx:409`).
+- **FACT — UNVERIFIED:** `/studio/video` → component `VideoStudioTimelinePage` (`client/src/App.tsx:410`).
+- **FACT — UNVERIFIED:** `/creator/caption-stage` → component `CaptionStage` (`client/src/App.tsx:411`).
+- **FACT — UNVERIFIED:** `/creator-video-studio` → redirect `/creator/video-studio` (`client/src/App.tsx:412`).
+- **FACT — UNVERIFIED:** `/creator/subscriptions` → component `CreatorSubscriptions` (`client/src/App.tsx:413`).
+- **FACT — UNVERIFIED:** `/creator/earnings` → component `CreatorEarnings` (`client/src/App.tsx:414`).
+- **FACT — UNVERIFIED:** `/creator/analytics` → component `CreatorAnalyticsDashboard` (`client/src/App.tsx:415`).
+- **FACT — UNVERIFIED:** `/creator-analytics` → component `CreatorAnalyticsDashboard` (`client/src/App.tsx:416`).
+- **FACT — UNVERIFIED:** `/tools/viral-optimizer` → component `ViralOptimizer` (`client/src/App.tsx:417`).
+- **FACT — UNVERIFIED:** `/ai-bot` → component `AIBot` (`client/src/App.tsx:418`).
+- **FACT — UNVERIFIED:** `/adult-sales-bot` → redirect `/dashboard` (`client/src/App.tsx:419`).
+- **FACT — UNVERIFIED:** `/creator-management` → component `CreatorManagement` (`client/src/App.tsx:420`).
+- **FACT — UNVERIFIED:** `/command-hub` → redirect `/dashboard` (`client/src/App.tsx:421`).
+- **FACT — UNVERIFIED:** `/command-center` → redirect `/dashboard` (`client/src/App.tsx:422`).
+- **FACT — UNVERIFIED:** `/onboard` → redirect `/creator/video-studio` (`client/src/App.tsx:423`).
+- **FACT — UNVERIFIED:** `/onboard/influencer` → redirect `/creator/video-studio` (`client/src/App.tsx:424`).
+- **FACT — UNVERIFIED:** `/onboard/creator` → redirect `/creator/video-studio` (`client/src/App.tsx:425`).
+- **FACT — UNVERIFIED:** `/influencer` → component `InfluencerDashboard` (`client/src/App.tsx:426`).
+- **FACT — UNVERIFIED:** `/social` → component `SocialHub` (`client/src/App.tsx:427`).
+- **FACT — UNVERIFIED:** `/social-hub` → component `SocialHub` (`client/src/App.tsx:428`).
+- **FACT — UNVERIFIED:** `/social-audit` → component `SocialHub` (`client/src/App.tsx:429`).
+- **FACT — UNVERIFIED:** `/social-autoposter` → component `SocialHub` (`client/src/App.tsx:430`).
+- **FACT — UNVERIFIED:** `/outreach` → component `OutreachCommandCenter` (`client/src/App.tsx:431`).
+- **FACT — UNVERIFIED:** `/vaultx-challenges` → redirect `/vault-x` (`client/src/App.tsx:432`).
+- **FACT — UNVERIFIED:** `/ai-agent-challenge` → component `ChallengeStoryEngine` (`client/src/App.tsx:433`).
+- **FACT — UNVERIFIED:** `/challenges` → component `ChallengeStoryEngine` (`client/src/App.tsx:434`).
+- **FACT — UNVERIFIED:** `/for-you` → component `ForYouFeed` (`client/src/App.tsx:435`).
+- **FACT — UNVERIFIED:** `/ai-chatter` → component `AIChatter` (`client/src/App.tsx:436`).
+- **FACT — UNVERIFIED:** `/vaultlive` → component `VaultLiveSimple` (`client/src/App.tsx:440`).
+- **FACT — UNVERIFIED:** `/vault-live` → component `VaultLiveSimple` (`client/src/App.tsx:441`).
+- **FACT — UNVERIFIED:** `/live` → component `BrowseLive` (`client/src/App.tsx:442`).
+- **FACT — UNVERIFIED:** `/stream/:id` → component `StreamView` (`client/src/App.tsx:443`).
+- **FACT — UNVERIFIED:** `/join-vaultlive` → component `JoinVaultLive` (`client/src/App.tsx:444`).
+- **FACT — UNVERIFIED:** `/control-room` → redirect `/dashboard` (`client/src/App.tsx:445`).
+- **FACT — UNVERIFIED:** `/subscribe/:creatorId` → component `FanSubscribe` (`client/src/App.tsx:446`).
+- **FACT — UNVERIFIED:** `/emma` → component `EmmaHome` (`client/src/App.tsx:447`).
+- **FACT — UNVERIFIED:** `/emma-empire` → component `EmmaEmpire` (`client/src/App.tsx:448`).
+- **FACT — UNVERIFIED:** `/chica` → component `ChicaCockpit` (`client/src/App.tsx:449`).
+- **FACT — UNVERIFIED:** `/emma/reset-dashboard` → redirect `/emma/network` (`client/src/App.tsx:450`).
+- **FACT — UNVERIFIED:** `/emma/reset` → redirect `/emma/network` (`client/src/App.tsx:451`).
+- **FACT — UNVERIFIED:** `/emma/network` → component `EmmaNetworkHome` (`client/src/App.tsx:452`).
+- **FACT — UNVERIFIED:** `/king` → redirect `/dashboard` (`client/src/App.tsx:453`).
+- **FACT — UNVERIFIED:** `/king/gem-center` → redirect `/king/content` (`client/src/App.tsx:454`).
+- **FACT — UNVERIFIED:** `/king/users` → component `KingUsers` (`client/src/App.tsx:455`).
+- **FACT — UNVERIFIED:** `/king/demos` → redirect `/king/content` (`client/src/App.tsx:456`).
+- **FACT — UNVERIFIED:** `/king/agent-live` → component `AgentLive` (`client/src/App.tsx:457`).
+- **FACT — UNVERIFIED:** `/king/presentation-builder` → redirect `/king/content` (`client/src/App.tsx:458`).
+- **FACT — UNVERIFIED:** `/presentation-builder` → redirect `/king/content` (`client/src/App.tsx:459`).
+- **FACT — UNVERIFIED:** `/king/telegram-hub` → component `TelegramMoneyHub` (`client/src/App.tsx:460`).
+- **FACT — UNVERIFIED:** `/telegram-hub` → component `TelegramMoneyHub` (`client/src/App.tsx:461`).
+- **FACT — UNVERIFIED:** `/king/backoffice` → redirect `/dashboard` (`client/src/App.tsx:462`).
+- **FACT — UNVERIFIED:** `/king/command-center` → redirect `/king/content` (`client/src/App.tsx:463`).
+- **FACT — UNVERIFIED:** `/king/episodes-3d` → redirect `/king/content` (`client/src/App.tsx:464`).
+- **FACT — UNVERIFIED:** `/king/empire-3d` → redirect `/dashboard` (`client/src/App.tsx:465`).
+- **FACT — UNVERIFIED:** `/king/connect-socials` → redirect `/social-hub` (`client/src/App.tsx:466`).
+- **FACT — UNVERIFIED:** `/king/vault-remix` → redirect `/king/content` (`client/src/App.tsx:467`).
+- **FACT — UNVERIFIED:** `/king/empire` → redirect `/dashboard` (`client/src/App.tsx:468`).
+- **FACT — UNVERIFIED:** `/king/money-mission` → component `KingMoneyMission` (`client/src/App.tsx:469`).
+- **FACT — UNVERIFIED:** `/king/life` → redirect `/dashboard` (`client/src/App.tsx:470`).
+- **FACT — UNVERIFIED:** `/agents` → component `AgentRoster` (`client/src/App.tsx:471`).
+- **FACT — UNVERIFIED:** `/hire` → component `AgentRoster` (`client/src/App.tsx:472`).
+- **FACT — UNVERIFIED:** `/king/emma` → redirect `/dashboard` (`client/src/App.tsx:473`).
+- **FACT — UNVERIFIED:** `/king/video-editor` → redirect `/vault-x/studio` (`client/src/App.tsx:474`).
+- **FACT — UNVERIFIED:** `/king/script-director` → component `ScriptDirectorPage` (`client/src/App.tsx:475`).
+- **FACT — UNVERIFIED:** `/king/import` → redirect `/king/media-vault` (`client/src/App.tsx:476`).
+- **FACT — UNVERIFIED:** `/king/gallery` → redirect `/king/media-vault` (`client/src/App.tsx:477`).
+- **FACT — UNVERIFIED:** `/king/music-composer` → redirect `/king/media-vault` (`client/src/App.tsx:478`).
+- **FACT — UNVERIFIED:** `/music-library` → redirect `/king/media-vault` (`client/src/App.tsx:479`).
+- **FACT — UNVERIFIED:** `/artist/storefront` → redirect `/creator/video-studio` (`client/src/App.tsx:480`).
+- **FACT — UNVERIFIED:** `/king/dubbing` → component `DubbingAI` (`client/src/App.tsx:481`).
+- **FACT — UNVERIFIED:** `/business-cards` → redirect `/king/content` (`client/src/App.tsx:482`).
+- **FACT — UNVERIFIED:** `/business-cards/editor` → redirect `/king/content` (`client/src/App.tsx:483`).
+- **FACT — UNVERIFIED:** `/business-cards/editor/:cardId` → redirect `/king/content` (`client/src/App.tsx:484`).
+- **FACT — UNVERIFIED:** `/business-cards/ai-designer` → redirect `/king/content` (`client/src/App.tsx:485`).
+- **FACT — UNVERIFIED:** `/king/hollywood-ai` → component `HollywoodReplacement` (`client/src/App.tsx:486`).
+- **FACT — UNVERIFIED:** `/king/platform-war-room` → redirect `/social-hub` (`client/src/App.tsx:487`).
+- **FACT — UNVERIFIED:** `/king/empire-verticals` → redirect `/dashboard` (`client/src/App.tsx:488`).
+- **FACT — UNVERIFIED:** `/king/video-editor/:projectId` → redirect `/vault-x/studio` (`client/src/App.tsx:489`).
+- **FACT — UNVERIFIED:** `/vault-pay` → redirect `/vault-x/studio` (`client/src/App.tsx:490`).
+- **FACT — UNVERIFIED:** `/hollywood-replacement` → component `HollywoodReplacement` (`client/src/App.tsx:491`).
+- **FACT — UNVERIFIED:** `/proof-gate` → redirect `/dashboard` (`client/src/App.tsx:492`).
+- **FACT — UNVERIFIED:** `/dominican` → component `DominicanSector` (`client/src/App.tsx:493`).
+- **FACT — UNVERIFIED:** `/guia` → component `GuiaCreador` (`client/src/App.tsx:494`).
+- **FACT — UNVERIFIED:** `/vault-guardian` → redirect `/vault-x` (`client/src/App.tsx:495`).
+- **FACT — UNVERIFIED:** `/vault-remix` → redirect `/vault-x/studio` (`client/src/App.tsx:496`).
+- **FACT — UNVERIFIED:** `/video-lab` → redirect `/creator/video-studio` (`client/src/App.tsx:497`).
+- **FACT — UNVERIFIED:** `/video-lab-pro` → redirect `/creator/video-studio` (`client/src/App.tsx:498`).
+- **FACT — UNVERIFIED:** `/video-studio` → redirect `/creator/video-studio` (`client/src/App.tsx:499`).
+- **FACT — UNVERIFIED:** `/video-production-studio` → redirect `/creator/video-studio` (`client/src/App.tsx:500`).
+- **FACT — UNVERIFIED:** `/vault-x` → component `VaultX` (`client/src/App.tsx:501`).
+- **FACT — UNVERIFIED:** `/culture-selection` → redirect `/dashboard` (`client/src/App.tsx:502`).
+- **FACT — UNVERIFIED:** `/thumbnail-generator` → redirect `/king/content` (`client/src/App.tsx:503`).
+- **FACT — UNVERIFIED:** `/admin/payouts` → component `AdminPayouts` (`client/src/App.tsx:504`).
+- **FACT — UNVERIFIED:** `/admin/manual-payments` → component `AdminManualPayments` (`client/src/App.tsx:505`).
+- **FACT — UNVERIFIED:** `/admin/tips` → component `AdminTips` (`client/src/App.tsx:506`).
+- **FACT — UNVERIFIED:** `/podcast-studio` → redirect `/king/media-vault` (`client/src/App.tsx:507`).
+- **FACT — UNVERIFIED:** `/podcasting` → redirect `/king/media-vault` (`client/src/App.tsx:508`).
+- **FACT — UNVERIFIED:** `/launch-trailer-studio` → redirect `/trailer-maker` (`client/src/App.tsx:509`).
+- **FACT — UNVERIFIED:** `/god-mode` → redirect `/king/content` (`client/src/App.tsx:510`).
+- **FACT — UNVERIFIED:** `/king/god-mode` → redirect `/king/content` (`client/src/App.tsx:511`).
+- **FACT — UNVERIFIED:** `/shows/:slug/episodes/:episodeId` → declaration only; action not extracted (`client/src/App.tsx:512`).
+- **FACT — UNVERIFIED:** `/shows/:slug` → component `ShowPage` (`client/src/App.tsx:513`).
+- **FACT — UNVERIFIED:** `/performance-insights` → component `PerformanceInsights` (`client/src/App.tsx:515`).
+- **FACT — UNVERIFIED:** `/live-demo` → redirect `/dashboard` (`client/src/App.tsx:516`).
+- **FACT — UNVERIFIED:** `/recruiter` → component `RecruiterDashboard` (`client/src/App.tsx:517`).
+- **FACT — UNVERIFIED:** `/payout-setup` → component `PayoutSetup` (`client/src/App.tsx:518`).

@@ -1,0 +1,163 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Enumerate every pinned tracked path with byte size and honest read status
+
+# Coverage manifest — pinned tree
+
+**FACT:** `2756` tracked blobs; `READ=1`, `PARTIAL=2421`, `UNREAD=334`. READ means entirely read; PARTIAL includes machine-scanned text and targeted extracts, not semantic reading; UNREAD includes 323 binary and 11 oversized files. Some source files have been read more than the minimum status states; conservative status avoids inventing a full read. The whole Platform Map was not read end-to-end.
+
+## Every tracked path
+
+Part 2 of 18.
+
+- **PARTIAL** | 12481 bytes | `audit-notes/social-platform-integration-architecture.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7576 bytes | `audit-notes/social-platform-official-doc-findings.md` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 50073 bytes | `backups/activation-war-room-20260509T123718Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17251 bytes | `backups/activation-war-room-20260509T123718Z/client/src/components/DashboardLayout.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44375 bytes | `backups/activation-war-room-20260509T123718Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 15037 bytes | `backups/cashloop-invariant/cashloop-invariant-check.pre-v2.20260508T233227Z.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 20861 bytes | `backups/cinematic_os_20260508_095529/client/src/pages/LaunchTrailerStudio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17457 bytes | `backups/cinematic_os_20260508_095529/server/routers/mediaAssets.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 20861 bytes | `backups/cinematic_os_20260508_095651/client/src/pages/LaunchTrailerStudio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17457 bytes | `backups/cinematic_os_20260508_095651/server/routers/mediaAssets.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 20861 bytes | `backups/cinematic_os_build_20260508_095909/client/src/pages/LaunchTrailerStudio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17457 bytes | `backups/cinematic_os_build_20260508_095909/server/routers/mediaAssets.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 49509 bytes | `backups/conversion-engine-20260509T075020Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 86857 bytes | `backups/conversion-engine-20260509T075020Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44129 bytes | `backups/conversion-engine-20260509T075020Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 49784 bytes | `backups/conversion-engine-20260509T075224Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 23590 bytes | `backups/conversion-engine-20260509T075224Z/client/src/pages/ConversionEngineCommandCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6616 bytes | `backups/conversion-engine-20260509T075224Z/drizzle/0018_creatorvault_conversion_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 95237 bytes | `backups/conversion-engine-20260509T075224Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44248 bytes | `backups/conversion-engine-20260509T075224Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 33625 bytes | `backups/conversion-engine-20260509T075224Z/server/routers/conversionEngineRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 49784 bytes | `backups/conversion-engine-20260509T075353Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 23590 bytes | `backups/conversion-engine-20260509T075353Z/client/src/pages/ConversionEngineCommandCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6616 bytes | `backups/conversion-engine-20260509T075353Z/drizzle/0018_creatorvault_conversion_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 95237 bytes | `backups/conversion-engine-20260509T075353Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44248 bytes | `backups/conversion-engine-20260509T075353Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 33625 bytes | `backups/conversion-engine-20260509T075353Z/server/routers/conversionEngineRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 49784 bytes | `backups/daily-revenue-engine-20260509T085024Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 95237 bytes | `backups/daily-revenue-engine-20260509T085024Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44248 bytes | `backups/daily-revenue-engine-20260509T085024Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 50073 bytes | `backups/daily-revenue-engine-20260509T090155Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 19727 bytes | `backups/daily-revenue-engine-20260509T090155Z/client/src/pages/DailyRevenueEngineCommandCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4598 bytes | `backups/daily-revenue-engine-20260509T090155Z/drizzle/0019_creatorvault_daily_revenue_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 101267 bytes | `backups/daily-revenue-engine-20260509T090155Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44375 bytes | `backups/daily-revenue-engine-20260509T090155Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 18357 bytes | `backups/daily-revenue-engine-20260509T090155Z/server/routers/dailyRevenueEngineRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 50073 bytes | `backups/daily-revenue-engine-20260509T090311Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 19727 bytes | `backups/daily-revenue-engine-20260509T090311Z/client/src/pages/DailyRevenueEngineCommandCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4598 bytes | `backups/daily-revenue-engine-20260509T090311Z/drizzle/0019_creatorvault_daily_revenue_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 101267 bytes | `backups/daily-revenue-engine-20260509T090311Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44375 bytes | `backups/daily-revenue-engine-20260509T090311Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 18357 bytes | `backups/daily-revenue-engine-20260509T090311Z/server/routers/dailyRevenueEngineRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 50073 bytes | `backups/daily-revenue-engine-20260509T090437Z/client/src/App.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 19727 bytes | `backups/daily-revenue-engine-20260509T090437Z/client/src/pages/DailyRevenueEngineCommandCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4598 bytes | `backups/daily-revenue-engine-20260509T090437Z/drizzle/0019_creatorvault_daily_revenue_engine.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 101267 bytes | `backups/daily-revenue-engine-20260509T090437Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44375 bytes | `backups/daily-revenue-engine-20260509T090437Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 18357 bytes | `backups/daily-revenue-engine-20260509T090437Z/server/routers/dailyRevenueEngineRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 248 bytes | `backups/phase6-revenue-offers-20260509T002128Z/CreatorPublicTiers.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5991 bytes | `backups/phase6-revenue-offers-20260509T002128Z/CreatorSubscriptionTiers.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 233 bytes | `backups/phase6-revenue-offers-20260509T002128Z/Subscriptions.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1219 bytes | `backups/recruiter-os-20260509T041023Z/client/index.html` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 84091 bytes | `backups/recruiter-os-20260509T041023Z/drizzle/schema.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5729 bytes | `backups/recruiter-os-20260509T041023Z/package.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 44030 bytes | `backups/recruiter-os-20260509T041023Z/server/routers.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1545 bytes | `backups/recruiter-os-20260509T041023Z/vite.config.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 16322 bytes | `backups/trailer-grounding-20260507_225708/LaunchTrailerStudio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6695 bytes | `backups/trailer-grounding-20260507_225708/mediaAssets.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14208 bytes | `backups/vaultx_paid_funnel_20260508T234133Z/server/_core/stripeWebhook.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 199390 bytes | `backups/vaultx_paid_funnel_20260508T234133Z/server/routers/vaultxRouter.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 522 bytes | `better-sqlite3-fix.patch` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 160 bytes | `build.sh` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 632 bytes | `build_vps.sh` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 309 bytes | `check-tables.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 135 bytes | `check_env.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 705 bytes | `client/index.html` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 0 bytes | `client/public/.gitkeep` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 1006025 bytes | `client/public/assets/final-drop.mp4` | binary; no semantic review
+- **UNREAD** | 985231 bytes | `client/public/assets/hero-transformation.mp4` | binary; no semantic review
+- **UNREAD** | 1218635 bytes | `client/public/assets/intelligence-overlay.mp4` | binary; no semantic review
+- **UNREAD** | 183009 bytes | `client/public/assets/kingcam-hero.jpg` | binary; no semantic review
+- **UNREAD** | 949478 bytes | `client/public/assets/preview-abs.mp4` | binary; no semantic review
+- **UNREAD** | 2734787 bytes | `client/public/assets/preview-arch.mp4` | binary; no semantic review
+- **UNREAD** | 2591944 bytes | `client/public/assets/preview-back.mp4` | binary; no semantic review
+- **UNREAD** | 981200 bytes | `client/public/assets/preview-curves-360.mp4` | binary; no semantic review
+- **UNREAD** | 968819 bytes | `client/public/assets/preview-decollete.mp4` | binary; no semantic review
+- **UNREAD** | 1056851 bytes | `client/public/assets/preview-hips.mp4` | binary; no semantic review
+- **UNREAD** | 1070235 bytes | `client/public/assets/preview-legs.mp4` | binary; no semantic review
+- **UNREAD** | 1082509 bytes | `client/public/assets/preview-lower-back.mp4` | binary; no semantic review
+- **UNREAD** | 950804 bytes | `client/public/assets/preview-mirror.mp4` | binary; no semantic review
+- **UNREAD** | 985836 bytes | `client/public/assets/preview-silhouette.mp4` | binary; no semantic review
+- **UNREAD** | 986857 bytes | `client/public/assets/preview-thigh.mp4` | binary; no semantic review
+- **UNREAD** | 976281 bytes | `client/public/assets/preview-waist.mp4` | binary; no semantic review
+- **UNREAD** | 448 bytes | `client/public/favicon.ico` | binary; no semantic review
+- **UNREAD** | 15832 bytes | `client/public/fonts/08e268f050baed80.woff2` | binary; no semantic review
+- **UNREAD** | 18228 bytes | `client/public/fonts/3bfe4586eb9a33ec.woff2` | binary; no semantic review
+- **UNREAD** | 15808 bytes | `client/public/fonts/3d1febe5209a9a87.woff2` | binary; no semantic review
+- **UNREAD** | 7332 bytes | `client/public/fonts/59802b9ab070b846.woff2` | binary; no semantic review
+- **UNREAD** | 7272 bytes | `client/public/fonts/63296b0a0d86c514.woff2` | binary; no semantic review
+- **UNREAD** | 36932 bytes | `client/public/fonts/713ca32c3c8b2ada.woff2` | binary; no semantic review
+- **UNREAD** | 8928 bytes | `client/public/fonts/7b03e2b3eb91c069.woff2` | binary; no semantic review
+- **UNREAD** | 16520 bytes | `client/public/fonts/b978e4a38f40204c.woff2` | binary; no semantic review
+- **PARTIAL** | 4336 bytes | `client/public/fonts/bebasneue-OFL.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 16724 bytes | `client/public/fonts/ca181a34b6a22c64.woff2` | binary; no semantic review
+- **PARTIAL** | 4388 bytes | `client/public/fonts/dmsans-OFL.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 13768 bytes | `client/public/fonts/f68f7fa97d7cca14.woff2` | binary; no semantic review
+- **PARTIAL** | 2703 bytes | `client/public/fonts/font-source-manifest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4391 bytes | `client/public/fonts/spacemono-OFL.txt` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6792 bytes | `client/public/fonts/visual-dna-fonts.css` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 65260 bytes | `client/public/images/clone-ambassador.webp` | binary; no semantic review
+- **UNREAD** | 24505 bytes | `client/public/images/creator-pages/aderly-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 79072 bytes | `client/public/images/creator-pages/ady-personal-style-hero-poster.jpg` | binary; no semantic review
+- **UNREAD** | 29221 bytes | `client/public/images/creator-pages/biggest-b-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 105945 bytes | `client/public/images/creator-pages/diana-butterfly-balcony-poster.jpg` | binary; no semantic review
+- **UNREAD** | 42367 bytes | `client/public/images/creator-pages/diana-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 374663 bytes | `client/public/images/creator-pages/leslie-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 142117 bytes | `client/public/images/creator-pages/leslie-social-presence-poster.jpg` | binary; no semantic review
+- **UNREAD** | 113607 bytes | `client/public/images/creator-pages/maily-outdoor-routine-hero-poster.jpg` | binary; no semantic review
+- **UNREAD** | 87392 bytes | `client/public/images/creator-pages/maily-outdoor-routine-poster.jpg` | binary; no semantic review
+- **UNREAD** | 72830 bytes | `client/public/images/creator-pages/maily-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 36356 bytes | `client/public/images/creator-pages/reshula-public-source.jpg` | binary; no semantic review
+- **UNREAD** | 100579 bytes | `client/public/images/home/luxury-gold-room-demo-poster.jpg` | binary; no semantic review
+- **UNREAD** | 95542 bytes | `client/public/images/kingcam-profile/kingcam-crown-hall.webp` | binary; no semantic review
+- **UNREAD** | 1161065 bytes | `client/public/images/kingcam-profile/kingcam-crown-lounge-reference.png` | binary; no semantic review
+- **UNREAD** | 53824 bytes | `client/public/images/kingcam-profile/kingcam-crown-lounge.webp` | binary; no semantic review
+- **UNREAD** | 110600 bytes | `client/public/images/platform/body-cinema-feature-proof.webp` | binary; no semantic review
+- **UNREAD** | 110600 bytes | `client/public/images/platform/body-cinema-hero.webp` | binary; no semantic review
+- **UNREAD** | 86420 bytes | `client/public/images/platform/challenge-bg.webp` | binary; no semantic review
+- **UNREAD** | 84306 bytes | `client/public/images/platform/clone-command-ambient.webp` | binary; no semantic review
+- **UNREAD** | 18654 bytes | `client/public/images/platform/clone-scenario-jet.webp` | binary; no semantic review
+- **UNREAD** | 23008 bytes | `client/public/images/platform/clone-scenario-penthouse.webp` | binary; no semantic review
+- **UNREAD** | 19224 bytes | `client/public/images/platform/clone-scenario-street.webp` | binary; no semantic review
+- **UNREAD** | 20608 bytes | `client/public/images/platform/clone-scenario-throne.webp` | binary; no semantic review
+- **UNREAD** | 20360 bytes | `client/public/images/platform/clone-scenario-vault.webp` | binary; no semantic review
+- **UNREAD** | 21272 bytes | `client/public/images/platform/clone-scenario-yacht.webp` | binary; no semantic review
+- **UNREAD** | 81296 bytes | `client/public/images/platform/dashboard-ambient.webp` | binary; no semantic review
+- **UNREAD** | 42440 bytes | `client/public/images/platform/dashboard-empty-state.webp` | binary; no semantic review
+- **UNREAD** | 59968 bytes | `client/public/images/platform/editor-hero.webp` | binary; no semantic review
+- **UNREAD** | 59396 bytes | `client/public/images/platform/marketplace-hero.webp` | binary; no semantic review
+- **UNREAD** | 93350 bytes | `client/public/images/platform/studio-hero.webp` | binary; no semantic review
+- **UNREAD** | 38548 bytes | `client/public/images/platform/vaultx-feature-distribution.webp` | binary; no semantic review
+- **UNREAD** | 36736 bytes | `client/public/images/platform/vaultx-feature-ppv.webp` | binary; no semantic review
+- **UNREAD** | 37878 bytes | `client/public/images/platform/vaultx-feature-teaser.webp` | binary; no semantic review
+- **UNREAD** | 90376 bytes | `client/public/images/platform/vaultx-hero.webp` | binary; no semantic review
+- **UNREAD** | 1783071 bytes | `client/public/images/reel/reel-ai-portrait.png` | binary; no semantic review
+- **UNREAD** | 1957865 bytes | `client/public/images/reel/reel-apparel-drop.png` | binary; no semantic review
+- **UNREAD** | 1681790 bytes | `client/public/images/reel/reel-cinematic-trailer.png` | binary; no semantic review
+- **UNREAD** | 1729534 bytes | `client/public/images/reel/reel-creator-promo.png` | binary; no semantic review
+- **UNREAD** | 1522746 bytes | `client/public/images/reel/reel-music-video.png` | binary; no semantic review
+- **UNREAD** | 1501629 bytes | `client/public/images/reel/reel-podcast-clip.png` | binary; no semantic review
+- **UNREAD** | 1958092 bytes | `client/public/images/reel/reel-product-drop.png` | binary; no semantic review
+- **UNREAD** | 4150900 bytes | `client/public/images/vaultx/vaultx-business-presenter-hero.png` | binary; no semantic review
+- **UNREAD** | 1624406 bytes | `client/public/images/vaultx/vaultx-business-presenter-mobile.png` | binary; no semantic review
+- **UNREAD** | 97211 bytes | `client/public/logo-black.png` | binary; no semantic review
+- **UNREAD** | 292594 bytes | `client/public/logo-white.png` | binary; no semantic review
+- **PARTIAL** | 16269 bytes | `client/public/manus-routes.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 21 bytes | `client/public/release.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1008 bytes | `client/public/uploads/vaultx/homepage-trailer/platform_native_pollo_kling3_2026-06-09T12-46-40-227Z.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1008 bytes | `client/public/uploads/vaultx/homepage-trailer/platform_native_pollo_kling3_latest.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 7605146 bytes | `client/public/uploads/vaultx/homepage-trailer/platform_native_pollo_kling3_latest.mp4` | binary; no semantic review
+- **PARTIAL** | 1801 bytes | `client/public/uploads/vaultx/homepage-trailer/vaultx_homepage_kingcam_trailer_provenance.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 1773212 bytes | `client/public/videos/creator-pages/aderly-follow-me.mp4` | binary; no semantic review
+- **UNREAD** | 3199354 bytes | `client/public/videos/creator-pages/ady-makeup-style-source-h264.mp4` | binary; no semantic review

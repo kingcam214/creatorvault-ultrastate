@@ -1,0 +1,153 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Index regex-identified server router and service paths
+
+# Server map — candidate inventory
+
+**FACT:** Filename-based inventory found 284 non-test router source paths and 231 non-test service source paths at the pinned tree. This is not a parser-complete server map; other directories, generated code and dynamic registration can be missed. A filename suggests a topic, not a verified purpose or reachable RPC. See 03 and 11 for specifically traced evidence.
+
+Part 1 of 4.
+
+- **FACT — UNVERIFIED:** `server/routers/activationWarRoomRouter.ts`; filename suggests activation War Room Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aderlyRouter.ts`; filename suggests aderly Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/adminRouter.ts`; filename suggests admin Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/adultSalesBot.ts`; filename suggests adult Sales Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/adultVerification.ts`; filename suggests adult Verification. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/agentExecutorRouter.ts`; filename suggests agent Executor Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/agentOrchestratorRouter.ts`; filename suggests agent Orchestrator Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/agentTelemetryRouter.ts`; filename suggests agent Telemetry Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/agentTracker.ts`; filename suggests agent Tracker. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiAffiliateOptimizer.ts`; filename suggests ai Affiliate Optimizer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiAudienceClone.ts`; filename suggests ai Audience Clone. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiBot.ts`; filename suggests ai Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiChatterRouter.ts`; filename suggests ai Chatter Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiCloneArmy.ts`; filename suggests ai Clone Army. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiContentDirector.ts`; filename suggests ai Content Director. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiContentImport.ts`; filename suggests ai Content Import. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiDealCloser.ts`; filename suggests ai Deal Closer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiEmpireOrchestrator.ts`; filename suggests ai Empire Orchestrator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiEmpireRouter.ts`; filename suggests ai Empire Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiEngagementMultiplier.ts`; filename suggests ai Engagement Multiplier. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiMonetizationHunter.ts`; filename suggests ai Monetization Hunter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiOnboardingAssistant.ts`; filename suggests ai Onboarding Assistant. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiOnboardingConcierge.ts`; filename suggests ai Onboarding Concierge. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiPlatformDominator.ts`; filename suggests ai Platform Dominator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiRevenueOptimizer.ts`; filename suggests ai Revenue Optimizer. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiRevenueTracker.ts`; filename suggests ai Revenue Tracker. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiScriptSurgeon.ts`; filename suggests ai Script Surgeon. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiTrendProphet.ts`; filename suggests ai Trend Prophet. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/aiVideoDirector.ts`; filename suggests ai Video Director. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/analytics.ts`; filename suggests analytics. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/animatedFlyerRouter.ts`; filename suggests animated Flyer Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/apparelRouter.ts`; filename suggests apparel Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/appleQRouter.ts`; filename suggests apple QRouter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/artistMusic.ts`; filename suggests artist Music. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/audioIntelligenceRouter.ts`; filename suggests audio Intelligence Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/autoCreditRepairExecutor.ts`; filename suggests auto Credit Repair Executor. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/autoHousingFinder.ts`; filename suggests auto Housing Finder. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/automatedDirectorRouter.ts`; filename suggests automated Director Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/batchGeneration.ts`; filename suggests batch Generation. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/bodyCinemaAttestationRouter.ts`; filename suggests body Cinema Attestation Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/bodyCinemaCandidateLifecycleRouter.ts`; filename suggests body Cinema Candidate Lifecycle Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/bodyCinemaCandidatePlayback.ts`; filename suggests body Cinema Candidate Playback. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/bodyCinemaRouter.ts`; filename suggests body Cinema Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/botMonetization.ts`; filename suggests bot Monetization. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandCoordination.ts`; filename suggests brand Coordination. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandDNARouter.ts`; filename suggests brand DNARouter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandDealEmailAutomation.ts`; filename suggests brand Deal Email Automation. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandDealsRouter.ts`; filename suggests brand Deals Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandEngine.ts`; filename suggests brand Engine. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brandExtraction.ts`; filename suggests brand Extraction. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/brollGenerator.ts`; filename suggests broll Generator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/businessCardsRouter.ts`; filename suggests business Cards Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/campaignRouter.ts`; filename suggests campaign Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/campaignVisualRouter.ts`; filename suggests campaign Visual Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/captionStageRouter.ts`; filename suggests caption Stage Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/categoryCreator.ts`; filename suggests category Creator. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/challengeAutomationRouter.ts`; filename suggests challenge Automation Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/channelsRouter.ts`; filename suggests channels Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/checkoutBot.ts`; filename suggests checkout Bot. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/chicaCockpitRouter.ts`; filename suggests chica Cockpit Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/chicaFunnelRouter.ts`; filename suggests chica Funnel Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/chicasEmpireRouter.ts`; filename suggests chicas Empire Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/chuuchMembersRouter.ts`; filename suggests chuuch Members Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneCommandRouter.ts`; filename suggests clone Command Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneEmpireRouter.ts`; filename suggests clone Empire Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneEngineRouter.ts`; filename suggests clone Engine Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneLabRouter.ts`; filename suggests clone Lab Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/clonePassportRouter.ts`; filename suggests clone Passport Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneSuccessSystem.ts`; filename suggests clone Success System. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneToursRouter.ts`; filename suggests clone Tours Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/cloneTrainingLabRouter.ts`; filename suggests clone Training Lab Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/collabAI.ts`; filename suggests collab AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/commandHub.ts`; filename suggests command Hub. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/commandHubV2Router.ts`; filename suggests command Hub V2Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/commentRouter.ts`; filename suggests comment Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/competitorIntelRouter.ts`; filename suggests competitor Intel Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/complianceRouter.ts`; filename suggests compliance Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/contentCommandRouter.ts`; filename suggests content Command Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/contentProtection.ts`; filename suggests content Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/contentRepurposing.ts`; filename suggests content Repurposing. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/conversionEngineRouter.ts`; filename suggests conversion Engine Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/courseVideoRouter.ts`; filename suggests course Video Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creationDirectorRouter.ts`; filename suggests creation Director Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creationProjectsRouter.ts`; filename suggests creation Projects Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creationProofRouter.ts`; filename suggests creation Proof Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creatorOutreachRouter.ts`; filename suggests creator Outreach Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creatorTools.ts`; filename suggests creator Tools. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creatorVideoEditorRouter.ts`; filename suggests creator Video Editor Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/creatorWorkspace.ts`; filename suggests creator Workspace. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/crossVerticalMarketplace.ts`; filename suggests cross Vertical Marketplace. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/culturalRouter.ts`; filename suggests cultural Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/dailyRevenueEngineRouter.ts`; filename suggests daily Revenue Engine Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/dancerOnboardingRouter.ts`; filename suggests dancer Onboarding Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/dayShiftDoctor.ts`; filename suggests day Shift Doctor. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/demos.ts`; filename suggests demos. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/designDepartment.ts`; filename suggests design Department. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/designDepartmentWeaponized.ts`; filename suggests design Department Weaponized. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/designImagePilotRouter.ts`; filename suggests design Image Pilot Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/designerOSRouter.ts`; filename suggests designer OSRouter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/devguardian-router.ts`; filename suggests devguardian router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/distributionRouter.ts`; filename suggests distribution Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/dubbingAI.ts`; filename suggests dubbing AI. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/economicProtection.ts`; filename suggests economic Protection. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaCaseStudyRouter.ts`; filename suggests emma Case Study Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaContentRouter.ts`; filename suggests emma Content Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaDashboardRouter.ts`; filename suggests emma Dashboard Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaLeadsRouter.ts`; filename suggests emma Leads Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaNetwork.ts`; filename suggests emma Network. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaOsRouter.ts`; filename suggests emma Os Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaPaymentsRouter.ts`; filename suggests emma Payments Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/emmaVoiceRouter.ts`; filename suggests emma Voice Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/empireAgents.ts`; filename suggests empire Agents. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/empireBrain.ts`; filename suggests empire Brain. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/empireBrainIntegrationRouter.ts`; filename suggests empire Brain Integration Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/empireState.ts`; filename suggests empire State. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/empireWeeklyBriefRouter.ts`; filename suggests empire Weekly Brief Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/eventBus.ts`; filename suggests event Bus. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/exploreRouter.ts`; filename suggests explore Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/flyerAnalyticsRouter.ts`; filename suggests flyer Analytics Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/flyerBatchExportRouter.ts`; filename suggests flyer Batch Export Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/flyerComposerRouter.ts`; filename suggests flyer Composer Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/flyerGeneratorEnhanced.ts`; filename suggests flyer Generator Enhanced. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/flyerStudioV2Router.ts`; filename suggests flyer Studio V2Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/followRouter.ts`; filename suggests follow Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/gemEngineRouter.ts`; filename suggests gem Engine Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/godModeRouter.ts`; filename suggests god Mode Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/governedKingcamIdentityRouter.ts`; filename suggests governed Kingcam Identity Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/governedPolloRouter.ts`; filename suggests governed Pollo Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/grants/autoGrantApplicatorRouter.ts`; filename suggests auto Grant Applicator Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/greatest-show.ts`; filename suggests greatest show. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/greatestShowStudioRouter.ts`; filename suggests greatest Show Studio Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/guidedModeRouter.ts`; filename suggests guided Mode Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/hollywoodProductionRouter.ts`; filename suggests hollywood Production Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/hollywoodReplacement.ts`; filename suggests hollywood Replacement. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/hollywoodReplacementRouter.ts`; filename suggests hollywood Replacement Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/homepageMotionPilotRouter.ts`; filename suggests homepage Motion Pilot Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/imageLabRouter.ts`; filename suggests image Lab Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingAuthority.ts`; filename suggests king Authority. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingLifeRouter.ts`; filename suggests king Life Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingWorld3DRouter.ts`; filename suggests king World3DRouter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingcamAIRouter.ts`; filename suggests kingcam AIRouter. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingcamBrainRouter.ts`; filename suggests kingcam Brain Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingcamCategoryCreating.ts`; filename suggests kingcam Category Creating. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingcamCloneOperatingSystemRouter.ts`; filename suggests kingcam Clone Operating System Router. Purpose and runtime not individually reviewed.
+- **FACT — UNVERIFIED:** `server/routers/kingcamCloneRouter.ts`; filename suggests kingcam Clone Router. Purpose and runtime not individually reviewed.

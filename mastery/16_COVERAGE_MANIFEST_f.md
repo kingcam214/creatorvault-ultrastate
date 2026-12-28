@@ -1,0 +1,171 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Enumerate every pinned tracked path with byte size and honest read status
+
+# Coverage manifest — pinned tree
+
+**FACT:** `2756` tracked blobs; `READ=1`, `PARTIAL=2421`, `UNREAD=334`. READ means entirely read; PARTIAL includes machine-scanned text and targeted extracts, not semantic reading; UNREAD includes 323 binary and 11 oversized files. Some source files have been read more than the minimum status states; conservative status avoids inventing a full read. The whole Platform Map was not read end-to-end.
+
+## Every tracked path
+
+Part 6 of 18.
+
+- **PARTIAL** | 41894 bytes | `client/src/pages/greatest-show/EmmaProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14947 bytes | `client/src/pages/greatest-show/FanSubscription.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14063 bytes | `client/src/pages/greatest-show/FitnessGoddesses.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 46361 bytes | `client/src/pages/greatest-show/LeslieProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14129 bytes | `client/src/pages/greatest-show/LifestyleGoddesses.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17264 bytes | `client/src/pages/greatest-show/LirysMissedRevenue.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 43056 bytes | `client/src/pages/greatest-show/LirysProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 42732 bytes | `client/src/pages/greatest-show/LuvRoxieProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 18232 bytes | `client/src/pages/greatest-show/MailyProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 246 bytes | `client/src/pages/greatest-show/MarielkaProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 13683 bytes | `client/src/pages/greatest-show/PoleArtists.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 287 bytes | `client/src/pages/greatest-show/SubscribeSuccess.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 41118 bytes | `client/src/pages/greatest-show/TheBiggestBProfile.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 38532 bytes | `client/src/pages/greatest-show/index.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24626 bytes | `client/src/pages/king/ChallengeStoryEngine.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 46875 bytes | `client/src/pages/king/CloneCommand.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12880 bytes | `client/src/pages/king/CloneStudio.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 50988 bytes | `client/src/pages/king/CloneTrainingLab.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5606 bytes | `client/src/pages/king/KingCamGallery.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 235 bytes | `client/src/pages/king/KingCamImport.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 235 bytes | `client/src/pages/king/KingGemCenter.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 233 bytes | `client/src/pages/king/LaunchCommandWrapper.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 7974 bytes | `client/src/pages/king/MediaVault.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8974 bytes | `client/src/pages/scripttovideo/ScriptDirectorPage.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 17329 bytes | `client/src/pages/tools/ViralOptimizer.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 237 bytes | `client/src/pages/tools/ViralOptimizerV2.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 221 bytes | `client/src/pages/videoeditor/VideoEditor.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 246 bytes | `client/src/pages/videoeditor/VideoEditorProjects.tsx` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5730 bytes | `clone_training_migration.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 415 bytes | `components.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1741 bytes | `creatorvault_disable_3usd_proof_tier.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8865 bytes | `creatorvault_operational_media_os_proof_runner.ts` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 89581 bytes | `creatorvault_operator_command_map_scroll.html` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1867 bytes | `creatorvault_phase1_tier_audit.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 11028 bytes | `creatorvault_verify_3usd_payment.mjs` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8455 bytes | `db/migrations/loyalty_schema.sql` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1009 bytes | `deploy.sh` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 1603 bytes | `deploy_work_to_prod.sh` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2657351 bytes | `dist.old/index.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 0 bytes | `dist.old/public/.gitkeep` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 183009 bytes | `dist.old/public/assets/kingcam-hero.jpg` | binary; no semantic review
+- **UNREAD** | 448 bytes | `dist.old/public/favicon.ico` | binary; no semantic review
+- **UNREAD** | 65260 bytes | `dist.old/public/images/clone-ambassador.webp` | binary; no semantic review
+- **UNREAD** | 1783071 bytes | `dist.old/public/images/reel/reel-ai-portrait.png` | binary; no semantic review
+- **UNREAD** | 1957865 bytes | `dist.old/public/images/reel/reel-apparel-drop.png` | binary; no semantic review
+- **UNREAD** | 1681790 bytes | `dist.old/public/images/reel/reel-cinematic-trailer.png` | binary; no semantic review
+- **UNREAD** | 1729534 bytes | `dist.old/public/images/reel/reel-creator-promo.png` | binary; no semantic review
+- **UNREAD** | 1522746 bytes | `dist.old/public/images/reel/reel-music-video.png` | binary; no semantic review
+- **UNREAD** | 1501629 bytes | `dist.old/public/images/reel/reel-podcast-clip.png` | binary; no semantic review
+- **UNREAD** | 1958092 bytes | `dist.old/public/images/reel/reel-product-drop.png` | binary; no semantic review
+- **UNREAD** | 4150900 bytes | `dist.old/public/images/vaultx/vaultx-business-presenter-hero.png` | binary; no semantic review
+- **UNREAD** | 1624406 bytes | `dist.old/public/images/vaultx/vaultx-business-presenter-mobile.png` | binary; no semantic review
+- **UNREAD** | 97211 bytes | `dist.old/public/logo-black.png` | binary; no semantic review
+- **UNREAD** | 292594 bytes | `dist.old/public/logo-white.png` | binary; no semantic review
+- **PARTIAL** | 1194 bytes | `dist.old/public/uploads/vaultx/homepage-trailer/vaultx_homepage_kingcam_trailer_provenance.json` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 82125 bytes | `dist.old/public/videos/vaultx-cinematic-trailer-poster.png` | binary; no semantic review
+- **UNREAD** | 142105 bytes | `dist.old/public/videos/vaultx-homepage-kingcam-trailer-poster.jpg` | binary; no semantic review
+- **PARTIAL** | 559 bytes | `dist.old/release.json` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 142 bytes | `dist.prev/__release` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2707767 bytes | `dist.prev/index.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 0 bytes | `dist.prev/public/.gitkeep` | static scan and/or bounded source excerpts; not full semantic read
+- **UNREAD** | 28076 bytes | `dist.prev/public/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2` | binary; no semantic review
+- **UNREAD** | 33516 bytes | `dist.prev/public/assets/KaTeX_AMS-Regular-DMm9YOAa.woff` | binary; no semantic review
+- **UNREAD** | 63632 bytes | `dist.prev/public/assets/KaTeX_AMS-Regular-DRggAlZN.ttf` | binary; no semantic review
+- **UNREAD** | 12368 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf` | binary; no semantic review
+- **UNREAD** | 7716 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff` | binary; no semantic review
+- **UNREAD** | 6912 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2` | binary; no semantic review
+- **UNREAD** | 7656 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff` | binary; no semantic review
+- **UNREAD** | 6908 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2` | binary; no semantic review
+- **UNREAD** | 12344 bytes | `dist.prev/public/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf` | binary; no semantic review
+- **UNREAD** | 19584 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf` | binary; no semantic review
+- **UNREAD** | 13296 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff` | binary; no semantic review
+- **UNREAD** | 11348 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2` | binary; no semantic review
+- **UNREAD** | 19572 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Regular-CB_wures.ttf` | binary; no semantic review
+- **UNREAD** | 11316 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2` | binary; no semantic review
+- **UNREAD** | 13208 bytes | `dist.prev/public/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff` | binary; no semantic review
+- **UNREAD** | 25324 bytes | `dist.prev/public/assets/KaTeX_Main-Bold-Cx986IdX.woff2` | binary; no semantic review
+- **UNREAD** | 29912 bytes | `dist.prev/public/assets/KaTeX_Main-Bold-Jm3AIy58.woff` | binary; no semantic review
+- **UNREAD** | 51336 bytes | `dist.prev/public/assets/KaTeX_Main-Bold-waoOVXN0.ttf` | binary; no semantic review
+- **UNREAD** | 16780 bytes | `dist.prev/public/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2` | binary; no semantic review
+- **UNREAD** | 32968 bytes | `dist.prev/public/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf` | binary; no semantic review
+- **UNREAD** | 19412 bytes | `dist.prev/public/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff` | binary; no semantic review
+- **UNREAD** | 33580 bytes | `dist.prev/public/assets/KaTeX_Main-Italic-3WenGoN9.ttf` | binary; no semantic review
+- **UNREAD** | 19676 bytes | `dist.prev/public/assets/KaTeX_Main-Italic-BMLOBm91.woff` | binary; no semantic review
+- **UNREAD** | 16988 bytes | `dist.prev/public/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2` | binary; no semantic review
+- **UNREAD** | 26272 bytes | `dist.prev/public/assets/KaTeX_Main-Regular-B22Nviop.woff2` | binary; no semantic review
+- **UNREAD** | 30772 bytes | `dist.prev/public/assets/KaTeX_Main-Regular-Dr94JaBh.woff` | binary; no semantic review
+- **UNREAD** | 53580 bytes | `dist.prev/public/assets/KaTeX_Main-Regular-ypZvNtVU.ttf` | binary; no semantic review
+- **UNREAD** | 31196 bytes | `dist.prev/public/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf` | binary; no semantic review
+- **UNREAD** | 16400 bytes | `dist.prev/public/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2` | binary; no semantic review
+- **UNREAD** | 18668 bytes | `dist.prev/public/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff` | binary; no semantic review
+- **UNREAD** | 18748 bytes | `dist.prev/public/assets/KaTeX_Math-Italic-DA0__PXp.woff` | binary; no semantic review
+- **UNREAD** | 31308 bytes | `dist.prev/public/assets/KaTeX_Math-Italic-flOr_0UB.ttf` | binary; no semantic review
+- **UNREAD** | 16440 bytes | `dist.prev/public/assets/KaTeX_Math-Italic-t53AETM-.woff2` | binary; no semantic review
+- **UNREAD** | 24504 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf` | binary; no semantic review
+- **UNREAD** | 12216 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2` | binary; no semantic review
+- **UNREAD** | 14408 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff` | binary; no semantic review
+- **UNREAD** | 12028 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2` | binary; no semantic review
+- **UNREAD** | 14112 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff` | binary; no semantic review
+- **UNREAD** | 22364 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf` | binary; no semantic review
+- **UNREAD** | 19436 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf` | binary; no semantic review
+- **UNREAD** | 12316 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff` | binary; no semantic review
+- **UNREAD** | 10344 bytes | `dist.prev/public/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2` | binary; no semantic review
+- **UNREAD** | 16648 bytes | `dist.prev/public/assets/KaTeX_Script-Regular-C5JkGWo-.ttf` | binary; no semantic review
+- **UNREAD** | 9644 bytes | `dist.prev/public/assets/KaTeX_Script-Regular-D3wIWfF6.woff2` | binary; no semantic review
+- **UNREAD** | 10588 bytes | `dist.prev/public/assets/KaTeX_Script-Regular-D5yQViql.woff` | binary; no semantic review
+- **UNREAD** | 6496 bytes | `dist.prev/public/assets/KaTeX_Size1-Regular-C195tn64.woff` | binary; no semantic review
+- **UNREAD** | 12228 bytes | `dist.prev/public/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf` | binary; no semantic review
+- **UNREAD** | 5468 bytes | `dist.prev/public/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2` | binary; no semantic review
+- **UNREAD** | 11508 bytes | `dist.prev/public/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf` | binary; no semantic review
+- **UNREAD** | 5208 bytes | `dist.prev/public/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2` | binary; no semantic review
+- **UNREAD** | 6188 bytes | `dist.prev/public/assets/KaTeX_Size2-Regular-oD1tc_U0.woff` | binary; no semantic review
+- **UNREAD** | 4420 bytes | `dist.prev/public/assets/KaTeX_Size3-Regular-CTq5MqoE.woff` | binary; no semantic review
+- **UNREAD** | 7588 bytes | `dist.prev/public/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf` | binary; no semantic review
+- **UNREAD** | 5980 bytes | `dist.prev/public/assets/KaTeX_Size4-Regular-BF-4gkZK.woff` | binary; no semantic review
+- **UNREAD** | 10364 bytes | `dist.prev/public/assets/KaTeX_Size4-Regular-DWFBv043.ttf` | binary; no semantic review
+- **UNREAD** | 4928 bytes | `dist.prev/public/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2` | binary; no semantic review
+- **UNREAD** | 16028 bytes | `dist.prev/public/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff` | binary; no semantic review
+- **UNREAD** | 13568 bytes | `dist.prev/public/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2` | binary; no semantic review
+- **UNREAD** | 27556 bytes | `dist.prev/public/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf` | binary; no semantic review
+- **PARTIAL** | 8484 bytes | `dist.prev/public/assets/_baseUniq-SRk8QLmq.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 15852 bytes | `dist.prev/public/assets/abap-BdImnpbu.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 14049 bytes | `dist.prev/public/assets/actionscript-3-CfeIJUat.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 48082 bytes | `dist.prev/public/assets/ada-bCR0ucgS.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 8976 bytes | `dist.prev/public/assets/andromeeda-C-Jbm3Hp.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24287 bytes | `dist.prev/public/assets/angular-html-CU67Zn6k.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 183820 bytes | `dist.prev/public/assets/angular-ts-BwZT4LLn.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12456 bytes | `dist.prev/public/assets/apache-Pmp26Uib.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 46985 bytes | `dist.prev/public/assets/apex-D8_7TLub.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24039 bytes | `dist.prev/public/assets/apl-dKokRX4l.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 29571 bytes | `dist.prev/public/assets/applescript-Co6uUVPk.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 6362 bytes | `dist.prev/public/assets/ara-BRHolxvo.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 148798 bytes | `dist.prev/public/assets/architectureDiagram-VXUJARFQ-vNPhlXr5.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 131513 bytes | `dist.prev/public/assets/asciidoc-Dv7Oe6Be.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 40717 bytes | `dist.prev/public/assets/asm-D_Q5rh1f.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24008 bytes | `dist.prev/public/assets/astro-CbQHKStN.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 13659 bytes | `dist.prev/public/assets/aurora-x-D-2ljcwZ.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5461 bytes | `dist.prev/public/assets/awk-DMzUqQB5.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 19837 bytes | `dist.prev/public/assets/ayu-dark-CmMr59Fi.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 58693 bytes | `dist.prev/public/assets/ballerina-BFfxhgS-.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 12888 bytes | `dist.prev/public/assets/bat-BkioyH1T.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 10373 bytes | `dist.prev/public/assets/beancount-k_qm7-4y.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 3005 bytes | `dist.prev/public/assets/berry-uYugtg8r.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 4795 bytes | `dist.prev/public/assets/bibtex-CHM0blh-.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 5382 bytes | `dist.prev/public/assets/bicep-Bmn6On1c.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 104981 bytes | `dist.prev/public/assets/blade-D4QpJJKB.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 71986 bytes | `dist.prev/public/assets/blockDiagram-VD42YOAC-Cxe7aUOt.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 33867 bytes | `dist.prev/public/assets/bsl-BO_Y6i37.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 72113 bytes | `dist.prev/public/assets/c-BIGW1oBm.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 24886 bytes | `dist.prev/public/assets/c3-VCDPK7BO.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 70334 bytes | `dist.prev/public/assets/c4Diagram-YG6GDRKO-_CJ5LiDm.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 23669 bytes | `dist.prev/public/assets/cadence-Bv_4Rxtq.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 2936 bytes | `dist.prev/public/assets/cairo-KRGpt6FW.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 47258 bytes | `dist.prev/public/assets/catppuccin-frappe-DFWUc33u.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 47256 bytes | `dist.prev/public/assets/catppuccin-latte-C9dUb6Cb.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 47263 bytes | `dist.prev/public/assets/catppuccin-macchiato-DQyhUUbL.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 47255 bytes | `dist.prev/public/assets/catppuccin-mocha-D87Tk5Gz.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 115 bytes | `dist.prev/public/assets/channel-CaQ6wWUK.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 437819 bytes | `dist.prev/public/assets/charts-PgCfreOm.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 227 bytes | `dist.prev/public/assets/chunk-4BX2VUAB-CJ7LOMuT.js` | static scan and/or bounded source excerpts; not full semantic read
+- **PARTIAL** | 235 bytes | `dist.prev/public/assets/chunk-55IACEB6-DEsU0_6z.js` | static scan and/or bounded source excerpts; not full semantic read

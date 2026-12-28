@@ -1,0 +1,151 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Generated: 2026-12-28 UTC | Purpose: Index regex-identified page files and App route declarations
+
+# Client map — candidate inventory
+
+**FACT:** Regex found 326 page source files and 353 literal App route declarations. Counts include redirects and duplicate declarations; they do not measure separate products. Page topics are filename inferences; dynamic/indirect routing, reachability and production behavior are UNVERIFIED.
+
+Part 2 of 4.
+
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamEmpireMap3D.tsx`; filename suggests King Cam Empire Map3D. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamEngine.tsx`; filename suggests King Cam Engine. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamEpisodeTheater3D.tsx`; filename suggests King Cam Episode Theater3D. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamGuide.tsx`; filename suggests King Cam Guide. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamProfile.tsx`; filename suggests King Cam Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamScriptWriter.tsx`; filename suggests King Cam Script Writer. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamShowcase.tsx`; filename suggests King Cam Showcase. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamShowreel.tsx`; filename suggests King Cam Showreel. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamTours.tsx`; filename suggests King Cam Tours. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingCamVault.tsx`; filename suggests King Cam Vault. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingConnectSocials.tsx`; filename suggests King Connect Socials. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingContent.tsx`; filename suggests King Content. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingDashboard.tsx`; filename suggests King Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingEmmaOversight.tsx`; filename suggests King Emma Oversight. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingEmpire.tsx`; filename suggests King Empire. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingHome.tsx`; filename suggests King Home. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingLife.tsx`; filename suggests King Life. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingMoneyMission.tsx`; filename suggests King Money Mission. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingUsers.tsx`; filename suggests King Users. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingVaultRemixEngine.tsx`; filename suggests King Vault Remix Engine. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingVideoLab.tsx`; filename suggests King Video Lab. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/KingWaitlist.tsx`; filename suggests King Waitlist. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LaunchTrailerStudio.tsx`; filename suggests Launch Trailer Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LeadCapture.tsx`; filename suggests Lead Capture. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LegalPages.tsx`; filename suggests Legal Pages. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LeslieWorld.tsx`; filename suggests Leslie World. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LipSyncStudio.tsx`; filename suggests Lip Sync Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/LiveDemoControl.tsx`; filename suggests Live Demo Control. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Login.tsx`; filename suggests Login. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MailyWorld.tsx`; filename suggests Maily World. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarielkaDashboard.tsx`; filename suggests Marielka Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarkCubanAgent.tsx`; filename suggests Mark Cuban Agent. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Marketplace.tsx`; filename suggests Marketplace. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarketplaceAnalytics.tsx`; filename suggests Marketplace Analytics. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarketplaceCreate.tsx`; filename suggests Marketplace Create. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarketplaceManage.tsx`; filename suggests Marketplace Manage. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MarketplaceProduct.tsx`; filename suggests Marketplace Product. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MediaHubPage.tsx`; filename suggests Media Hub Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MessageThread.tsx`; filename suggests Message Thread. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Messages.tsx`; filename suggests Messages. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MissionControl.tsx`; filename suggests Mission Control. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MonetizationPipeline.tsx`; filename suggests Monetization Pipeline. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MotionFlyerAgent.tsx`; filename suggests Motion Flyer Agent. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MultiPlatformPosting.tsx`; filename suggests Multi Platform Posting. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MusicAI.tsx`; filename suggests Music AI. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MusicCoverStudio.tsx`; filename suggests Music Cover Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MusicLibrary.tsx`; filename suggests Music Library. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MusicLibraryAgent.tsx`; filename suggests Music Library Agent. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MyLoyaltyPortal.tsx`; filename suggests My Loyalty Portal. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/MySubscriptions.tsx`; filename suggests My Subscriptions. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/NFCCards.tsx`; filename suggests NFCCards. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/NotFound.tsx`; filename suggests Not Found. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Notifications.tsx`; filename suggests Notifications. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/NurseConsole.tsx`; filename suggests Nurse Console. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OAuthSocialCallback.tsx`; filename suggests OAuth Social Callback. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Onboard.tsx`; filename suggests Onboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OnboardingV2.tsx`; filename suggests Onboarding V2. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OperatorDashboard.tsx`; filename suggests Operator Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OpsStatusPage.tsx`; filename suggests Ops Status Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OutreachCommandCenter.tsx`; filename suggests Outreach Command Center. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OwnerCockpit.tsx`; filename suggests Owner Cockpit. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OwnerControl.tsx`; filename suggests Owner Control. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/OwnerStatus.tsx`; filename suggests Owner Status. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PayoutSetup.tsx`; filename suggests Payout Setup. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PerformanceAnalytics.tsx`; filename suggests Performance Analytics. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PerformanceInsights.tsx`; filename suggests Performance Insights. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PlatformConnections.tsx`; filename suggests Platform Connections. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PlatformWarRoom.tsx`; filename suggests Platform War Room. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PodcastStudio.tsx`; filename suggests Podcast Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Podcasting.tsx`; filename suggests Podcasting. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PresentationBuilder.tsx`; filename suggests Presentation Builder. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PresentationEmpire.tsx`; filename suggests Presentation Empire. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PresentationEmpireCockpit.tsx`; filename suggests Presentation Empire Cockpit. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PresentationEmpireCockpitImpl.tsx`; filename suggests Presentation Empire Cockpit Impl. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ProofGate.tsx`; filename suggests Proof Gate. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ProtectedContentDemo.tsx`; filename suggests Protected Content Demo. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PublicCreatorLanding.tsx`; filename suggests Public Creator Landing. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/PublicProfile.tsx`; filename suggests Public Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/RealEstateEmpire.tsx`; filename suggests Real Estate Empire. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/RealGPTDashboard.tsx`; filename suggests Real GPTDashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/RecruiterDashboard.tsx`; filename suggests Recruiter Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/RecruiterOSCommandCenter.tsx`; filename suggests Recruiter OSCommand Center. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/RecruitmentDashboard.tsx`; filename suggests Recruitment Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Register.tsx`; filename suggests Register. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ReleaseInfo.tsx`; filename suggests Release Info. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ReshulaProfile.tsx`; filename suggests Reshula Profile. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ReshulaWorld.tsx`; filename suggests Reshula World. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Services.tsx`; filename suggests Services. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Shop.tsx`; filename suggests Shop. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ShowPage.tsx`; filename suggests Show Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SignupPage.tsx`; filename suggests Signup Page. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SmartAlbum.tsx`; filename suggests Smart Album. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SocialAutoposterAgent.tsx`; filename suggests Social Autoposter Agent. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SocialFactory.tsx`; filename suggests Social Factory. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SocialHub.tsx`; filename suggests Social Hub. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SocialMediaAudit.tsx`; filename suggests Social Media Audit. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SocialPostingHub.tsx`; filename suggests Social Posting Hub. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SpatialComposer.tsx`; filename suggests Spatial Composer. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/StreamView.tsx`; filename suggests Stream View. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/StudioSlots.tsx`; filename suggests Studio Slots. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/SubscriptionSuccess.tsx`; filename suggests Subscription Success. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/Subscriptions.tsx`; filename suggests Subscriptions. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/TelegramMoneyHub.tsx`; filename suggests Telegram Money Hub. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/TelegramSetup.tsx`; filename suggests Telegram Setup. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/TestCheckout.tsx`; filename suggests Test Checkout. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/ThumbnailGeneratorUI.tsx`; filename suggests Thumbnail Generator UI. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/TrailerDirectionPreview.test.tsx`; filename suggests Trailer Direction Preview.test. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/TrailerStudio.tsx`; filename suggests Trailer Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/UnifiedContentPublisher.tsx`; filename suggests Unified Content Publisher. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/University.tsx`; filename suggests University. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/UniversityEnrollSuccess.tsx`; filename suggests University Enroll Success. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultAnalytics.tsx`; filename suggests Vault Analytics. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultCulture.tsx`; filename suggests Vault Culture. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultCut.tsx`; filename suggests Vault Cut. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultDrop.tsx`; filename suggests Vault Drop. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultGuardian.tsx`; filename suggests Vault Guardian. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultLiveControlRoom.tsx`; filename suggests Vault Live Control Room. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultLiveSimple.tsx`; filename suggests Vault Live Simple. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultLiveStream.tsx`; filename suggests Vault Live Stream. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultMarket.tsx`; filename suggests Vault Market. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultMoment.tsx`; filename suggests Vault Moment. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultPass.tsx`; filename suggests Vault Pass. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultPay.tsx`; filename suggests Vault Pay. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultRemix.tsx`; filename suggests Vault Remix. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultRise.tsx`; filename suggests Vault Rise. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultSnap.tsx`; filename suggests Vault Snap. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultSpaceDashboard.tsx`; filename suggests Vault Space Dashboard. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultX.tsx`; filename suggests Vault X. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXAnalytics.tsx`; filename suggests Vault XAnalytics. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXChallenges.tsx`; filename suggests Vault XChallenges. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXDistribution.tsx`; filename suggests Vault XDistribution. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXDrop.tsx`; filename suggests Vault XDrop. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXEditor.tsx`; filename suggests Vault XEditor. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXFanLibrary.tsx`; filename suggests Vault XFan Library. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXOnboarding.tsx`; filename suggests Vault XOnboarding. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXStudio.tsx`; filename suggests Vault XStudio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VaultXTruthLibrary.tsx`; filename suggests Vault XTruth Library. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VerticalPackLauncher.tsx`; filename suggests Vertical Pack Launcher. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VideoLab.tsx`; filename suggests Video Lab. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VideoLabPro.tsx`; filename suggests Video Lab Pro. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VideoOS.tsx`; filename suggests Video OS. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VideoProductionStudio.tsx`; filename suggests Video Production Studio. Page purpose and mounting not individually verified.
+- **FACT — UNVERIFIED:** `client/src/pages/VideoStudio.tsx`; filename suggests Video Studio. Page purpose and mounting not individually verified.
