@@ -1,0 +1,9 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full-read records for Body Cinema UI tests
+
+## `client/src/components/body-cinema/BodyDirectedDirector.test.tsx` — 9,566 bytes
+
+**Status: SIMULATED local unit and server-rendered UI test; passed in isolated run.** Uses a synthetic source map and a compiled plan (`:22-72`) to test stable request identity, separate-plan links, canonical focus and treatment IDs, unsupported choices, source labels, historical snapshot names, creator-mark provenance and exact selected-range matching (`:74-259`). Calls pure functions from source-map/blueprint services and renders exported subcomponents; it does not mount or interact with the full director in a browser, run source perception, save to a database, make an API call or verify actual media. Source assertions masked by the generic screener were individually reviewed as nonsecret display-text checks. No intrinsic failing case was found in this isolated run; passing is not product proof.
+
+## `client/src/components/body-cinema/BodyCinemaHdReview.test.tsx` — 23,269 bytes
+
+**Status: SIMULATED mock-based UI and validation test; passed in isolated run.** Fabricates a lifecycle, source ranges, treatment, prepared and ready jobs (`:90-295`), replaces React hooks and the tRPC interface with controlled in-memory mocks (`:25-88`), and inspects components, event handlers, authorization fields, source ranges and validation (`:297-722`). It checks job-context mismatch, no premature video, explicit checkbox, no automatic retry, native resolution floor, exclusions, exact recipe and ready candidate markup. These tests do not start a browser, verify playback or connect to a database/provider; mocked state and assertions cannot prove a human watched, server permissions, or any output. Masked lines were reviewed as nonsecret assertions. No failing case was found in this isolated run.

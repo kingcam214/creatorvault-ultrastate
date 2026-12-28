@@ -6,78 +6,17 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **700**; PARTIAL **0**; UNREAD **2,056**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 700 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **800**; PARTIAL **0**; UNREAD **1,956**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 800 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
 - READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
 - READ overrides, source paths 552–647, each linked to a full-file record: [25_SOURCE_READ_INDEX_552_647.md](./25_SOURCE_READ_INDEX_552_647.md).
-- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dy.md](./18_READ_RECORDS_20261228_dy.md):
-  - `server/services/bodyCinemaPresets.ts` — 67,421 bytes.
-  - `server/services/gaming/gaming.ts` — 16,849 bytes.
-  - `server/services/services/gaming/gaming.ts` — 16,849 bytes.
-  - `server/services/verticalConfig.ts` — 25,086 bytes.
-  - `server/services/services/verticalConfig.ts` — 25,086 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_dz.md](./18_READ_RECORDS_20261228_dz.md):
-  - `server/services/verticalPackService.ts` — 27,829 bytes.
-  - `server/services/services/verticalPackService.ts` — 27,829 bytes.
-  - `server/services/contentOrchestrator.test.ts` — 13,104 bytes.
-  - `server/services/services/contentOrchestrator.test.ts` — 13,104 bytes.
-  - `server/services/services/contentOrchestrator.ts` — 22,631 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_ea.md](./18_READ_RECORDS_20261228_ea.md):
-  - `server/services/services/adOptimizer.ts` — 14,774 bytes.
-  - `server/services/services/thumbnailGenerator.ts` — 14,042 bytes.
-  - `server/services/services/viralOptimizer.ts` — 16,349 bytes.
-  - `server/services/services/performanceFeedback.ts` — 18,040 bytes.
-  - `server/services/services/kingcamAI.ts` — 27,620 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_eb.md](./18_READ_RECORDS_20261228_eb.md):
-  - `server/services/stripeCreatorPayouts.integration.test.ts` — 30,568 bytes.
-  - `server/services/verify-governed-audio-chain.test.ts` — 6,189 bytes.
-  - `server/services/kingcamCloneOperatingSystemService.ts` — 139,007 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_ec.md](./18_READ_RECORDS_20261228_ec.md):
-  - `client/src/App.tsx` — 54,807 bytes.
-  - `client/src/main.tsx` — 3,391 bytes.
-  - `client/src/components/CreatorSourceVideoIntake.tsx` — 9,960 bytes.
-  - `client/src/components/MediaUpload.tsx` — 8,260 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_ed.md](./18_READ_RECORDS_20261228_ed.md):
-  - `client/src/pages/AdminManualPayments.tsx` — 9,287 bytes.
-  - `client/src/pages/AdminPayouts.tsx` — 1,370 bytes.
-  - `client/src/pages/CheckoutRecovery.tsx` — 2,736 bytes.
-  - `client/src/pages/CreatorSubscriptionTiers.tsx` — 3,444 bytes.
-  - `client/src/pages/CreatorSubscriptions.tsx` — 6,877 bytes.
-  - `client/src/pages/MySubscriptions.tsx` — 236 bytes.
-  - `client/src/pages/PayoutSetup.tsx` — 1,680 bytes.
-  - `client/src/pages/SubscriptionSuccess.tsx` — 716 bytes.
-  - `client/src/pages/Subscriptions.tsx` — 229 bytes.
-  - `client/src/pages/TestCheckout.tsx` — 375 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_ee.md](./18_READ_RECORDS_20261228_ee.md):
-  - `client/src/pages/CreatorEarnings.tsx` — 11,183 bytes.
-  - `client/src/pages/greatest-show/FanSubscription.tsx` — 14,947 bytes.
-  - `client/src/pages/greatest-show/SubscribeSuccess.tsx` — 287 bytes.
-  - `client/src/pages/AdminTips.tsx` — 2,359 bytes.
-  - `client/src/pages/CreatorVideoStudio.tsx` — 15,684 bytes.
-  - `client/src/pages/CreatorVideoStudioSourceIntake.test.tsx` — 3,200 bytes.
-  - `client/src/pages/BodyCinemaLifecycle.test.tsx` — 5,259 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_ef.md](./18_READ_RECORDS_20261228_ef.md):
-  - `client/src/pages/VaultXDistribution.tsx` — 1,786 bytes.
-  - `client/src/pages/VaultXOnboarding.tsx` — 1,728 bytes.
-  - `client/src/pages/VaultXTruthLibrary.tsx` — 14,642 bytes.
-  - `client/src/components/vaultx/VaultXBrand.tsx` — 6,123 bytes.
-  - `client/src/components/AgeGate.tsx` — 3,807 bytes.
-  - `client/src/pages/PublicCreatorLanding.tsx` — 3,898 bytes.
-  - `client/src/pages/CreatorProfilePage.tsx` — 23,479 bytes.
-  - `client/src/pages/MediaHubPage.tsx` — 17,119 bytes.
-  - `client/src/pages/king/MediaVault.tsx` — 7,974 bytes.
-- Additional READ overrides in [18_READ_RECORDS_20261228_eg.md](./18_READ_RECORDS_20261228_eg.md):
-  - `client/src/pages/VaultXChallenges.tsx` — 26,690 bytes.
-  - `client/src/components/MediaPicker.tsx` — 26,920 bytes.
-  - `client/src/pages/VaultXFanLibrary.tsx` — 36,143 bytes.
-  - `client/src/pages/CreatorWorkspace.tsx` — 31,039 bytes.
-- Additional READ override in [18_READ_RECORDS_20261228_eh.md](./18_READ_RECORDS_20261228_eh.md):
-  - `client/src/components/video-studio/types.ts` — 1,510 bytes.
+- READ overrides, source paths 648–708, each linked to a full-file record: [26_SOURCE_READ_INDEX_648_708.md](./26_SOURCE_READ_INDEX_648_708.md).
+- READ overrides, source paths 709–800, each linked to a full-file record: [27_SOURCE_READ_INDEX_709_800.md](./27_SOURCE_READ_INDEX_709_800.md).
 - PARTIAL: none.
-- Last file completed: `client/src/components/video-studio/types.ts`.
-- Next: `client/src/pages/VaultXDrop.tsx`, then priority client pages and components.
+- Last file completed: `client/src/pages/Podcasting.tsx`.
+- Next: `client/src/pages/Messages.tsx`, then priority client pages and components.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD.
 
 ## Reconciliation and boundaries
@@ -113,6 +52,14 @@ The same independent reconciliation now finds all **278** tracked `server/servic
 The client route map redirects numerous legacy features, including Greatest Show's old subscribe page, instead of mounting those old files. Its manual-payment screen calls a mounted router whose purported admin procedures use login-only protection; the confirmation service writes paid status without checking role or payment receipt. Its order creation also returns a generated ID not explicitly inserted into the order. These are source-level risks only; no real order, unauthorized action, payment or exposure is shown ([client records](./18_READ_RECORDS_20261228_ed.md)).
 
 The fan-library page substitutes static content and creator figures for empty or missing results and calls the fallback verified; it also contains a page-specific confirmation retry risk. The normal checkout return points to a different page whose handler clears its retry marker on error. Challenge target mixes do not sum to their displayed totals. See [client records](./18_READ_RECORDS_20261228_eg.md). These are source observations, not proof of a production incident or real exposed content.
+
+The VaultX profile identity save submits a zero subscription price and disables four monetization flags; its backend writes those columns for an existing profile. The public discovery API also selects an uncensored video URL without a shown entitlement/PPV filter; the retained discovery UI is unmounted, but the API is separately mounted. A retained “Tip” sends a creator ID where PPV checkout expects a content ID. No actual profile change, exposure or purchase was shown. Conditional language-context hook usage is also a source-level React rule violation, not a demonstrated crash. See [VaultX record](./18_READ_RECORDS_20261228_em.md).
+
+The currently exported Body Cinema route mounts the directed planner and HD review, while lifecycle source-string tests also match an unmounted legacy interface. The review requires a creator assertion, not independent proof of viewing or consent; a ready candidate remains private and is not automatically accepted or published. Its parent may still say no candidate exists. See [route](./18_READ_RECORDS_20261228_ei.md), [director](./18_READ_RECORDS_20261228_ej.md), and [review and perception](./18_READ_RECORDS_20261228_ek.md).
+
+Current App routes mount nine Chuuch visual placeholders and a separate message-thread placeholder. The message-thread component does not read the route's conversation ID or fetch, display or send messages; its shared surface is static promotional content, not evidence that messaging works. Chuuch's members route is commented, unlike its active import. See the [Chuuch records](./18_READ_RECORDS_20261228_er.md), [message record](./18_READ_RECORDS_20261228_et.md), and [shared surface](./18_READ_RECORDS_20261228_eq.md). These observations are from source, not a live browser check.
+
+The original source-intake suite subsequently passed **4** tests ([result](./20_OFFLINE_CHECKS_20261228_q.md)), three Body Cinema UI suites passed **39** ([result](./20_OFFLINE_CHECKS_20261228_r.md)), and the creator workspace suite passed **3** ([result](./20_OFFLINE_CHECKS_20261228_s.md)), in socket-blocked isolated synthetic/mock environments. These supersede older “not yet run” remarks for those specific test files, not their coverage limits; no real browser, file upload, database, provider, media or production was tested.
 
 Main was reconfirmed at the source SHA. The latest pre-existing mastery branch was `mastery-pack-20261228-0123` at `6795d77ade1a7e147eda9f631bd6ff940970bd52`, with no `mastery/STATE.md`. This work is based on that branch, not on `main`. The prior pack and its conclusions remain historical; their existence does not satisfy the present READ definition.
 
