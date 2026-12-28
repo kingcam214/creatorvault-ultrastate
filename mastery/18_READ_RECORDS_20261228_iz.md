@@ -1,0 +1,24 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of current deploy workflows and offline verification helpers
+
+REAL source observations only. No workflow, app, server, database or provider was run or contacted.
+
+# `.github/workflows/deploy.yml` — 17,194 bytes
+Production release workflow on non-docs-only main pushes, with a non-canceling concurrency group and self-hosted production runner (`:1-32`). It checks event/protected-main/fast-forward ancestry and a minimum 7,112,200,192 available bytes plus 200,000 inodes before checkout (`:34-86`); installs dependencies, runs security, transaction, feature and type-check gates, builds server/client on the runner, stamps/seals a new artifact, rechecks main, and invokes `deploy_work_to_prod.sh` (`:88-304`). The runner's release verification omits authenticated proof, as separately traced in [release bridge](./105_RELEASE_LEARNING_BRIDGE_20261228.md). A workflow definition alone does not establish any run's result, current server free space, production SHA or service health. The four fixed ancestry commits are guard ancestors, not one-per-release current-SHA pins (`:81-85`). Actual failed-run logs remain to be read independently.
+
+# `.github/workflows/preview-deploy.yml` — 1,122 bytes
+REAL workflow for pushes to `work`, which obtains host, user and key from named GitHub secrets (`:23-25`), connects over SSH, checks out/resets `work`, installs/builds, invokes `deploy_work_to_prod.sh`, then reloads or restarts preview (`:3-40`). Secret variable names only are recorded; no values were read or used. Despite a `preview` label, invoking the production-named script warrants tracing that script's exact destination and guard before assuming isolation (`:30-40`). The generated release stamp is made before the remote script and is not itself proof that the server deploy uses that local stamp (`:16-20`); no workflow was triggered.
+
+# `scripts/portableMariaDbTools.test.ts` — 4,718 bytes
+SIMULATED unit tests examine offline construction of a download-only package plan, accepted architectures/paths, non-root refusal, sanitized child environment and source-level command guards (`:24-130`), importing `portableMariaDbTools.ts`. Assertions are not evidence of an installed tool or an actual database; transitive behavior is subject to isolation review. Not newly run in this continuation. Sensitive-pattern screening withheld some literal assertion lines rather than printing possible credential-shaped content; no value was recorded or used.
+
+# `scripts/videoUploadRouter.localProof.test.ts` — 1,416 bytes
+SIMULATED unit tests check that local proof storage accepts a disposable test root and rejects production, external URI, unsafe root and disabled configuration (`:4-44`). It imports the actual router; these checks do not perform an upload, prove storage privacy, or establish real provider behavior. Not newly run until import side effects are reviewed under isolation.
+
+# `scripts/verify_vps_github_sync.sh` — 1,835 bytes
+REAL standalone shell checker obtains local and cached `origin/main` revisions, optionally compares a parsed live release identifier, then downloads a public page and its first matching JS bundle to look for a marker (`:4-42`). A missing, malformed or failed release response is tolerated (`:16-25`); the script can still emit `SYNC_OK` after a marker check without confirming a live release SHA. If `origin/main` cannot be resolved, it falls back to local HEAD (`:11`), and it does not fetch current main. Thus the final `SYNC_OK` line overstates its proof in those cases. Not run because it would contact the live site; no current sync result is claimed.
+
+# `scripts/visual-proof.js` — 1,666 bytes
+REAL screenshot helper selects one of two configured site pages and invokes a headless-browser CLI into an `e2e-results` directory (`:9-46`); no screenshot was taken. A caught screenshot command failure only logs instructions and does not set a nonzero status (`:41-46`), so a caller treating exit success as screenshot proof can be misled. It also uses CommonJS `require` and `__dirname` in a `.js` file while the pinned package declares ESM; direct Node execution in that package context may fail before its own handler. Current invocation and output are UNVERIFIED.
+
+# `scripts/verify-long-trailer-render.ts` — 2,302 bytes
+REAL manual proof script starts a real renderer on four segments from three checked-in media files, polls for a successful job/output URL and times out after five minutes (`:4-86`). A returned URL alone does not show playback, quality or owner's acceptance, and the script does not inspect the finished file. Skipped: invoking it would launch a render on repository media and touch the filesystem; no real media render or provider use was authorized.

@@ -1,0 +1,104 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Navigation to all completed source-read indexes through 1,523
+
+# Source-read index navigation
+
+- READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
+- READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
+- READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
+- READ overrides, source paths 552–647, each linked to a full-file record: [25_SOURCE_READ_INDEX_552_647.md](./25_SOURCE_READ_INDEX_552_647.md).
+- READ overrides, source paths 648–708, each linked to a full-file record: [26_SOURCE_READ_INDEX_648_708.md](./26_SOURCE_READ_INDEX_648_708.md).
+- READ overrides, source paths 709–800, each linked to a full-file record: [27_SOURCE_READ_INDEX_709_800.md](./27_SOURCE_READ_INDEX_709_800.md).
+- READ overrides, source paths 801–828, each linked to a full-file record: [28_SOURCE_READ_INDEX_801_828.md](./28_SOURCE_READ_INDEX_801_828.md).
+- READ overrides, source paths 829–843, each linked to a full-file record: [29_SOURCE_READ_INDEX_829_843.md](./29_SOURCE_READ_INDEX_829_843.md).
+- READ overrides, source paths 844–856, each linked to a full-file record: [30_SOURCE_READ_INDEX_844_856.md](./30_SOURCE_READ_INDEX_844_856.md).
+- READ overrides, source paths 857–862, each linked to a full-file record: [31_SOURCE_READ_INDEX_857_862.md](./31_SOURCE_READ_INDEX_857_862.md).
+- READ overrides, source paths 863–868, each linked to a full-file record: [32_SOURCE_READ_INDEX_863_868.md](./32_SOURCE_READ_INDEX_863_868.md).
+- READ overrides, source paths 869–874, each linked to a full-file record: [33_SOURCE_READ_INDEX_869_874.md](./33_SOURCE_READ_INDEX_869_874.md).
+- READ overrides, source paths 875–882, each linked to a full-file record: [34_SOURCE_READ_INDEX_875_882.md](./34_SOURCE_READ_INDEX_875_882.md).
+- READ overrides, source paths 883–900, each linked to a full-file record: [35_SOURCE_READ_INDEX_883_900.md](./35_SOURCE_READ_INDEX_883_900.md).
+- READ overrides, source paths 901–904, each linked to a full-file record: [37_SOURCE_READ_INDEX_901_904.md](./37_SOURCE_READ_INDEX_901_904.md).
+- READ overrides, source paths 905–909, each linked to a full-file record: [38_SOURCE_READ_INDEX_905_909.md](./38_SOURCE_READ_INDEX_905_909.md).
+- READ overrides, source paths 910–912, each linked to a full-file record: [39_SOURCE_READ_INDEX_910_912.md](./39_SOURCE_READ_INDEX_910_912.md).
+- READ overrides, source paths 913–915, each linked to a full-file record: [40_SOURCE_READ_INDEX_913_915.md](./40_SOURCE_READ_INDEX_913_915.md).
+- READ overrides, source paths 916–930, each linked to a full-file record: [41_SOURCE_READ_INDEX_916_930.md](./41_SOURCE_READ_INDEX_916_930.md).
+- READ overrides, source paths 931–934, each linked to a full-file record: [42_SOURCE_READ_INDEX_931_934.md](./42_SOURCE_READ_INDEX_931_934.md).
+- READ overrides, source paths 935–938, each linked to a full-file record: [43_SOURCE_READ_INDEX_935_938.md](./43_SOURCE_READ_INDEX_935_938.md).
+- READ overrides, source paths 939–944, each linked to a full-file record: [44_SOURCE_READ_INDEX_939_944.md](./44_SOURCE_READ_INDEX_939_944.md).
+- READ overrides, source paths 945–948, each linked to a full-file record: [45_SOURCE_READ_INDEX_945_948.md](./45_SOURCE_READ_INDEX_945_948.md).
+- READ overrides, source paths 949–954, each linked to a full-file record: [46_SOURCE_READ_INDEX_949_954.md](./46_SOURCE_READ_INDEX_949_954.md).
+- READ overrides, source paths 955–958, each linked to a full-file record: [47_SOURCE_READ_INDEX_955_958.md](./47_SOURCE_READ_INDEX_955_958.md).
+- READ overrides, source paths 959–961, each linked to a full-file record: [48_SOURCE_READ_INDEX_959_961.md](./48_SOURCE_READ_INDEX_959_961.md).
+- READ overrides, source paths 962–964, each linked to a full-file record: [49_SOURCE_READ_INDEX_962_964.md](./49_SOURCE_READ_INDEX_962_964.md).
+- READ overrides, source paths 965–967, each linked to a full-file record: [50_SOURCE_READ_INDEX_965_967.md](./50_SOURCE_READ_INDEX_965_967.md).
+- READ overrides, source paths 968–975, each linked to a full-file record: [51_SOURCE_READ_INDEX_968_975.md](./51_SOURCE_READ_INDEX_968_975.md).
+- READ overrides, source paths 976–991, each linked to a full-file record: [52_SOURCE_READ_INDEX_976_991.md](./52_SOURCE_READ_INDEX_976_991.md).
+- READ overrides, source paths 992–1,000, each linked to a full-file record: [53_SOURCE_READ_INDEX_992_1000.md](./53_SOURCE_READ_INDEX_992_1000.md).
+- READ overrides, source paths 1,001–1,004, each linked to a full-file record: [55_SOURCE_READ_INDEX_1001_1004.md](./55_SOURCE_READ_INDEX_1001_1004.md).
+- READ overrides, source paths 1,005–1,006, each linked to a full-file record: [56_SOURCE_READ_INDEX_1005_1006.md](./56_SOURCE_READ_INDEX_1005_1006.md).
+- READ overrides, source path 1,007, linked to a full-file record: [57_SOURCE_READ_INDEX_1007_1007.md](./57_SOURCE_READ_INDEX_1007_1007.md).
+- READ overrides, source path 1,008, linked to a full-file record: [58_SOURCE_READ_INDEX_1008_1008.md](./58_SOURCE_READ_INDEX_1008_1008.md).
+- READ overrides, source path 1,009, linked to a full-file record: [59_SOURCE_READ_INDEX_1009_1009.md](./59_SOURCE_READ_INDEX_1009_1009.md).
+- READ overrides, source path 1,010, linked to a full-file record: [60_SOURCE_READ_INDEX_1010_1010.md](./60_SOURCE_READ_INDEX_1010_1010.md).
+- READ overrides, source path 1,011, linked to a full-file record: [61_SOURCE_READ_INDEX_1011_1011.md](./61_SOURCE_READ_INDEX_1011_1011.md).
+- READ overrides, source paths 1,012–1,017, linked to full-file records: [62_SOURCE_READ_INDEX_1012_1017.md](./62_SOURCE_READ_INDEX_1012_1017.md).
+- READ overrides, source paths 1,018–1,021, linked to full-file records: [63_SOURCE_READ_INDEX_1018_1021.md](./63_SOURCE_READ_INDEX_1018_1021.md).
+- READ overrides, source paths 1,022–1,027, linked to full-file records: [64_SOURCE_READ_INDEX_1022_1027.md](./64_SOURCE_READ_INDEX_1022_1027.md).
+- READ overrides, source paths 1,028–1,044, linked to full-file records: [65_SOURCE_READ_INDEX_1028_1044.md](./65_SOURCE_READ_INDEX_1028_1044.md).
+- READ overrides, source paths 1,045–1,054, linked to full-file records: [66_SOURCE_READ_INDEX_1045_1054.md](./66_SOURCE_READ_INDEX_1045_1054.md).
+- READ overrides, source paths 1,055–1,059, linked to full-file records: [67_SOURCE_READ_INDEX_1055_1059.md](./67_SOURCE_READ_INDEX_1055_1059.md).
+- READ overrides, source paths 1,060–1,064, linked to full-file records: [68_SOURCE_READ_INDEX_1060_1064.md](./68_SOURCE_READ_INDEX_1060_1064.md).
+- READ overrides, source paths 1,065–1,068, linked to full-file records: [69_SOURCE_READ_INDEX_1065_1068.md](./69_SOURCE_READ_INDEX_1065_1068.md).
+- READ overrides, source paths 1,069–1,072, linked to full-file records: [70_SOURCE_READ_INDEX_1069_1072.md](./70_SOURCE_READ_INDEX_1069_1072.md).
+- READ overrides, source paths 1,073–1,075, linked to full-file records: [71_SOURCE_READ_INDEX_1073_1075.md](./71_SOURCE_READ_INDEX_1073_1075.md).
+- READ overrides, source paths 1,076–1,078, linked to full-file records: [72_SOURCE_READ_INDEX_1076_1078.md](./72_SOURCE_READ_INDEX_1076_1078.md).
+- READ overrides, source paths 1,079–1,081, linked to full-file records: [73_SOURCE_READ_INDEX_1079_1081.md](./73_SOURCE_READ_INDEX_1079_1081.md).
+- READ overrides, source paths 1,082–1,084, linked to full-file records: [74_SOURCE_READ_INDEX_1082_1084.md](./74_SOURCE_READ_INDEX_1082_1084.md).
+- READ overrides, source paths 1,085–1,090, linked to full-file records: [75_SOURCE_READ_INDEX_1085_1090.md](./75_SOURCE_READ_INDEX_1085_1090.md).
+- READ overrides, source paths 1,091–1,094, linked to full-file records: [76_SOURCE_READ_INDEX_1091_1094.md](./76_SOURCE_READ_INDEX_1091_1094.md).
+- READ override, source path 1,095, linked to its full-file record: [77_SOURCE_READ_INDEX_1095_1095.md](./77_SOURCE_READ_INDEX_1095_1095.md).
+- READ override, source path 1,096, linked to its full-file record: [78_SOURCE_READ_INDEX_1096_1096.md](./78_SOURCE_READ_INDEX_1096_1096.md).
+- READ override, source path 1,097, linked to its full-file record: [79_SOURCE_READ_INDEX_1097_1097.md](./79_SOURCE_READ_INDEX_1097_1097.md).
+- READ override, source path 1,098, linked to its full-file record: [80_SOURCE_READ_INDEX_1098_1098.md](./80_SOURCE_READ_INDEX_1098_1098.md).
+- READ override, source path 1,099, linked to its full-file record: [81_SOURCE_READ_INDEX_1099_1099.md](./81_SOURCE_READ_INDEX_1099_1099.md).
+- READ override, source path 1,100, linked to its full-file record: [82_SOURCE_READ_INDEX_1100_1100.md](./82_SOURCE_READ_INDEX_1100_1100.md).
+- READ override, source path 1,101: [83_SOURCE_READ_INDEX_1101_1101.md](./83_SOURCE_READ_INDEX_1101_1101.md).
+- READ override, source path 1,102: [84_SOURCE_READ_INDEX_1102_1102.md](./84_SOURCE_READ_INDEX_1102_1102.md).
+- READ overrides, source paths 1,103–1,108: [85_SOURCE_READ_INDEX_1103_1108.md](./85_SOURCE_READ_INDEX_1103_1108.md).
+- READ overrides, source paths 1,109–1,111: [86_SOURCE_READ_INDEX_1109_1111.md](./86_SOURCE_READ_INDEX_1109_1111.md).
+- READ override, source path 1,112: [87_SOURCE_READ_INDEX_1112_1112.md](./87_SOURCE_READ_INDEX_1112_1112.md).
+- READ overrides, source paths 1,113–1,129: [88_SOURCE_READ_INDEX_1113_1129.md](./88_SOURCE_READ_INDEX_1113_1129.md).
+- READ overrides, source paths 1,130–1,142: [89_SOURCE_READ_INDEX_1130_1142.md](./89_SOURCE_READ_INDEX_1130_1142.md).
+- READ overrides, source paths 1,143–1,147: [90_SOURCE_READ_INDEX_1143_1147.md](./90_SOURCE_READ_INDEX_1143_1147.md).
+- READ overrides, source paths 1,148–1,160: [91_SOURCE_READ_INDEX_1148_1160.md](./91_SOURCE_READ_INDEX_1148_1160.md).
+- READ overrides, source paths 1,161–1,176: [92_SOURCE_READ_INDEX_1161_1176.md](./92_SOURCE_READ_INDEX_1161_1176.md).
+- READ overrides, source paths 1,177–1,187: [93_SOURCE_READ_INDEX_1177_1187.md](./93_SOURCE_READ_INDEX_1177_1187.md).
+- READ overrides, source paths 1,188–1,199: [94_SOURCE_READ_INDEX_1188_1199.md](./94_SOURCE_READ_INDEX_1188_1199.md).
+- READ override, source path 1,200: [95_SOURCE_READ_INDEX_1200_1200.md](./95_SOURCE_READ_INDEX_1200_1200.md).
+- READ override, source path 1,201: [96_SOURCE_READ_INDEX_1201_1201.md](./96_SOURCE_READ_INDEX_1201_1201.md).
+- READ overrides, source paths 1,202–1,205: [97_SOURCE_READ_INDEX_1202_1205.md](./97_SOURCE_READ_INDEX_1202_1205.md).
+- READ overrides, source paths 1,206–1,209: [98_SOURCE_READ_INDEX_1206_1209.md](./98_SOURCE_READ_INDEX_1206_1209.md).
+- READ overrides, source paths 1,210–1,212: [99_SOURCE_READ_INDEX_1210_1212.md](./99_SOURCE_READ_INDEX_1210_1212.md).
+- READ overrides, source paths 1,213–1,218: [100_SOURCE_READ_INDEX_1213_1218.md](./100_SOURCE_READ_INDEX_1213_1218.md).
+- READ overrides, source paths 1,219–1,222: [102_SOURCE_READ_INDEX_1219_1222.md](./102_SOURCE_READ_INDEX_1219_1222.md).
+- READ overrides, source paths 1,223–1,226: [103_SOURCE_READ_INDEX_1223_1226.md](./103_SOURCE_READ_INDEX_1223_1226.md).
+- READ overrides, source paths 1,227–1,231: [104_SOURCE_READ_INDEX_1227_1231.md](./104_SOURCE_READ_INDEX_1227_1231.md).
+- READ overrides, source paths 1,232–1,236: [106_SOURCE_READ_INDEX_1232_1236.md](./106_SOURCE_READ_INDEX_1232_1236.md).
+- READ overrides, source paths 1,237–1,242: [107_SOURCE_READ_INDEX_1237_1242.md](./107_SOURCE_READ_INDEX_1237_1242.md).
+- READ overrides, source paths 1,243–1,265: [108_SOURCE_READ_INDEX_1243_1265.md](./108_SOURCE_READ_INDEX_1243_1265.md).
+- READ overrides, source paths 1,266–1,274: [109_SOURCE_READ_INDEX_1266_1274.md](./109_SOURCE_READ_INDEX_1266_1274.md).
+- READ overrides, source paths 1,275–1,286: [110_SOURCE_READ_INDEX_1275_1286.md](./110_SOURCE_READ_INDEX_1275_1286.md).
+- READ overrides, source paths 1,287–1,300: [112_SOURCE_READ_INDEX_1287_1300.md](./112_SOURCE_READ_INDEX_1287_1300.md).
+- READ overrides, source paths 1,301–1,304: [113_SOURCE_READ_INDEX_1301_1304.md](./113_SOURCE_READ_INDEX_1301_1304.md).
+- READ overrides, source paths 1,305–1,307: [114_SOURCE_READ_INDEX_1305_1307.md](./114_SOURCE_READ_INDEX_1305_1307.md).
+- READ overrides, source paths 1,308–1,326: [115_SOURCE_READ_INDEX_1308_1326.md](./115_SOURCE_READ_INDEX_1308_1326.md).
+- READ overrides, source paths 1,327–1,337: [116_SOURCE_READ_INDEX_1327_1337.md](./116_SOURCE_READ_INDEX_1327_1337.md).
+- READ overrides, source paths 1,338–1,343: [117_SOURCE_READ_INDEX_1338_1343.md](./117_SOURCE_READ_INDEX_1338_1343.md).
+- READ overrides, source paths 1,344–1,371: [119_SOURCE_READ_INDEX_1344_1371.md](./119_SOURCE_READ_INDEX_1344_1371.md).
+- READ overrides, source paths 1,372–1,389: [120_SOURCE_READ_INDEX_1372_1389.md](./120_SOURCE_READ_INDEX_1372_1389.md).
+- READ overrides, source paths 1,390–1,400: [121_SOURCE_READ_INDEX_1390_1400.md](./121_SOURCE_READ_INDEX_1390_1400.md).
+- READ overrides, source paths 1,401–1,410: [122_SOURCE_READ_INDEX_1401_1410.md](./122_SOURCE_READ_INDEX_1401_1410.md).
+- READ overrides, source paths 1,411–1,421: [124_SOURCE_READ_INDEX_1411_1421.md](./124_SOURCE_READ_INDEX_1411_1421.md).
+- READ overrides, source paths 1,422–1,500: [125_SOURCE_READ_INDEX_1422_1500.md](./125_SOURCE_READ_INDEX_1422_1500.md).
+- READ overrides, source paths 1,501–1,507: [126_SOURCE_READ_INDEX_1501_1507.md](./126_SOURCE_READ_INDEX_1501_1507.md).
+- READ overrides, source paths 1,508–1,519: [129_SOURCE_READ_INDEX_1508_1519.md](./129_SOURCE_READ_INDEX_1508_1519.md).
+- READ overrides, source paths 1,520–1,523: [131_SOURCE_READ_INDEX_1520_1523.md](./131_SOURCE_READ_INDEX_1520_1523.md).
