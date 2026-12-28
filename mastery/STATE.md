@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **1,100**; PARTIAL **0**; UNREAD **1,656**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,100 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **1,200**; PARTIAL **0**; UNREAD **1,556**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,200 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
 - READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
@@ -67,14 +67,29 @@ The owner requires full reading and a substantive per-file record before READ. T
 - READ override, source path 1,098, linked to its full-file record: [80_SOURCE_READ_INDEX_1098_1098.md](./80_SOURCE_READ_INDEX_1098_1098.md).
 - READ override, source path 1,099, linked to its full-file record: [81_SOURCE_READ_INDEX_1099_1099.md](./81_SOURCE_READ_INDEX_1099_1099.md).
 - READ override, source path 1,100, linked to its full-file record: [82_SOURCE_READ_INDEX_1100_1100.md](./82_SOURCE_READ_INDEX_1100_1100.md).
+- READ override, source path 1,101: [83_SOURCE_READ_INDEX_1101_1101.md](./83_SOURCE_READ_INDEX_1101_1101.md).
+- READ override, source path 1,102: [84_SOURCE_READ_INDEX_1102_1102.md](./84_SOURCE_READ_INDEX_1102_1102.md).
+- READ overrides, source paths 1,103–1,108: [85_SOURCE_READ_INDEX_1103_1108.md](./85_SOURCE_READ_INDEX_1103_1108.md).
+- READ overrides, source paths 1,109–1,111: [86_SOURCE_READ_INDEX_1109_1111.md](./86_SOURCE_READ_INDEX_1109_1111.md).
+- READ override, source path 1,112: [87_SOURCE_READ_INDEX_1112_1112.md](./87_SOURCE_READ_INDEX_1112_1112.md).
+- READ overrides, source paths 1,113–1,129: [88_SOURCE_READ_INDEX_1113_1129.md](./88_SOURCE_READ_INDEX_1113_1129.md).
+- READ overrides, source paths 1,130–1,142: [89_SOURCE_READ_INDEX_1130_1142.md](./89_SOURCE_READ_INDEX_1130_1142.md).
+- READ overrides, source paths 1,143–1,147: [90_SOURCE_READ_INDEX_1143_1147.md](./90_SOURCE_READ_INDEX_1143_1147.md).
+- READ overrides, source paths 1,148–1,160: [91_SOURCE_READ_INDEX_1148_1160.md](./91_SOURCE_READ_INDEX_1148_1160.md).
+- READ overrides, source paths 1,161–1,176: [92_SOURCE_READ_INDEX_1161_1176.md](./92_SOURCE_READ_INDEX_1161_1176.md).
+- READ overrides, source paths 1,177–1,187: [93_SOURCE_READ_INDEX_1177_1187.md](./93_SOURCE_READ_INDEX_1177_1187.md).
+- READ overrides, source paths 1,188–1,199: [94_SOURCE_READ_INDEX_1188_1199.md](./94_SOURCE_READ_INDEX_1188_1199.md).
+- READ override, source path 1,200: [95_SOURCE_READ_INDEX_1200_1200.md](./95_SOURCE_READ_INDEX_1200_1200.md).
 - PARTIAL: none.
-- Last file completed: `client/src/pages/CreatorTools.tsx`.
-- Next: `client/src/pages/ApparelLab.tsx`, then remaining priority client paths and GitHub records.
+- Last file completed: `tools/quality-engine/PROTOCOL.md`.
+- Next: `drizzle/schema.ts`, then remaining priority source paths and GitHub records.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD.
 
 ## Reconciliation and boundaries
 
 A fresh `git ls-tree -rlz` at the source commit was independently compared with all 18 prior manifest parts: **2,756 unique paths, 618,805,897 Git blob bytes**, no missing or extra paths and no size mismatches. This is a path/size comparison, not a semantic read, a production disk measurement, or final-gate completion.
+
+An index-versus-pinned-tree comparison at 1,112 found no unread paths under `client/src/`; this includes tracked backups but does not imply any client feature works in production. Migrations, workers, selected release checks and historical operating documents have since been read. The first-dollar seed contains two `ledger_confirmed` labels with zero first-transaction cents, and a separate top-five seed can overwrite matching snapshot totals with seeded zeroes if executed; neither was run ([records](./18_READ_RECORDS_20261228_ho.md)). Reality Bot's HTTP check accepts 404 and its process check can pass an empty list, so its green status is narrower than platform proof ([records](./18_READ_RECORDS_20261228_hs.md)).
 
 The prior local tally of 420 mistakenly counted five reread Telegram files twice; each had already been counted in the first-200 index. Their additional findings remain in [18_READ_RECORDS_20261228_cd.md](./18_READ_RECORDS_20261228_cd.md), but they are not new READ overrides. The corrected tally at that point was 415 unique paths. This correction does not alter the verified 400-file checkpoint.
 
