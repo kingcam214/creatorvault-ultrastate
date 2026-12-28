@@ -1,0 +1,19 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of connected schema modules and differences from the primary schema
+
+No database was contacted and declarations do not establish deployed tables or behavior.
+
+# `drizzle/schema-vaultlive.ts` — 3,587 bytes
+
+**READ; REAL alternate schema / applied status UNVERIFIED.** Defines four live stream, viewer, manual-tip and donation tables (`:14-74`) and imports the central schema user symbol (`:1-2`). It declares the same table/export names as `drizzle/schema.ts:1637-1743`, but not the same definition: this module's tip status has `rejected` (`:51`), while the primary schema uses `cancelled` (`schema.ts:1703`); the primary schema also declares payout-ID and confirmation fields missing here. The donation status here lacks `refunded` (`:67`), which the primary schema includes (`schema.ts:1733`). This module has no declared stream/user foreign keys in those fields (`:14-16,33-36,45-48,60-63`) where primary definitions do. Current imports/configuration and actual migrations must be checked before deciding which applies; a named status or 85/15 comment is not proof of a payment.
+
+# `drizzle/schema-gaming.ts` — 14,772 bytes
+
+**READ; REAL alternate gaming schema / current use UNVERIFIED.** Defines tournaments, players, matches, teams, Loso revenue, Anmar Legacy content, playbooks and Youth King programs (`:13-345`). These tables also appear in `drizzle/schema.ts:1296-1628`; a meaningful mismatch is `gaming_tournaments.godmother_user_id` with no declared reference here (`:37-39`) versus a `users.id` restrict reference in the central schema (`schema.ts:1320-1322`). Both say allocation is always 100%, but writable `allocationPercentage` merely defaults to 100 and there is no declared constraint equating amount to godmother amount (`:195-198`). Application enforcement or actual payout is not established by either schema.
+
+# `drizzle/schema-orchestrator.ts` — 11,005 bytes
+
+**READ; REAL alternate orchestrator definitions / applied status UNVERIFIED.** Defines unified content, runs, performance, platform adaptations and history (`:22-195`), with a commented-out A/B variants declaration (`:197-229`). The central schema also defines these same table/export names (`drizzle/schema.ts:1142-1227`) and re-exports this module (`schema.ts:871-873`), but definitions materially disagree: this module's content tags/platforms are text and its default optimization is aggressive with thumbnail generation true (`:34-49`), versus JSON fields, basic, and false in the central schema (`schema.ts:1150-1161`); run status enums differ (`:73-97` versus `schema.ts:1166-1184`), and its performance/adaptation/history keys and fields differ (`:105-195` versus `schema.ts:1186-1227`). Which definition is consumed and the live database schema are unresolved. The comment that A/B already exists (`:201-203`) is not current evidence; pinned migrations 0013 and 0015 drop it, and 0014 recreates it in between ([migration records](./18_READ_RECORDS_20261228_hm.md)).
+
+# `drizzle/schema-persona-vaults.ts` — 8,128 bytes
+
+**READ; REAL persona/chain schema / application and deployed state UNVERIFIED.** Defines persona vault, persona assets, chained video jobs and segments (`:34-220`), with typed JSON adapted for MySQL/MariaDB (`:24-33`) and domain types imported from `server/services/personaVaultContracts` (`:15-22`). Composite foreign keys tie persona assets/chains to both persona and owner (`:58-64,92-103,148-159`); owner/idempotency and chain/segment order use actual unique indexes (`:154-158,210-218`). Segment hashes, render job ID and authorization/lease history provide traceability (`:119-146,168-202`), not proof that a real clip was authorized, generated, stored or payable. Stored URL/error fields mean privacy and exception handling should be assessed in callers, not assumed from this schema.

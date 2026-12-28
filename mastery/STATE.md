@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **1,200**; PARTIAL **0**; UNREAD **1,556**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,200 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **1,226**; PARTIAL **0**; UNREAD **1,530**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,226 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
 - READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
@@ -80,9 +80,16 @@ The owner requires full reading and a substantive per-file record before READ. T
 - READ overrides, source paths 1,177–1,187: [93_SOURCE_READ_INDEX_1177_1187.md](./93_SOURCE_READ_INDEX_1177_1187.md).
 - READ overrides, source paths 1,188–1,199: [94_SOURCE_READ_INDEX_1188_1199.md](./94_SOURCE_READ_INDEX_1188_1199.md).
 - READ override, source path 1,200: [95_SOURCE_READ_INDEX_1200_1200.md](./95_SOURCE_READ_INDEX_1200_1200.md).
+- READ override, source path 1,201: [96_SOURCE_READ_INDEX_1201_1201.md](./96_SOURCE_READ_INDEX_1201_1201.md).
+- READ overrides, source paths 1,202–1,205: [97_SOURCE_READ_INDEX_1202_1205.md](./97_SOURCE_READ_INDEX_1202_1205.md).
+- READ overrides, source paths 1,206–1,209: [98_SOURCE_READ_INDEX_1206_1209.md](./98_SOURCE_READ_INDEX_1206_1209.md).
+- READ overrides, source paths 1,210–1,212: [99_SOURCE_READ_INDEX_1210_1212.md](./99_SOURCE_READ_INDEX_1210_1212.md).
+- READ overrides, source paths 1,213–1,218: [100_SOURCE_READ_INDEX_1213_1218.md](./100_SOURCE_READ_INDEX_1213_1218.md).
+- READ overrides, source paths 1,219–1,222: [102_SOURCE_READ_INDEX_1219_1222.md](./102_SOURCE_READ_INDEX_1219_1222.md).
+- READ overrides, source paths 1,223–1,226: [103_SOURCE_READ_INDEX_1223_1226.md](./103_SOURCE_READ_INDEX_1223_1226.md).
 - PARTIAL: none.
-- Last file completed: `tools/quality-engine/PROTOCOL.md`.
-- Next: `drizzle/schema.ts`, then remaining priority source paths and GitHub records.
+- Last file completed: `scripts/consolidatedMigrations.test.ts`.
+- Next: `scripts/consolidatedMigrations.ts`, then remaining priority source paths and GitHub records.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD.
 
 ## Reconciliation and boundaries
@@ -90,6 +97,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 A fresh `git ls-tree -rlz` at the source commit was independently compared with all 18 prior manifest parts: **2,756 unique paths, 618,805,897 Git blob bytes**, no missing or extra paths and no size mismatches. This is a path/size comparison, not a semantic read, a production disk measurement, or final-gate completion.
 
 An index-versus-pinned-tree comparison at 1,112 found no unread paths under `client/src/`; this includes tracked backups but does not imply any client feature works in production. Migrations, workers, selected release checks and historical operating documents have since been read. The first-dollar seed contains two `ledger_confirmed` labels with zero first-transaction cents, and a separate top-five seed can overwrite matching snapshot totals with seeded zeroes if executed; neither was run ([records](./18_READ_RECORDS_20261228_ho.md)). Reality Bot's HTTP check accepts 404 and its process check can pass an empty list, so its green status is narrower than platform proof ([records](./18_READ_RECORDS_20261228_hs.md)).
+
+The central and alternate schema files have conflicting definitions of several tables, and some indexes named unique are actually ordinary indexes ([records](./18_READ_RECORDS_20261228_hu.md), [alternate definitions](./18_READ_RECORDS_20261228_hv.md)); actual database constraints and deployment use remain unverified. The historical quality ledger cannot be read, reported, or appended by its checked-in scorer in an isolated socket-blocked reproduction ([test](./20_OFFLINE_CHECKS_20261228_w.md)); older PASS reports can rest on unauthenticated displays rather than completed journeys ([learning bridge](./101_QUALITY_LEARNING_BRIDGE_20261228.md)). A historical autosync patch captures zero rather than a failed child status after its conditional, confirmed with a synthetic shell example; it was not run or shown installed ([record](./18_READ_RECORDS_20261228_hz.md)). A standalone bootstrap catches individual SQL failures but still exits successfully, and the cash-loop checker uses limited samples and source markers rather than end-to-end proof ([records](./18_READ_RECORDS_20261228_ia.md)); neither was executed here.
 
 The prior local tally of 420 mistakenly counted five reread Telegram files twice; each had already been counted in the first-200 index. Their additional findings remain in [18_READ_RECORDS_20261228_cd.md](./18_READ_RECORDS_20261228_cd.md), but they are not new READ overrides. The corrected tally at that point was 415 unique paths. This correction does not alter the verified 400-file checkpoint.
 
@@ -103,7 +112,7 @@ Main was reconfirmed at the source SHA. The latest pre-existing mastery branch w
 
 The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
 
-Detailed earlier isolated-test results, skipped-test boundaries, credential-location classifications, and inadvertent source-read disclosures are preserved in [checkpoint context](./36_CHECKPOINT_CONTEXT_20261228.md). No disclosed value was copied into the pack or used; the earlier transcript cannot be treated as erased.
+Detailed earlier isolated-test results, skipped-test boundaries, credential-location classifications, and inadvertent source-read disclosures are preserved in [checkpoint context](./36_CHECKPOINT_CONTEXT_20261228.md). A later SQL-read incident involving a password-hash-shaped placeholder is documented in [its source record](./18_READ_RECORDS_20261228_hx.md); the safe reader was hardened after it. No disclosed value was copied into the pack or used; the transcript cannot be treated as erased.
 
 ## Resume protocol
 
