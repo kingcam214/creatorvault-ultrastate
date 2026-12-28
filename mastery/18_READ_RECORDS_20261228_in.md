@@ -1,0 +1,15 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of older security-release integrity and verification code
+
+# `scripts/securityReleaseIntegrity.ts` — 14,523 bytes
+
+**READ; REAL historical release gate, current operation UNVERIFIED.** The script pins approved application file digests (`:17-87`), required release references (`:89-116`), package policy (`:156-177`), exact workflow markers and gate order (`:184-225`) and the correction paths and approved file bytes (`:237-290`). It builds checkout evidence and requires a clean checkout (`:292-341`). Its staged mode uses Git `write-tree` (`:343-379`) and was not invoked. The historical direct-parent and immutable-digest assumptions are specific to this older security release; they do not establish the active consolidated controller's behavior. No server or release operation was run.
+
+# `scripts/securityReleaseIntegrity.test.ts` — 8,924 bytes
+
+**READ; SIMULATED tests of REAL historical policy, current end-to-end operation UNVERIFIED.** Synthetic checkout evidence tests direct parentage, path closure, package changes, workflow ordering and heap settings (`:20-203`). The assertions depend on the checked-in deploy workflow (`:33`), so historical expectations can disagree with today's consolidated workflow. Mock effects test fail-closed runtime checks and failed key persistence without performing a release (`:206-279`). Masked assertions at `:173,276,277` were classified in memory as a workflow assertion and two negative checks preventing later reload/verification, respectively. No actual release, database or provider was contacted.
+
+**Disclosure:** At `:219`, a short literal fragment used only to construct a synthetic key fixture was inadvertently displayed during an earlier source read. The generated key was not produced, used or copied to this pack. The source reader was subsequently hardened to mask repeated literal construction. The prior display cannot be treated as erased; the fragment is deliberately not reproduced here.
+
+# `scripts/securityReleaseVerification.ts` — 14,342 bytes
+
+**READ; REAL historical verifier, not run; current release and live behavior UNVERIFIED.** A fixture routine can inspect accounts, make a fresh nonprivileged database user and persist its ownership for guarded deletion (`:43-162`). The public verifier can perform login, validate session identity, sign short-lived owner sessions and test authorization after a signing-key rotation (`:164-395`). Masked lines classify as a typed password field (`:21`), empty initialization and clearing (`:55,123`), locally generated random input (`:89`), a reference to `CREATORVAULT_RELEASE_VERIFY_PASSWORD` (`:242`), and passing that proof field into a login request (`:358`); no values were displayed or used. The verifier requires database, authentication and public-site access, all forbidden here, so it was not executed. Its existence is not evidence the current consolidated release runs authenticated checks; see [release learning bridge](./105_RELEASE_LEARNING_BRIDGE_20261228.md).
