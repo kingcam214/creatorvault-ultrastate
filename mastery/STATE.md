@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **41**; PARTIAL **0**; UNREAD **2,715**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the forty-one READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **47**; PARTIAL **0**; UNREAD **2,709**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the forty-seven READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -57,9 +57,16 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/routers/videoUploadRouter.ts` — 39,172 bytes.
 - Additional READ override, documented in [18_READ_RECORDS_20261228_h.md](./18_READ_RECORDS_20261228_h.md):
   - `server/routers/vaultxRouter.ts` — 322,825 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_i.md](./18_READ_RECORDS_20261228_i.md):
+  - `server/services/creationDirector.ts` — 35,625 bytes.
+  - `server/routers/creationDirectorRouter.ts` — 10,994 bytes.
+  - `server/routers/bodyCinemaRouter.ts` — 31,991 bytes.
+  - `server/routers/bodyCinemaCandidateLifecycleRouter.ts` — 11,385 bytes.
+  - `server/routers/bodyCinemaCandidatePlayback.ts` — 6,745 bytes.
+  - `server/services/bodyCinemaHdRenderEngine.ts` — 36,094 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/vaultxRouter.ts`.
-- Next: `server/services/creationDirector.ts`.
+- Last file completed: `server/services/bodyCinemaHdRenderEngine.ts`.
+- Next: `server/services/bodyCinemaCandidateLifecycle.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
