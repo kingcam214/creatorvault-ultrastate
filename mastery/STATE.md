@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **72**; PARTIAL **0**; UNREAD **2,684**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the seventy-two READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **84**; PARTIAL **0**; UNREAD **2,672**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the eighty-four READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -98,9 +98,26 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/creationModelRegistry.test.ts` — 5,078 bytes.
   - `server/services/creationProjectService.ts` — 20,891 bytes.
   - `server/routers/creationProjectsRouter.ts` — 4,018 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_s.md](./18_READ_RECORDS_20261228_s.md):
+  - `server/services/realRenderEngine.ts` — 28,384 bytes.
+  - `server/routers/mediaAssets.ts` — 26,696 bytes.
+  - `server/routers/realEditorRouter.ts` — 10,038 bytes.
+  - `server/routers/trailerRouter.ts` — 19,876 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_t.md](./18_READ_RECORDS_20261228_t.md):
+  - `server/services/trailerEngine.ts` — 29,987 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_u.md](./18_READ_RECORDS_20261228_u.md):
+  - `server/services/audioIntelligenceService.ts` — 29,200 bytes.
+  - `server/services/audioTimelinePlanner.ts` — 9,368 bytes.
+  - `server/services/audioIntelligenceService.test.ts` — 1,651 bytes.
+  - `server/services/audioTimelinePlanner.test.ts` — 2,484 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_v.md](./18_READ_RECORDS_20261228_v.md):
+  - `server/routers/audioIntelligenceRouter.ts` — 3,108 bytes.
+  - `package.json` — 7,057 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_w.md](./18_READ_RECORDS_20261228_w.md):
+  - `server/routers/captionStageRouter.ts` — 38,182 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/creationProjectsRouter.ts`.
-- Next: `server/services/realRenderEngine.ts`.
+- Last file completed: `server/routers/captionStageRouter.ts`.
+- Next: `server/remotion/remotionRenderService.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
