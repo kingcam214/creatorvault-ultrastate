@@ -1,0 +1,5 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Isolated Body Cinema reliability test result
+
+The pinned `server/services/bodyCinemaReliability.ts` and its original `.test.ts` were fully inspected, screened, and staged byte-for-byte outside the repository. A minimal Node Vitest 2.1.9 configuration in the lockfile-installed temporary tree ran with one worker; the seccomp wrapper first verified network sockets were denied. Environment variables were restricted to basic process settings and no credentials were used.
+
+**Result:** 1 file passed, 31 cases passed. This covers only the helper's returned status labels, SQL-clause/parameter construction, stable package key, presence checks, filename normalization and declared extension/MIME validation. It does not test the SQL adapter or a database, validate a checkout session with Stripe, check actual file content or ownership, render or play video, or verify a live deployment. Other suites opened alongside it await complete import/fixture screening and were not run.
