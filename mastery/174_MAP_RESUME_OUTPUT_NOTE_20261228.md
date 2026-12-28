@@ -1,0 +1,7 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Record a repeated unredacted map-output handling mistake on task continuation
+
+# What happened
+
+On this continuation, a command requested `docs/READ_FIRST.md` and the entire large `docs/PLATFORM_MAP.md` with plain `git show`, rather than the screened source reader. The terminal tool reported truncated output and saved a 262,224-byte full-output spool containing the tail of the map; it did not contain the READ-CHECK marker, so that spool is not proof that the beginning was displayed. This repeated the type of handling error previously documented in [the map-output incident](./151_MAP_OUTPUT_REDACTION_NOTE_20261228.md). No source code or production system was changed.
+
+The spool was examined only in memory for several common database credential-URL, quoted secret-assignment and inline database-password shapes, with zero hits for those limited patterns, then deleted from the sandbox. That scan is not exhaustive and does not prove no sensitive data appeared in the output; this record preserves no values. Displayed or retained transcript content cannot be treated as erased. The source map itself remains unchanged in Git. The continuation then used the screened reader for the required first instructions and relevant map sections. Use the screened reader in bounded ranges for all future map/source reads, and do not use raw `git show` for source content.
