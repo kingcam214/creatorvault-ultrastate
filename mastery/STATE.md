@@ -1,0 +1,31 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Honest incremental mastery state and resume instructions
+
+# State — not complete
+
+The owner requires full reading and a substantive per-file record before READ. The prior audit's PARTIAL designations were pattern scans and are reset to UNREAD. Its single READ has been reassessed under the present rule. **Inventory is not mastery.**
+
+## Source-file counts
+
+- Total source paths: **2,756**; READ **5**; PARTIAL **0**; UNREAD **2,751**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the five named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
+  - `docs/READ_FIRST.md` — 2,744 bytes.
+  - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
+  - `client/src/pages/FanSubscribe.tsx` — 1,754 bytes.
+  - `server/routers/stripeCheckout.ts` — 4,815 bytes.
+  - `server/services/stripeCreatorPayouts.ts` — 13,205 bytes.
+- Last file completed: `server/services/stripeCreatorPayouts.ts`.
+- Next file: `server/services/stripeCreatorPayoutEvents.ts`, read in full and write its own understanding record before changing its status.
+- `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
+
+## Reconciliation and boundaries
+
+A fresh `git ls-tree -rlz` at the source commit was independently compared with all 18 prior manifest parts: **2,756 unique paths, 618,805,897 Git blob bytes**, no missing or extra paths and no size mismatches. This is a path/size comparison, not a semantic read, a production disk measurement, or final-gate completion.
+
+Main was reconfirmed at the source SHA. The latest pre-existing mastery branch was `mastery-pack-20261228-0123` at `6795d77ade1a7e147eda9f631bd6ff940970bd52`, with no `mastery/STATE.md`. This work is based on that branch, not on `main`. The prior pack and its conclusions remain historical; their existence does not satisfy the present READ definition.
+
+The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, isolated dependency install, type check, offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
+
+## Resume protocol
+
+Continue in the owner's priority order: money path, VaultX/upload/Body Cinema/checkout; then routers/services/core and the remaining tree, then full GitHub records. Use only GitHub and the package registry as authorized; never access production, any database or provider, start the app, use repository credentials, or follow symlinks. Secret-bearing material may be recorded only by key/type/location and placeholder-or-credential-shaped classification; never emit or retain values. For archives use metadata and entry listings without disk extraction. New files go only under `mastery/`; only `STATE.md` may be updated. Each Markdown file must begin with source commit, date and purpose and stay below 25,000 characters. Push this same branch at every 100 fully read files and whenever stopping. Completion is forbidden until every condition of the owner's gate is met.
