@@ -1,0 +1,17 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of university services and FGH in-memory integration tests
+
+# `server/services/marketplace/systems-fgh.test.ts`
+
+**READ: 333 lines, 12,645 bytes. Status REAL test code against SIMULATED/in-memory models, not real sales or enrollments.** Creates product/checkout/order and immediately asserts delivered, links a course object to a product ID, computes a service sale and logs a combined success message (`:12-115,194-330`). The long complete-enrollment/certificate case is explicitly skipped (`:117-192`), with no reason supplied in the test. The upsell check only requires a nonnegative count (`:253-275`) and thus accepts no recommendations. Its label “real marketplace transaction” (`:2-4`) and console declaration “fully operational” (`:324-330`) overstate what these local object operations prove; no payment processor, persistent enrollment or user-visible delivery is exercised. For the actual isolated execution see [offline test record](./20_OFFLINE_CHECKS_20261228_o.md).
+
+# `server/services/services/marketplace/systems-fgh.test.ts`
+
+**READ: 333 lines, 12,645 bytes. Status REAL test code against SIMULATED/in-memory models.** Separately opened; same blob as the primary test, but relative imports at `:7-9` resolve to the nested marketplace, university and course-engine copies, not the primary helpers. It contains the same explicit skipped full-enrollment case and weak nonnegative-upsell assertion (`:117-192,253-275`). Console success wording at `:324-330` is not evidence of real transactions. See [offline test record](./20_OFFLINE_CHECKS_20261228_o.md).
+
+# `server/services/university/university.ts`
+
+**READ: 543 lines, 13,556 bytes. Status SIMULATED in-memory course/enrollment/certificate model; current creator-facing service UNVERIFIED.** Builds mutable course, module, lesson, enrollment, progress and certificate objects, plus recommendations and marketplace-ID linkage (`:92-399`); no database, checkout or content-provider calls are in this module. The predefined lessons include example-domain video URLs and abbreviated text (`:405-494,502-539`), not evidence of available coursework. `completeLesson` counts arbitrary distinct supplied IDs against course lesson count, without showing membership or enrollment-course validation (`:209-234`); `issueCertificate` has no completion or certificate-enabled check (`:251-269`); both require caller context to assess exposure. Timestamp-and-parent-based module and lesson IDs can collide for rapid creations (`:139,169`), making distinct lessons share an ID; not evidence of an actual creator incident. Root router imports and instantiates the primary helper (`server/routers.ts:11,302`); the FGH test explicitly skips its long enrollment path.
+
+# `server/services/services/university/university.ts`
+
+**READ: 543 lines, 13,556 bytes. Status SIMULATED in-memory model; production reachability UNVERIFIED.** Identical blob to the primary module and no relative imports, but separately opened. The same arbitrary-ID progress, unchecked certificate and timestamp-ID collision risks occur at `:139,169,209-234,251-269`; example lesson links are not real course proof (`:425-487,521-536`). The nested FGH test at `server/services/services/marketplace/systems-fgh.test.ts:8` resolves to this copy, while the root router uses the primary one. No real enrollment or certificate was created.

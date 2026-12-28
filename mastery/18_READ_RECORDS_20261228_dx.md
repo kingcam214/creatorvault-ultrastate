@@ -1,0 +1,21 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of four Body Cinema source, lifecycle, attestation and renderer tests
+
+# `server/services/bodyCinemaBodyDirection.test.ts`
+
+**READ: 407 lines, 22,301 bytes. Status REAL tests against SIMULATED frame/pose evidence.** Exercises the shared treatment registry, conservative source mapping and source-aware plan compilation, checks selected crops, immutable snapshots, unconfirmed detail, gaps, forged plans and no fetch (`:22-71,72-407`). It imports shared definitions, source-map and blueprint helpers (`:1-20`); those helpers also import a database module, so this audit used a rejecting database stub for the pure checks. All 14 original test cases passed with network sockets blocked; this verifies computations on fabricated landmarks, not a real creator's media, independent anatomical detection, rendered video, database or owner acceptance ([test record](./20_OFFLINE_CHECKS_20261228_p.md)). The tests themselves mark the options `planning_only` and `noCandidateGenerated` (`:379-400`), so treating those successful plans as finished videos would contradict the assertions.
+
+# `server/services/bodyCinemaCandidateLifecycle.test.ts`
+
+**READ: 1,304 lines, 54,797 bytes. Status REAL native integration-test source; result in this audit UNVERIFIED.** Uses MySQL pool plus storage fixture and, for some cases, Express loopback listeners (`:1-20,36-74,244-251,473-529,1220-1304`). Checks source qualification and hashing, single candidate reservation, future attachment approval, private playback, review/accept/reject, owner mismatch, byte changes, body-directed plan immutability and same-source concurrent request idempotency (`:257-747,815-1133,1163-1304`). Fixture inputs and time-adjusted watched-review claims are synthetic (`:381-403,749-813`); no real creator acceptance follows from this file. **Not run:** fixture requires a database, forbidden in this audit, and several cases additionally start listeners. No historical passing result or live behavior is inferred.
+
+# `server/services/bodyCinemaCreatorAttestation.mysql.test.ts`
+
+**READ: 163 lines, 12,548 bytes. Status REAL database integration-test source; audit result UNVERIFIED.** Requires an explicitly named temporary MySQL socket and creates its own synthetic database/tables (`:9-34`); it tests admin preview, creator-wide grant, audit event creation, revoke-wins races, stale previews, fail-closed errors and notes (`:35-162`). Test accounts and sources are synthetic. **Not run:** any database contact is forbidden in this audit, even the designed local fixture. The presence of assertions, including 20 races, does not establish they passed here or that current production rows are attested.
+
+# `server/services/bodyCinemaHdLifecycle.test.ts`
+
+**READ: 596 lines, 21,204 bytes. Status REAL synthetic native integration-test source; audit result UNVERIFIED.** Requires database URL, a named temporary storage root and local proof mode; creates schema, generates a test-pattern video and exercises persisted qualification, plan freezing, preparation, gates, ownership, metadata immutability and tamper rejection (`:19-105,107-210,288-596`). The lone test checks render preparation and denials rather than a successful finished candidate; assertions explicitly expect `candidate: null`, `ownerAcceptance: not_reviewed` and no provider call (`:416-443`). **Not run:** MySQL is required, and all databases are forbidden in this audit. It is not proof of a finished production render.
+
+# `server/services/bodyCinemaHdRenderEngine.test.ts`
+
+**READ: 299 lines, 19,004 bytes. Status REAL local renderer test source on SYNTHETIC media.** Tests recipe/filter limits, frame/audio alignment, path and descriptor restrictions, checksum validation, sanitization and symlink handling (`:40-245`). Opt-in native cases generate their own test-color and audio clips with FFmpeg and check actual local output and byte hashes (`:247-299`); they do not show creator footage, production acceptance or a provider render. Two token-bearing example URLs at `:183,243` are explicitly placeholder-shaped; their values were masked and not copied into the audit pack. The isolated test result and any temporary substitutions are recorded separately in [offline checks](./20_OFFLINE_CHECKS_20261228_p.md).

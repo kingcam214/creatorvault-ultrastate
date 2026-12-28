@@ -1,0 +1,119 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Source files 552–647, with sizes and individual understanding records
+
+# Full-file read overrides
+
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_df.md](./18_READ_RECORDS_20261228_df.md):
+  - `server/services/personaContinuitySubmissionGuard.ts` — 7,025 bytes.
+  - `server/services/personaContinuityProviderContract.ts` — 8,425 bytes.
+  - `server/services/personaVideoProvider.ts` — 8,423 bytes.
+  - `server/services/personaVaultContracts.ts` — 8,815 bytes.
+  - `server/services/personaVaultService.ts` — 13,234 bytes.
+  - `server/services/governedKingcamIdentityService.ts` — 14,824 bytes.
+  - `server/services/kingcamFullBodyPerformerService.ts` — 7,126 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dg.md](./18_READ_RECORDS_20261228_dg.md):
+  - `server/services/cloneFrameExtractor.ts` — 4,555 bytes.
+  - `server/services/cloneDatasetBuilder.ts` — 7,347 bytes.
+  - `server/services/cloneAssetQualityScorer.ts` — 8,147 bytes.
+  - `server/services/cloneModelRegistry.ts` — 5,601 bytes.
+  - `server/services/cloneTrainingRunner.ts` — 11,846 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dh.md](./18_READ_RECORDS_20261228_dh.md):
+  - `server/services/videoChainMedia.ts` — 40,147 bytes.
+  - `server/services/videoChainedContinuity.ts` — 26,702 bytes.
+- Additional READ override, documented individually in [18_READ_RECORDS_20261228_di.md](./18_READ_RECORDS_20261228_di.md):
+  - `server/services/videoChainedContinuity.test.ts` — 55,460 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dj.md](./18_READ_RECORDS_20261228_dj.md):
+  - `server/services/qualityGate.ts` — 21,073 bytes.
+  - `server/services/kingcamMediaFactory.ts` — 13,841 bytes.
+  - `server/services/kingcamScriptGenerator.ts` — 12,822 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dk.md](./18_READ_RECORDS_20261228_dk.md):
+  - `server/services/kingcamSupremeSystemService.ts` — 13,503 bytes.
+  - `server/services/topazPrecisionVideoService.ts` — 8,344 bytes.
+  - `server/services/bodyCinemaEditPresets.ts` — 11,014 bytes.
+  - `server/services/trailerRetentionAnalyzer.ts` — 7,944 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dl.md](./18_READ_RECORDS_20261228_dl.md):
+  - `server/services/trailerAssemblyService.ts` — 9,337 bytes.
+  - `server/services/videoAssembly.ts` — 8,856 bytes.
+  - `server/services/services/videoAssembly.ts` — 8,856 bytes.
+  - `server/services/contentGenerationDemo.ts` — 6,076 bytes.
+  - `server/services/services/contentGenerationDemo.ts` — 6,076 bytes.
+  - `server/services/simulatedBots.ts` — 7,372 bytes.
+  - `server/services/services/simulatedBots.ts` — 7,372 bytes.
+  - `server/services/emmaNetwork.ts` — 6,473 bytes.
+  - `server/services/services/emmaNetwork.ts` — 6,473 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dm.md](./18_READ_RECORDS_20261228_dm.md):
+  - `server/services/services/king/killSwitch.ts` — 4,135 bytes.
+  - `server/services/services/kingcamDemoEngine.ts` — 4,725 bytes.
+  - `server/services/services/kingcamScriptGenerator.ts` — 5,760 bytes.
+  - `server/services/services/king/kingOverride.ts` — 6,325 bytes.
+  - `server/services/services/audioProcessing.ts` — 8,780 bytes.
+  - `server/services/services/creatorTools.ts` — 8,013 bytes.
+  - `server/services/services/checkoutBot.ts` — 11,086 bytes.
+  - `server/services/services/marketplace/marketplace.ts` — 10,965 bytes.
+  - `server/services/tts_elevenlabs.ts` — 7,410 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dn.md](./18_READ_RECORDS_20261228_dn.md):
+  - `CREATORVAULT_MASTER_LEARNING_LOG.md` — 14,832 bytes.
+  - `CREATORVAULT_MASTER_UNDERSTANDING.md` — 12,793 bytes.
+  - `CREATORVAULT_EXECUTION_CONSTITUTION.md` — 12,284 bytes.
+  - `KINGCAM_EXECUTION_TRUTH_LEDGER.md` — 2,488 bytes.
+  - `CODEBASE_AUDIT_REPORT.md` — 9,254 bytes.
+  - `MISSING_IMPLEMENTATIONS_AUDIT.md` — 7,393 bytes.
+  - `ORPHANED_SERVICES_AUDIT.md` — 7,080 bytes.
+  - `OWNER_HANDOFF.md` — 21,539 bytes.
+  - `LEARNING_LOG.md` — 116,627 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_do.md](./18_READ_RECORDS_20261228_do.md):
+  - `CREATORVAULT_BIBLE.md` — 114,688 bytes.
+  - `docs/CREATORVAULT_BIBLE.md` — 114,452 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dp.md](./18_READ_RECORDS_20261228_dp.md):
+  - `BODY_CINEMA_EVIDENCE_LEDGER.md` — 23,884 bytes.
+  - `BODY_CINEMA_EVIDENCE_STANDARD.md` — 5,147 bytes.
+  - `PERSONA_VAULT_CHAINED_CONTINUITY_PROOF.md` — 12,503 bytes.
+  - `STRIPE_CONNECT_NET_PAYOUTS_PROOF.md` — 11,660 bytes.
+  - `VIDEO_STUDIO_TIMELINE_PROOF.md` — 5,887 bytes.
+  - `PROOF_PACKET.md` — 16,994 bytes.
+  - `CREATORVAULT_ULTIMATE_TRUTH.md` — 5,746 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dq.md](./18_READ_RECORDS_20261228_dq.md):
+  - `PROOF_PACKET__ADULT_SALES_BOT__END_TO_END.md` — 14,790 bytes.
+  - `ops/current_session/backend_challenge_e2e_patch_proof_20260520.md` — 3,600 bytes.
+  - `ops/current_session/backend_money_truth_patch_proof_20260520.md` — 1,788 bytes.
+  - `ops/current_session/frontend_challenge_e2e_patch_proof_20260520.md` — 2,805 bytes.
+  - `ops/current_session/money_truth_false_revenue_findings_20260520.md` — 3,731 bytes.
+  - `ops/current_session/today_revenue_path_acceptance_checks_20260520.md` — 1,824 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dr.md](./18_READ_RECORDS_20261228_dr.md):
+  - `PROOF_PACKET__CHRISTMAS_LAUNCH_VERIFICATION.md` — 19,596 bytes.
+  - `PROOF_PACKET__VIDEO_TABLE_MIGRATION.md` — 21,216 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ds.md](./18_READ_RECORDS_20261228_ds.md):
+  - `SECURITY_RELEASE_ROTATION_HANDOFF.md` — 11,731 bytes.
+  - `docs/evidence/visual-dna/README.md` — 6,718 bytes.
+  - `testing/controlled-trailer-proof/20260508T042750Z/concat.txt` — 588 bytes.
+  - `testing/controlled-trailer-proof/20260508T042750Z/reports/validation-report.md` — 4,219 bytes.
+  - `testing/controlled-trailer-proof/20260508T043042Z/concat.txt` — 588 bytes.
+  - `testing/controlled-trailer-proof/20260508T043042Z/reports/validation-report.md` — 4,168 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dt.md](./18_READ_RECORDS_20261228_dt.md):
+  - `server/services/hollywoodReplacement.ts` — 10,376 bytes.
+  - `server/services/services/hollywoodReplacement.ts` — 10,376 bytes.
+  - `server/services/coursesServices/coursesServices.ts` — 11,527 bytes.
+  - `server/services/services/coursesServices/coursesServices.ts` — 11,527 bytes.
+  - `server/services/videoStudio.ts` — 13,839 bytes.
+  - `server/services/services/videoStudio.ts` — 13,839 bytes.
+  - `server/services/aiShotGenerator.ts` — 11,770 bytes.
+  - `server/services/cinematicPacingEngine.ts` — 13,172 bytes.
+  - `server/services/adaptiveTrailerPlanner.ts` — 17,215 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_du.md](./18_READ_RECORDS_20261228_du.md):
+  - `server/services/marketplace/systems-fgh.test.ts` — 12,645 bytes.
+  - `server/services/services/marketplace/systems-fgh.test.ts` — 12,645 bytes.
+  - `server/services/university/university.ts` — 13,556 bytes.
+  - `server/services/services/university/university.ts` — 13,556 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dv.md](./18_READ_RECORDS_20261228_dv.md):
+  - `server/services/automatedDirectorService.ts` — 18,398 bytes.
+  - `server/services/services/automatedDirectorService.ts` — 17,798 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dw.md](./18_READ_RECORDS_20261228_dw.md):
+  - `server/services/sceneEnhancementService.ts` — 14,996 bytes.
+  - `server/services/digitalOceanKingcamPerformerWorkerProvisioner.ts` — 7,679 bytes.
+  - `server/services/digitalOceanKingcamRecoveryAuditService.ts` — 7,039 bytes.
+  - `server/services/digitalOceanWanProofWorkerProvisioner.ts` — 7,184 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_dx.md](./18_READ_RECORDS_20261228_dx.md):
+  - `server/services/bodyCinemaBodyDirection.test.ts` — 22,301 bytes.
+  - `server/services/bodyCinemaCandidateLifecycle.test.ts` — 54,797 bytes.
+  - `server/services/bodyCinemaCreatorAttestation.mysql.test.ts` — 12,548 bytes.
+  - `server/services/bodyCinemaHdLifecycle.test.ts` — 21,204 bytes.
+  - `server/services/bodyCinemaHdRenderEngine.test.ts` — 19,004 bytes.
