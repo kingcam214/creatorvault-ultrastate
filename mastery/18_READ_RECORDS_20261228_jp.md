@@ -1,0 +1,7 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full read of historical Drizzle schema snapshot 0013
+
+# `drizzle/meta/0013_snapshot.json` — 206,082 bytes
+
+**REAL historical schema metadata; current database and migration application UNVERIFIED.** The version-5 MySQL snapshot's parent matches 0012 (`:1-5`). Comparing the parsed snapshots in addition to reading every line, 0013 contains 51 tables versus 52 in 0012: `ab_test_variants` is the only removed table and there are no other table-definition changes. The preceding table definition is at `drizzle/meta/0012_snapshot.json:6856` and the corresponding migration is `drizzle/0013_conscious_namor.sql:1` ([migration record](./18_READ_RECORDS_20261228_hm.md)). That migration's table drop would remove its rows if executed; 0014 recreates the table and 0015 drops it again. A recreated empty structure does not restore removed records. No execution, loss or present database state is established.
+
+The earlier orchestration records and their remaining relationships still appear (`:7173` onward); the three optional analysis IDs remain without the corresponding foreign keys, as described in [0012](./18_READ_RECORDS_20261228_jo.md). Remaining snapshots and application behavior must be reviewed separately. All 49 sensitive-pattern masks are schema names, object keys or quoted schema-list identifiers; after whitespace normalization each line also appears in 0012. They are not credential values. No values were recorded and no database or provider was contacted.

@@ -1,0 +1,17 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full reads of old agent guidance, clone configuration, Omega integration and repository README
+
+# `AGENTS.md.backup` — 3,338 bytes
+
+**REAL retained historical instruction backup; current policy is the actual `AGENTS.md`, not this file.** It describes prior white screens, reverted frontends and false success from HTTP/PM2 checks (`:14-23`), and calls for tracing source to build to deployment to visible UI (`:24-50`) with honest uncertainty (`:53-86`). These are historical cautions, not evidence of current site state. The owner's present read-only boundary supersedes its change/deploy workflow. No execution error asserted.
+
+# `CLONE_ENGINE_ENV.md` — 1,847 bytes
+
+**PLANNED/UNVERIFIED provider configuration guidance.** Environment names and locations: `REPLICATE_API_TOKEN` `:7`, `REPLICATE_CLONE_MODEL_ID` `:8`, `REPLICATE_CLONE_VERSION` `:9`, `REPLICATE_CLONE_TRIGGER_WORD` `:10`, `POLLO_API_KEY` `:11`, `ELEVENLABS_API_KEY` `:12`, `KINGCAM_ELEVEN_VOICE_ID` `:13`, `KINGCAM_CLONE_IMAGE_URL` `:14`, `OPENAI_API_KEY` `:15`, `RUNWAY_API_KEY` `:21`, `LUMA_API_KEY` `:24`, `MINIMAX_API_KEY` `:27`. The API-key/token assignments in these locations are blank placeholders; provider/model identifiers are configuration references and their values are not recorded here. A status badge based on whether a key exists (`:30-35`) is not proof of provider authentication or generated media. No value was used and no provider was contacted.
+
+# `OMEGA_MERGE_INTEGRATION.md` — 15,993 bytes
+
+**REAL historical design/merge report; deployed protection UNVERIFIED.** It describes FEPL, failsafe, zero-billing, kill switch and override services/routers (`:39-287`), gives an illustrative substring-based King check (`:291-304`), says logs are in memory (`:457-478`), and lists future integration tests and UI (`:356-455`). Its absolute claims of economic protection (`:45-49,67-77,106-117,504-512`) are contradicted by narrower source behavior: local synthetic probes found FEPL negative margin and failsafe valid despite errors, while zero-billing is a reason-string helper rather than a universal interceptor ([individual source and tests](./18_READ_RECORDS_20261228_bl.md)). In-memory audit records do not guarantee durable history. The optional `KING_USER_ID` reference at `:465` is a placeholder; no value was used. No actual loss or unauthorized transaction is inferred.
+
+# `README.md` — 10,340 bytes
+
+**REAL repository introduction with mixed historic claims; runtime UNVERIFIED.** It identifies sectors, tools, proposed payouts, brands, architecture and economic percentages (`:7-105,227-272`) and links useful standards and test protocols (`:193-202`). The file starts with the old project title and contains no top-of-file `READ_FIRST` block (`:1-6`), so the later desired README reminder is not present in this source revision. It recommends Railway at `:176-189` but separately says the current documented path is a VPS runner at `:195`; the former is historical, not a release instruction. Claims of instant payouts, working AI clone, 2,000+ creators, and completed live streaming (`:30-48,300-310`) are not proven by this README. `DATABASE_URL`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `VITE_STRIPE_PUBLISHABLE_KEY` examples at `:165-169` are placeholder-shaped; no credential values were used. No server, provider or database was accessed.
