@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **59**; PARTIAL **0**; UNREAD **2,697**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the fifty-nine READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **59**; PARTIAL **1**; UNREAD **2,696**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the fifty-nine READ and one PARTIAL named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -80,9 +80,9 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/services/bodyCinemaGoldStandardService.ts` — 7,928 bytes.
   - `server/services/bodyCinemaProviderRouter.ts` — 23,630 bytes.
   - `server/services/bodyCinemaAIStack.ts` — 14,854 bytes.
-- PARTIAL: none.
+- PARTIAL: `server/services/governedPolloService.ts` — 273,517 bytes; lines 1–1500 of 4,486 opened; notes in [22_GOVERNED_POLLO_PARTIAL_20261228_a.md](./22_GOVERNED_POLLO_PARTIAL_20261228_a.md).
 - Last file completed: `server/services/bodyCinemaAIStack.ts`.
-- Next: `server/services/governedPolloService.ts`.
+- Next: `server/services/governedPolloService.ts`, lines 1501–4486; then write an individual full-file record before marking READ.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
