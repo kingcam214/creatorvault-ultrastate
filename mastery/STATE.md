@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **1,000**; PARTIAL **0**; UNREAD **1,756**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,000 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **1,100**; PARTIAL **0**; UNREAD **1,656**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 1,100 READ identified below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, first 200 source paths and sizes, each linked to a full-file record: [21_SOURCE_READ_INDEX_200.md](./21_SOURCE_READ_INDEX_200.md).
 - READ overrides, source paths 201–400, each linked to a full-file record: [22_SOURCE_READ_INDEX_201_400.md](./22_SOURCE_READ_INDEX_201_400.md).
 - READ overrides, source paths 401–551, each linked to a full-file record: [23_SOURCE_READ_INDEX_401_551.md](./23_SOURCE_READ_INDEX_401_551.md).
@@ -39,9 +39,37 @@ The owner requires full reading and a substantive per-file record before READ. T
 - READ overrides, source paths 968–975, each linked to a full-file record: [51_SOURCE_READ_INDEX_968_975.md](./51_SOURCE_READ_INDEX_968_975.md).
 - READ overrides, source paths 976–991, each linked to a full-file record: [52_SOURCE_READ_INDEX_976_991.md](./52_SOURCE_READ_INDEX_976_991.md).
 - READ overrides, source paths 992–1,000, each linked to a full-file record: [53_SOURCE_READ_INDEX_992_1000.md](./53_SOURCE_READ_INDEX_992_1000.md).
+- READ overrides, source paths 1,001–1,004, each linked to a full-file record: [55_SOURCE_READ_INDEX_1001_1004.md](./55_SOURCE_READ_INDEX_1001_1004.md).
+- READ overrides, source paths 1,005–1,006, each linked to a full-file record: [56_SOURCE_READ_INDEX_1005_1006.md](./56_SOURCE_READ_INDEX_1005_1006.md).
+- READ overrides, source path 1,007, linked to a full-file record: [57_SOURCE_READ_INDEX_1007_1007.md](./57_SOURCE_READ_INDEX_1007_1007.md).
+- READ overrides, source path 1,008, linked to a full-file record: [58_SOURCE_READ_INDEX_1008_1008.md](./58_SOURCE_READ_INDEX_1008_1008.md).
+- READ overrides, source path 1,009, linked to a full-file record: [59_SOURCE_READ_INDEX_1009_1009.md](./59_SOURCE_READ_INDEX_1009_1009.md).
+- READ overrides, source path 1,010, linked to a full-file record: [60_SOURCE_READ_INDEX_1010_1010.md](./60_SOURCE_READ_INDEX_1010_1010.md).
+- READ overrides, source path 1,011, linked to a full-file record: [61_SOURCE_READ_INDEX_1011_1011.md](./61_SOURCE_READ_INDEX_1011_1011.md).
+- READ overrides, source paths 1,012–1,017, linked to full-file records: [62_SOURCE_READ_INDEX_1012_1017.md](./62_SOURCE_READ_INDEX_1012_1017.md).
+- READ overrides, source paths 1,018–1,021, linked to full-file records: [63_SOURCE_READ_INDEX_1018_1021.md](./63_SOURCE_READ_INDEX_1018_1021.md).
+- READ overrides, source paths 1,022–1,027, linked to full-file records: [64_SOURCE_READ_INDEX_1022_1027.md](./64_SOURCE_READ_INDEX_1022_1027.md).
+- READ overrides, source paths 1,028–1,044, linked to full-file records: [65_SOURCE_READ_INDEX_1028_1044.md](./65_SOURCE_READ_INDEX_1028_1044.md).
+- READ overrides, source paths 1,045–1,054, linked to full-file records: [66_SOURCE_READ_INDEX_1045_1054.md](./66_SOURCE_READ_INDEX_1045_1054.md).
+- READ overrides, source paths 1,055–1,059, linked to full-file records: [67_SOURCE_READ_INDEX_1055_1059.md](./67_SOURCE_READ_INDEX_1055_1059.md).
+- READ overrides, source paths 1,060–1,064, linked to full-file records: [68_SOURCE_READ_INDEX_1060_1064.md](./68_SOURCE_READ_INDEX_1060_1064.md).
+- READ overrides, source paths 1,065–1,068, linked to full-file records: [69_SOURCE_READ_INDEX_1065_1068.md](./69_SOURCE_READ_INDEX_1065_1068.md).
+- READ overrides, source paths 1,069–1,072, linked to full-file records: [70_SOURCE_READ_INDEX_1069_1072.md](./70_SOURCE_READ_INDEX_1069_1072.md).
+- READ overrides, source paths 1,073–1,075, linked to full-file records: [71_SOURCE_READ_INDEX_1073_1075.md](./71_SOURCE_READ_INDEX_1073_1075.md).
+- READ overrides, source paths 1,076–1,078, linked to full-file records: [72_SOURCE_READ_INDEX_1076_1078.md](./72_SOURCE_READ_INDEX_1076_1078.md).
+- READ overrides, source paths 1,079–1,081, linked to full-file records: [73_SOURCE_READ_INDEX_1079_1081.md](./73_SOURCE_READ_INDEX_1079_1081.md).
+- READ overrides, source paths 1,082–1,084, linked to full-file records: [74_SOURCE_READ_INDEX_1082_1084.md](./74_SOURCE_READ_INDEX_1082_1084.md).
+- READ overrides, source paths 1,085–1,090, linked to full-file records: [75_SOURCE_READ_INDEX_1085_1090.md](./75_SOURCE_READ_INDEX_1085_1090.md).
+- READ overrides, source paths 1,091–1,094, linked to full-file records: [76_SOURCE_READ_INDEX_1091_1094.md](./76_SOURCE_READ_INDEX_1091_1094.md).
+- READ override, source path 1,095, linked to its full-file record: [77_SOURCE_READ_INDEX_1095_1095.md](./77_SOURCE_READ_INDEX_1095_1095.md).
+- READ override, source path 1,096, linked to its full-file record: [78_SOURCE_READ_INDEX_1096_1096.md](./78_SOURCE_READ_INDEX_1096_1096.md).
+- READ override, source path 1,097, linked to its full-file record: [79_SOURCE_READ_INDEX_1097_1097.md](./79_SOURCE_READ_INDEX_1097_1097.md).
+- READ override, source path 1,098, linked to its full-file record: [80_SOURCE_READ_INDEX_1098_1098.md](./80_SOURCE_READ_INDEX_1098_1098.md).
+- READ override, source path 1,099, linked to its full-file record: [81_SOURCE_READ_INDEX_1099_1099.md](./81_SOURCE_READ_INDEX_1099_1099.md).
+- READ override, source path 1,100, linked to its full-file record: [82_SOURCE_READ_INDEX_1100_1100.md](./82_SOURCE_READ_INDEX_1100_1100.md).
 - PARTIAL: none.
-- Last file completed: `client/src/components/ui/alert.tsx`.
-- Next: `client/src/pages/DailyRevenueEngineCommandCenter.tsx`, then remaining priority client paths and GitHub records.
+- Last file completed: `client/src/pages/CreatorTools.tsx`.
+- Next: `client/src/pages/ApparelLab.tsx`, then remaining priority client paths and GitHub records.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD.
 
 ## Reconciliation and boundaries

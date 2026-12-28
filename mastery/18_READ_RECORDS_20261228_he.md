@@ -1,0 +1,7 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC | Purpose: Full component showcase client review
+
+# `client/src/pages/ComponentShowcase.tsx` — 58,315 bytes, 1,437 lines
+
+**READ; SIMULATED developer showcase, routed in source.** `/_dev/components` mounts this component (`client/src/App.tsx:291,645`). It demonstrates shared UI controls, form inputs, calendar/time picking, menus, dialogs, tabs, toast variants, layout, pagination and theme toggling (`:1-175,229-1437`). State such as fruit, date, page and progress is local (`:176-188,708-776`). The three invoice rows are hard-coded examples rather than payment records (`:780-811`), and account/password Save buttons have no persistence handlers (`:893-955`). The dialog's success toast and browser-console text echo the user's local input but do not save it to a server (`:196-203,1023-1055`); do not enter secrets in the demo. AI chat uses a 1.5-second delayed canned reply, explicitly labelled demo, rather than a live model (`:190-194,212-227,1394-1422`).
+
+The first bold-style toggle is mistakenly labelled for assistive technology as “Toggle italic” (`:1221-1229`), a small accessibility contradiction; not browser-tested. The example alert says a session expired (`:880-885`), but is static demonstration copy, not an authentication status. The component uses imported UI primitives and `ThemeContext`; no application transaction, database, model or provider operation is established by this page. No browser was opened.
