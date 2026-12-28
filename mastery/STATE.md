@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **120**; PARTIAL **0**; UNREAD **2,636**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 120 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **132**; PARTIAL **0**; UNREAD **2,624**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the 132 READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -161,9 +161,28 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `server/routers/recruiterOSRouter.ts` — 15,640 bytes.
 - Additional READ override, documented in [18_READ_RECORDS_20261228_ag.md](./18_READ_RECORDS_20261228_ag.md):
   - `server/routers/creatorOutreachRouter.ts` — 37,990 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_ah.md](./18_READ_RECORDS_20261228_ah.md):
+  - `server/routers/creatorWorkspace.ts` — 22,679 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_ai.md](./18_READ_RECORDS_20261228_ai.md):
+  - `server/services/localTrailerCut.ts` — 14,291 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aj.md](./18_READ_RECORDS_20261228_aj.md):
+  - `server/routers/creatorTools.ts` — 12,329 bytes.
+  - `server/services/creatorTools.ts` — 10,650 bytes.
+  - `server/routers/creatorVideoEditorRouter.ts` — 7,907 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ak.md](./18_READ_RECORDS_20261228_ak.md):
+  - `server/services/viralOptimizer.ts` — 1,593 bytes.
+  - `server/services/thumbnailGenerator.ts` — 1,774 bytes.
+  - `server/services/adOptimizer.ts` — 14,774 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_al.md](./18_READ_RECORDS_20261228_al.md):
+  - `server/services/kingcamAI.ts` — 29,851 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_am.md](./18_READ_RECORDS_20261228_am.md):
+  - `server/services/polloEmergencyFreeze.ts` — 1,880 bytes.
+  - `server/services/polloEmergencyFreeze.test.ts` — 2,712 bytes.
+- Additional READ override, documented in [18_READ_RECORDS_20261228_an.md](./18_READ_RECORDS_20261228_an.md):
+  - `server/services/creatorAnalytics.ts` — 19,020 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/creatorOutreachRouter.ts`.
-- Next: `server/routers/creatorWorkspace.ts`.
+- Last file completed: `server/services/creatorAnalytics.ts`.
+- Next: `server/routers/analytics.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
@@ -172,9 +191,9 @@ A fresh `git ls-tree -rlz` at the source commit was independently compared with 
 
 Main was reconfirmed at the source SHA. The latest pre-existing mastery branch was `mastery-pack-20261228-0123` at `6795d77ade1a7e147eda9f631bd6ff940970bd52`, with no `mastery/STATE.md`. This work is based on that branch, not on `main`. The prior pack and its conclusions remain historical; their existence does not satisfy the present READ definition.
 
-The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, type check, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
+The old tally listed 39 branches, 31 PRs, 24 issues and 1,228 workflow runs, with 400 failed runs. Those are starting inventory figures, not proof that any complete item, diff, review, or log has been read in this task; refreshed counts and exact unavailable-at-source API responses remain required. Commit-by-commit history, full branches and records, failure logs, reachable-history credential location scan, comprehensive offline tests, all required connection cards, 60-question test, and 100 independent claim rechecks remain incomplete. Do not treat unavailable logs as closed without the exact source response.
 
-The pinned root manifest and lockfile were installed successfully outside the repo at `/tmp/cv-lock-audit-20261228/project`, using pnpm 10.4.1, `--frozen-lockfile --ignore-scripts`, an isolated empty configuration/home/store, and the npm registry. No app or installation lifecycle script was run. Lockfile version 9, registry resolution metadata, absence of tracked `.npmrc`/pnpm hook and the manifest were inspected before installation; the complete lockfile has not yet been semantically READ. Three standalone caption scripts passed offline with only local import extensions adapted in scratch copies; these are not the full suite. The TypeScript configuration has been fully read; the requested check still needs safely staged, secret-sanitized source and complete test/import safety review. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
+The pinned root manifest and lockfile were installed successfully outside the repo with lifecycle scripts disabled. TypeScript 5.9.3 compiler API reported **zero diagnostics** for 981 configured root files using a memory-only source view, no emit, incremental disabled, network sockets blocked, and both tracked repository symlinks omitted; an independent path count matched. This is not a direct CLI invocation and excludes the tests and other paths specified by `tsconfig.json`. Two reviewed mocked/pure Vitest suites passed eight tests with network sockets blocked; three caption assertion scripts also passed with temporary local import adaptations. See [20_OFFLINE_CHECKS_20261228_a.md](./20_OFFLINE_CHECKS_20261228_a.md) for failures, environment and limitations; the comprehensive test/import safety review remains. A placeholder-shaped `JWT_SECRET` fallback was inadvertently displayed during one local source read; its value was not written into the pack. Future screening must also identify literal fallbacks following sensitive environment-variable references.
 
 ## Resume protocol
 
