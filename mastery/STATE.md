@@ -6,8 +6,8 @@ The owner requires full reading and a substantive per-file record before READ. T
 
 ## Source-file counts
 
-- Total source paths: **2,756**; READ **84**; PARTIAL **0**; UNREAD **2,672**; UNAVAILABLE-AT-SOURCE **0**.
-- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the eighty-four READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
+- Total source paths: **2,756**; READ **100**; PARTIAL **0**; UNREAD **2,656**; UNAVAILABLE-AT-SOURCE **0**.
+- Every source path and its Git blob size is listed in the existing [18 manifest parts](./16_COVERAGE_MANIFEST_a.md) (`16_COVERAGE_MANIFEST_a.md` through `16_COVERAGE_MANIFEST_r.md`). Treat their old status labels as superseded: all paths are UNREAD except the one hundred READ named below. This default-plus-exceptions representation keeps this state file under the size limit without altering the old files.
 - READ overrides, all supported by complete-file reads and individual records in [18_READ_RECORDS_20261228_a.md](./18_READ_RECORDS_20261228_a.md):
   - `docs/READ_FIRST.md` — 2,744 bytes.
   - `docs/PLATFORM_MAP.md` — 1,187,026 bytes.
@@ -115,9 +115,30 @@ The owner requires full reading and a substantive per-file record before READ. T
   - `package.json` — 7,057 bytes.
 - Additional READ override, documented in [18_READ_RECORDS_20261228_w.md](./18_READ_RECORDS_20261228_w.md):
   - `server/routers/captionStageRouter.ts` — 38,182 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_x.md](./18_READ_RECORDS_20261228_x.md):
+  - `server/remotion/remotionRenderService.ts` — 42,837 bytes.
+  - `shared/captionEngineIntelligence.ts` — 10,373 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_y.md](./18_READ_RECORDS_20261228_y.md):
+  - `scripts/test-caption-engine-intelligence.ts` — 1,337 bytes.
+  - `shared/captionEngine.ts` — 22,204 bytes.
+  - `shared/captionEnginePresentation.ts` — 4,867 bytes.
+  - `shared/captionEngineQuality.ts` — 7,585 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_z.md](./18_READ_RECORDS_20261228_z.md):
+  - `scripts/test-caption-engine-presentation.ts` — 1,400 bytes.
+  - `scripts/test-caption-engine-quality.ts` — 1,497 bytes.
+  - `server/routers/smartCaptions.ts` — 10,181 bytes.
+  - `client/src/pages/CaptionStage.tsx` — 37,656 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_aa.md](./18_READ_RECORDS_20261228_aa.md):
+  - `server/routers.ts` — 49,709 bytes.
+  - `server/services/cloneCaptionGenerator.ts` — 4,381 bytes.
+  - `scripts/render-caption-engine-supreme-proof.ts` — 2,081 bytes.
+  - `scripts/verify-caption-stage-render.ts` — 2,101 bytes.
+- Additional READ overrides, documented individually in [18_READ_RECORDS_20261228_ab.md](./18_READ_RECORDS_20261228_ab.md):
+  - `server/routers/marketplace.ts` — 14,788 bytes.
+  - `server/routers/storefrontRouter.ts` — 1,949 bytes.
 - PARTIAL: none.
-- Last file completed: `server/routers/captionStageRouter.ts`.
-- Next: `server/remotion/remotionRenderService.ts`.
+- Last file completed: `server/routers/storefrontRouter.ts`.
+- Next: `server/routers/vaultPay.ts`.
 - `AGENTS.md` was opened earlier, but one sensitive-looking line was withheld and no new individual understanding record exists; it remains UNREAD. Opening selected excerpts of `client/src/App.tsx` does not make that file READ.
 
 ## Reconciliation and boundaries
