@@ -1,0 +1,7 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-29 UTC | Purpose: Resume the incomplete release-preflight branch comparison honestly
+
+# In progress, not a completed branch read
+
+Branch `fix/release-preflight` head `f9b423c60bca9f34b0aed1b883673d71084f4946`, merge base `529e6daa67cff914ef5e8426d2c18ec0198b8190`. The full 60-line merge-base-to-head forward-only diff has been opened: `scripts/cv_transaction.py` replaces strict `Path.resolve` with `os.path.realpath` for internal dependency symlinks; `scripts/cv_transaction_test.py` adds five synthetic tests permitting internal existing/dangling links and rejecting outside/absolute links. No live deployment is proved by this branch.
+
+Pinned-main-to-branch comparison is 25 paths, 6 insertions, 5,083 deletions, 5,424 diff lines and 1,293,209 bytes. Only lines **1–620 of 5,424** have been opened using `/tmp/cv-branch-diff-read.py`; resume at **621**. Lines 1–13 show the old branch snapshot lacks the later `docs/**` workflow ignore, and lines 14 onward start a 3,744-line map that exists on the later main snapshot. The opened route and page inventories distinguish routed code, redirects, unmounted pages and stubs but do not prove live operation. Minus signs in this direction show later main content absent from the old branch, not a proposal to delete it. Open every remaining line in bounded chunks and inspect withheld sensitive-context lines nonliterally before recording every changed path individually. Do not count this comparison complete until then.
