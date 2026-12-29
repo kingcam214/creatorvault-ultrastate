@@ -1,0 +1,11 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-29 UTC | Purpose: Full historical workflow read of a package-prerequisite guard failure
+
+# [Run 37149470868](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/37149470868): package simulation blocked the release
+
+The complete redacted run metadata, all 462 lines of the sole job log and the seven-line system log were opened. Main push `e0ca4c14cf0f717e8180abd59c1bad8fc803d080`, run 1098, attempt 1, job `111280067807`, began 2026-10-03 19:52:29 UTC and failed in step 10, **Isolated regression prerequisite availability**. The exact reported error at 19:53:49 UTC was `UNSAFE_PREREQUISITE_PACKAGE_CHANGE`, followed by exit code 1.
+
+The logged step checks for MariaDB server/client/dump utilities and FFmpeg tools, runs `apt-get update`, and simulates installing missing packages without upgrades or recommendations. It refuses to proceed when the simulation lists a removal or an `Inst` line with an existing-version bracket. The plan was redirected to a temporary file, so this log does not identify which package or proposed change matched. The package-install command follows the guard and was not reached. An update of package indexes and temporary-file creation preceded the rejection, so the step was not wholly read-only.
+
+Before that failure, checkout's runner-workspace cleanup removed `dist/` and `node_modules/`, and dependencies were reinstalled. Historical security-release tests reported 598 passing plus 18 workflow-permission tests; 48 security tests passed. A focused type check reported no diagnostics in 12 owned files but noted 35 dependency diagnostics and explicitly did not assert a whole-project check. The failure occurred before the later feature regressions, whole-project compiler, artifact build, or deployment controller. These historical test results do not prove a live product flow or today's server state.
+
+The following main push `06c7ea08020f301145414d941a478c3865252f83` changed the approach to private extracted database tools, but whether it solved any specific package conflict cannot be established because the rejected simulated plan is not logged. No present system, provider or database was contacted for this reading. Controls or deployment changes are NOT AUTHORIZED by this evidence.

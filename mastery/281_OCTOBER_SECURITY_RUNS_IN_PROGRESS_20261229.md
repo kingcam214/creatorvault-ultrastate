@@ -1,0 +1,25 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-29 UTC | Purpose: Explain three successive October security-release failures from complete available run evidence
+
+# Three October 3 failures: successive guards, incomplete diagnostic detail
+
+Each linked run is a completed main-branch push for `Deploy to CreatorVault VPS`, workflow 263120976, one attempt and one failed self-hosted `deploy` job. We opened the complete run metadata, job/log inventory, every line of the available `0_deploy.txt` and seven-line `deploy/system.txt` for each. Values in environment, credential and URL contexts were withheld; only safe result fields from the withheld failure line in run 1094 were recovered. Job step 13 was named `Deploy approved security release and rotate JWT locally`; a step name does not prove that rotation or deployment happened.
+
+| Run and job | Push and start | Result and first logged failure |
+| --- | --- | --- |
+| [37129502935, run 1094](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/37129502935), job 111221621255 | `00138844498c7f11b6d0dd008e5bce1315e66001`; 14:24:54 UTC | At 14:28:02 UTC, job-log line 922 reports `FAIL`, `UNPROVEN_ACTIVE_SECRET_SOURCE`; no phase or recovery field was present in the recovered status object. Exit 1. |
+| [37130271428, run 1095](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/37130271428), job 111223830671 | `ee6825566b41b369904c8a049913b72c01ca0840`; 14:37:36 UTC | At 14:40:44 UTC, line 921 reports `FAIL`, `SUPERVISED_RELEASE_FAILED`, phase `preflight`, recovery `NONE`; exit 1. |
+| [37130961582, run 1096](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/37130961582), job 111225802815 | `985144d35c40d294cf5548c7ba5d0110cbd82910`; 14:48:44 UTC | At 14:52:07 UTC, line 921 reports `FAIL`, `PRE_RELEASE_OWNER_READ_FAILED`, phase `preflight`, recovery `NONE`; exit 1. |
+
+## What happened before failure
+
+In each run the runner checked out the respective main commit. Checkout cleaned its runner workspace `dist/` and `node_modules/` before reinstalling dependencies; those log entries do not identify deleted live application files. Each logged 48 security tests passing, 18 GitHub-workflow permission-preflight tests passing, the targeted security compiler reporting zero security-owned diagnostics with 43 dependency diagnostics, then a whole-project `pnpm check`, a successful build, and security artifact preparation. The security-release suite totals were respectively **581**, **595**, and **596** passing tests. These are logged historical test/build results, not proof of fan, creator, payment or live-platform functionality.
+
+The final step called `deploy_work_to_prod.sh` under `sudo`; permission-maintenance inspection recorded the then-running process as online and returned `PRODUCTION_PERMISSION_MAINTENANCE=PASS` in all three. In run 1094, lines 914 and 920 explicitly report that maintenance changed `/root/creatorvault/dist/index.js` mode from `644` to `640`, reporting bytes preserved. Therefore at least that production-file metadata change occurred before the failure; the failed-run label must not be misread as proof that nothing changed. The logs alone do not establish all production side effects. Runs 1095 and 1096 reported that file already at `640` and do not log a corresponding repair.
+
+## What each code means, and what remains unknown
+
+- At historical commit `0013884`, `scripts/securityReleasePolicy.ts:257–275` checks the runtime process state and then requires the expected working directory and an actual Node command, together with either a process signing-source match or both verified application dotenv loading and absence of an initial key. `UNPROVEN_ACTIVE_SECRET_SOURCE` corresponds to that second combined check. The log does not disclose which subcondition failed; do not claim the key was wrong or that it was rotated.
+- At historical `ee68255`, `scripts/securityReleaseRunner.ts:1721–1746` executes the supervisor, reads its journal, and chooses a journal code when available or the generic `SUPERVISED_RELEASE_FAILED` otherwise. Run 1095 reports the generic code and `preflight`; it does not reveal the underlying exception or journal contents. It is not evidence of the later owner-read code in run 1096.
+- At historical `985144d`, `scripts/securityReleaseVerification.ts:236–311` performs the pre-release login/owner proof. The code at 307–311 requires the owner-read response to have HTTP 200 and a numeric `total` in its unwrapped result. Run 1096's `PRE_RELEASE_OWNER_READ_FAILED` shows that this combined check rejected its result, but does not log the actual response status or body. Which part failed and why remains unproven.
+
+These codes occurred on different commits at different times. The generic failure in run 1095 cannot be retroactively renamed or causally equated to run 1096. Neither the passing build nor the failed status proves the live release identity, successful session rotation, or present-day service health. We did not rerun any workflow, access the server or database, or change application code.
