@@ -1,0 +1,21 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-29 UTC | Purpose: Two additional full workflow metadata and log reads and distinct controller failures
+
+# Passing tests did not make these releases pass
+
+The full GitHub metadata, each available job log entry and the system log were opened with sensitive values withheld. This is historical evidence; this audit did not contact the live site, runner, database or providers, rerun a job, or inspect a live customer journey.
+
+## October 20: the release controller reported a schema mismatch
+
+[Run 39488166340](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/39488166340), 19:59–20:08 UTC, pushed main `4a3b5609f7849f547af38541550658979dbec222` using `deploy.yml`. The self-hosted `deploy` job failed step 20, **Verify existing approved additive schema and deploy without rotating sessions**. Its complete job log (1,345 lines) and system log (seven lines) were read. Prior to the final controller call, the historical log reports passing security suites of 598 and 18 tests, another 48 targeted security tests, 58 payout, 57 persona, 27 video, 29 release and 156 Body Cinema tests; full `pnpm check`, server build and client build also finished. At 20:08:56 UTC the controller returned `{"result":"FAIL","code":"BODY_CINEMA_PHASE_A_POST_DDL_SCOPE_SCHEMA_MISMATCH","phase":"migrating"}` and exit 1. A 20:00:14 diagnostic reported 35,155,603,456 bytes available at that historical moment, not current free space.
+
+**What this establishes:** the final release step failed with that specific code after earlier synthetic checks and builds passed. **What it does not:** precisely which production DDL, if any, actually ran, its consequences, the exact schema difference, or current production state. Synthetic tests exercising DDL in an isolated fixture cannot prove a production database change. [PR 22's historical schema and concurrency record](./219_BODY_CINEMA_SAME_SOURCE_PR_22_20261228.md) is relevant background, but its review warnings are not established as the cause of this run.
+
+## December 3: the controller's health request returned 403
+
+[Run 47209777470](https://github.com/kingcam214/creatorvault-ultrastate/actions/runs/47209777470), 21:44–21:53 UTC, pushed main `176330d6f08625746d177fc6bb574972060b8b52`, a harmless release proof marker, through `deploy.yml`. The self-hosted `deploy` job failed step 24, **Verify existing approved additive schema and deploy without rotating sessions**. Full job log (1,600 lines) and seven-line system log were read, including the separately recovered lines 1051–1209. The log shows historical synthetic security, payout, persona, release and Body Cinema suites passing, followed by a completed full `pnpm check`, server build and client build. The build warned about large chunks; that warning is not the final failure.
+
+At 21:53:42 UTC the controller returned `{"result":"FAIL","code":"CONSOLIDATED_TRANSACTION_HEALTH_HTTP_403","phase":"migrating"}` and exit 1. The start-of-job available-byte figure was 7,481,352,192 against a 7,112,200,192 minimum; after checkout and installation, the 21:44:45 diagnostic reported 4,285,894,656 bytes available. These measurements concern different times and do not establish present capacity. The 403 is the result of the controller's particular health request; it is not proof that the whole website was down, an explanation of why that request was denied, or proof that migrations or data changes happened. [PR 33](./211_GITHUB_PULLS_33_43_51_52_54_20261228.md) later changed a health-check user agent, but that later change by itself does not prove the cause of this earlier 403.
+
+## Distinct failure modes
+
+The October schema-mismatch code, December 3 health-request 403, December 21 generic `CONSOLIDATED_TRANSACTION_FAILED` ([record](./237_RELEASE_AND_SPARSE_CHECKOUT_FAILURES_20261229.md)) and later supervisor `INVALID_METADATA` ([record](./128_RUN_51868065557_FULL_READ_20261228.md)) are distinct reported outcomes, not interchangeable root causes. Earlier codes printed by diagnostics are previous state observations, not automatically the cause of the current run. A passed build, a test summary or an endpoint response is not proof of a real fan payment, content delivery, creator payout or finished media output.
