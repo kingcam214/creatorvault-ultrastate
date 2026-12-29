@@ -1,0 +1,23 @@
+Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-29 UTC | Purpose: Full pinned-main comparison of the historical Body Cinema HD attestation fixture branch
+
+# `fix/body-cinema-hd-attestation-fixture`
+
+Starting head `e1837f8987299d4750d8a575530ddb20782ef393`; merge base with pinned main `9d6f31606c8ca28a09bcbdf03bf2b63fd35a3bf0`. All eleven main-to-branch path diffs were opened to their ends; the 3,750-line map comparison was read in bounded ranges. The diff reader withheld 19 lines on broad sensitive-context rules: 16 map lines, one read-first line and two test lines. Their nonliteral portions were separately inspected with string values removed. They concern map route/data-status entries, payment and credential-scan caveats, safe operating rules, and a test that simulates a service error and checks it is not exposed in the response. The pinned-main map and read-first files had independently been read in full with credential values protected. No secret value is reproduced here.
+
+The actual **forward change from the merge base** is only `server/services/bodyCinemaHdLifecycle.test.ts` (27 additions), not the apparent deletion of later main work. It creates synthetic `platform_settings` inside an isolated private-socket MySQL fixture; tests that an unattested HD render is denied, inserts an active synthetic owner attestation, and expects `not_active` then `allowed` audit reasons before the existing conflict check. This is test-fixture alignment with a newly required production gate, not a schema change or proof of real creator consent. See [PR 51](./211_GITHUB_PULLS_33_43_51_52_54_20261228.md) and the historical [fixture-failure and release reads](./233_RUN_METADATA_AND_FIXTURE_RELEASE_20261229.md).
+
+## Full main-to-old-branch differences
+
+1. `.github/workflows/deploy.yml`: the older tree lacks the later docs-only `paths-ignore` trigger exclusion. This does not itself show a release or propose its removal.
+2. `docs/READ_FIRST.md`: the complete 21-line main document is absent in the older tree; its rules for map reading, connection cards, map-last, and no unapproved deletion were introduced later.
+3. `docs/PLATFORM_MAP.md`: all 3,744 pinned-main lines are absent from the older tree. Its detailed map is an evidence index and explicitly separates source evidence from production proof. This is chronological absence, not a proposed map deletion. The 16 withheld-context rows were inspected as described above; no credential values retained.
+4. `scripts/consolidatedRelease.test.ts`: the old version lacks the later test asserting that exactly the owner-reviewed privileged inventory is accepted and additions, removals, or altered bytes are rejected.
+5. `scripts/consolidatedReleasePolicy.ts`: it lacks the later approved inventory hash, inventory path allowance, hash assertion function, per-commit check and current-checkout assertion. The existing migration-controller check remains in the surrounding comparison. An older version is not authorization to remove those safeguards.
+6. `scripts/security-privileged-procedures.json`: the old inventory lacks `bodyCinema.attestationAdmin.uncovered`, the later owner coverage procedure.
+7. `server/routers/bodyCinemaAttestationRouter.test.ts`: the later 49-line test file is absent. Its mocked HTTP tests check anonymous 401 before service access, ordinary creator 403, authorized admin/king success, invalid pagination 400, and sanitized 500 on simulated database error. These are tests, not a live access check.
+8. `server/routers/bodyCinemaAttestationRouter.ts`: the later owner-only `uncovered` query is absent. The main version validates bounded pagination, calls `listUncovered` and maps forbidden or other errors to sanitized responses.
+9. `server/routers/bodyCinemaRouter.ts`: the old version lacks the import and `attestationAdmin` mount for that later route.
+10. `server/services/bodyCinemaCreatorAttestation.mysql.test.ts`: the later test of the specific owner-instruction revocation note, rejected notes and unauthorized actor, unchanged earlier events and appended revoke event is absent. The MySQL fixture result is not current database evidence.
+11. `server/services/bodyCinemaCreatorAttestationService.ts`: the older `revoke(actor, creator)` always uses a generated note. Pinned main accepts a single exact optional owner-instruction note, rejects other supplied notes, and otherwise generates a note; both versions upsert revoked state and append a revoke audit.
+
+These are tree differences against an older branch, not a request to reverse main. No branch, service, database or production system was changed or run. Full comparison does not prove deployment or a successful creator render.
