@@ -2,6 +2,10 @@ Source commit: `419198296f5d4c0fb3b7e29baa245349d56b10ac` | Date: 2026-12-28 UTC
 
 # State — not complete
 
+## Paused by owner — 2026-12-30
+
+The exhaustive audit is **PAUSED**. The following are **DEFERRED**, not complete: 262 unread source paths (resume at `public/sankeyDiagram-XADWPNL6-wObKic8w.js`); 30 branch comparisons; failed runs not yet investigated (exact remaining count unknown); commit history; the credential-location scan; and the 60-question and 100-recheck gates. Do not resume these until Cam says to. This pause supersedes the older resume instructions below for the current task; existing READ and UNREAD counts are unchanged.
+
 The owner requires full reading and a substantive per-file record before READ. The prior audit's PARTIAL designations were pattern scans and are reset to UNREAD. Its single READ has been reassessed under the present rule. **Inventory is not mastery.**
 
 ## Source-file counts
