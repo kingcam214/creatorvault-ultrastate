@@ -140,7 +140,7 @@ export function trailerMakerSourcePath(mediaAssetId: string): string {
   return `/trailer-maker?sourceAssetId=${encodeURIComponent(mediaAssetId)}`;
 }
 
-async function uploadSourceVideo(
+export async function uploadSourceVideo(
   file: File,
   onProgress: (value: number) => void
 ): Promise<DirectVideoUploadResponse> {
@@ -198,10 +198,16 @@ async function uploadSourceVideo(
 
 export interface CreatorSourceVideoIntakeProps {
   onSavedSource: (asset: MediaAssetItem) => Promise<void> | void;
+  context?: "video-studio" | "body-cinema";
+  disabled?: boolean;
+  onUploadStateChange?: (uploading: boolean) => void;
 }
 
 export function CreatorSourceVideoIntake({
   onSavedSource,
+  context = "video-studio",
+  disabled = false,
+  onUploadStateChange,
 }: CreatorSourceVideoIntakeProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "uploading" | "saved" | "error">(
@@ -216,7 +222,7 @@ export function CreatorSourceVideoIntake({
   const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (!file) return;
+    if (!file || disabled || state === "uploading") return;
     if (!file.type.startsWith("video/")) {
       setState("error");
       setMessage("Choose a video file to save as your source video.");
@@ -224,6 +230,7 @@ export function CreatorSourceVideoIntake({
     }
 
     setState("uploading");
+    onUploadStateChange?.(true);
     setProgress(0);
     setFileName(file.name);
     setMessage(null);
@@ -233,7 +240,11 @@ export function CreatorSourceVideoIntake({
       await onSavedSource(savedSource);
       setProgress(100);
       setState("saved");
-      setMessage("Your source video is saved and selected below.");
+      setMessage(
+        context === "body-cinema"
+          ? "Your source video is saved and selected. It still needs to be checked before planning."
+          : "Your source video is saved and selected below."
+      );
     } catch (error) {
       setState("error");
       setMessage(
@@ -241,6 +252,8 @@ export function CreatorSourceVideoIntake({
           ? error.message
           : "CreatorVault could not save this source video."
       );
+    } finally {
+      onUploadStateChange?.(false);
     }
   };
 
@@ -260,6 +273,7 @@ export function CreatorSourceVideoIntake({
         ref={inputRef}
         type="file"
         accept="video/*"
+        disabled={disabled || state === "uploading"}
         className="hidden"
         onChange={event => void handleFile(event)}
       />
@@ -282,14 +296,15 @@ export function CreatorSourceVideoIntake({
             className="body-md"
             style={{ margin: "8px 0 0", color: "var(--text-secondary)" }}
           >
-            CreatorVault saves the video to your existing source library, then
-            keeps that exact saved source connected to Trailer Maker.
+            {context === "body-cinema"
+              ? "CreatorVault saves the video to your source library. Body Cinema checks the saved original before planning."
+              : "CreatorVault saves the video to your existing source library, then keeps that exact saved source connected to Trailer Maker."}
           </p>
         </div>
         <button
           type="button"
           onClick={chooseFile}
-          disabled={state === "uploading"}
+          disabled={disabled || state === "uploading"}
           className="cv-cta"
           style={{ minHeight: 52, borderRadius: 2 }}
         >

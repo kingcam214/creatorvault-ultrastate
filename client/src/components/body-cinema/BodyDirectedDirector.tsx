@@ -7,6 +7,7 @@ import React, {
   useState,
 } from "react";
 import MediaPicker, { type MediaAssetItem } from "@/components/MediaPicker";
+import { CreatorSourceVideoIntake } from "@/components/CreatorSourceVideoIntake";
 import { trpc } from "@/lib/trpc";
 import {
   analyzeBodyCinemaOwnedSource,
@@ -736,6 +737,7 @@ export default function BodyDirectedDirector({
     null
   );
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [uploadInProgress, setUploadInProgress] = useState(false);
   const [asserted, setAsserted] = useState(false);
   const [selectedFocusId, setSelectedFocusId] = useState<string | null>(null);
   const [selectedTreatmentId, setSelectedTreatmentId] = useState<string | null>(
@@ -1356,16 +1358,23 @@ export default function BodyDirectedDirector({
                 type="button"
                 className="bd-quiet-action"
                 onClick={() => setPickerOpen(true)}
-                disabled={isBusy}
+                disabled={isBusy || uploadInProgress}
               >
                 Choose from Your Vault
               </button>
+              <CreatorSourceVideoIntake
+                context="body-cinema"
+                disabled={isBusy}
+                onUploadStateChange={setUploadInProgress}
+                onSavedSource={asset => chooseSource([asset])}
+              />
               {sourceAssetId && (
                 <>
                   <label className="bd-assertion">
                     <input
                       type="checkbox"
                       checked={asserted}
+                      disabled={isBusy || uploadInProgress}
                       onChange={event => setAsserted(event.target.checked)}
                     />
                     <span>
@@ -1382,7 +1391,7 @@ export default function BodyDirectedDirector({
                     type="button"
                     className="bd-primary-action"
                     onClick={qualifyAndAnalyze}
-                    disabled={isBusy}
+                    disabled={isBusy || uploadInProgress}
                   >
                     {qualifyMutation.isPending
                       ? "Checking your original…"
@@ -1610,7 +1619,7 @@ export default function BodyDirectedDirector({
           initialSourceAssetId ? [initialSourceAssetId] : undefined
         }
         title="Your Vault originals"
-        subtitle="Choose one ready video you already own. This planning lane never uploads or substitutes a source."
+        subtitle="Choose one ready video you already own. Body Cinema checks the selected original before planning."
         confirmLabel="Use this original"
         assetEligibility={isReadyVideo}
       />

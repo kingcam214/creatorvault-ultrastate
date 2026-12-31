@@ -9,6 +9,7 @@ import {
   type BodyDirectedSourceMap,
 } from "@shared/bodyCinemaBodyDirection";
 import {
+  default as BodyDirectedDirector,
   BodyDirectedNewPlanAction,
   BodyDirectedOriginalCaption,
   BodyDirectedPlanSummary,
@@ -18,6 +19,36 @@ import {
   selectedBodyPlanMatchesRanges,
   treatmentsForBodyFocus,
 } from "./BodyDirectedDirector";
+
+vi.mock("../../../../server/db", () => ({
+  db: new Proxy({}, {
+    get: () => {
+      throw new Error("Database access is not allowed in this UI test.");
+    },
+  }),
+}));
+vi.mock("@/components/MediaPicker", () => ({ default: () => null }));
+vi.mock("@/lib/trpc", () => {
+  const query = {
+    useQuery: () => ({ data: null, isLoading: false, isError: false }),
+  };
+  const mutation = { useMutation: () => ({ isPending: false }) };
+  return {
+    trpc: {
+      bodyCinema: {
+        lifecycle: {
+          listBodyDirected: query,
+          getBodyDirected: query,
+          recommendBodyDirected: query,
+          qualifyBodyDirected: mutation,
+          analyzeBodyDirected: mutation,
+          freezeBodyDirected: mutation,
+        },
+      },
+      useUtils: () => ({ bodyCinema: { lifecycle: {} } }),
+    },
+  };
+});
 
 const sourceMap: BodyDirectedSourceMap = {
   version: "body_cinema.body_directed_source_map.v1",
@@ -72,6 +103,18 @@ const frozenSnapshot = {
 };
 
 describe("Body Directed Director", () => {
+  it("offers an upload and the existing Vault choice before a source is selected", () => {
+    const markup = renderToStaticMarkup(<BodyDirectedDirector />);
+    expect(markup).toContain("Choose from Your Vault");
+    expect(markup).toContain("Add a source video from your device.");
+    expect(markup).toContain(
+      "Body Cinema checks the saved original before planning."
+    );
+    expect(markup).toContain('accept="video/*"');
+    expect(markup).not.toContain("Read my source");
+    expect(markup).not.toContain("connected to Trailer Maker");
+  });
+
   it("reuses a deliberate plan's UUID on retries and issues a distinct UUID only after new-plan intent", () => {
     const firstId = "a58ac316-4d69-4cef-946b-e97a9dc49af1";
     const secondId = "638d7dc2-5ff2-41d7-ae63-6e8d3c6b7d0f";
