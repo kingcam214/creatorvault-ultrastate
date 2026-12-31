@@ -9,6 +9,6 @@
 - **Decision:** PENDING OWNER — no acceptance or rejection has been made.
 - **Reviewer:** PENDING OWNER.
 - **Date:** 2026-12-30 Central Time / 2026-12-31 UTC.
-- **Limitations:** Browser was unauthenticated, saved-secret service was unavailable in this environment, and no login was submitted. Source selection, qualification, plan freeze, four cuts, render, playback, duration, and resolution were not observed. Login page returned HTTP 200; initial studio navigation status was not captured. The console showed no output. No conclusion can be drawn about whether the live renderer would succeed.
+- **Limitations:** Browser was unauthenticated, saved-secret service was unavailable, and the one subsequently supplied login attempt was rejected with HTTP 401 and `Invalid email or password`. No account reset was performed. Source selection, qualification, plan freeze, four cuts, render, playback, duration, and resolution were not observed. Login page returned HTTP 200; initial studio navigation status was not captured. No conclusion can be drawn about whether the live renderer would succeed.
 
 Related run report: `mastery/334_BODY_CINEMA_LIVE_RUN_2026-12-30.md`.
